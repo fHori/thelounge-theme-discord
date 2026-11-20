@@ -1,0 +1,159 @@
+/*
+ * Optional cozy message display for the Discord theme (desktop).
+ *
+ * The theme defaults to Discord's compact display, which suits IRC. This file switches desktop
+ * to the cozy display: avatar, "name  time" line, text below. Phones always use cozy.
+ *
+ * Turn it on: Settings → Appearance → Custom stylesheet, put this as the first line:
+ *   @import url("packages/thelounge-theme-discord/cozy.css");
+ * Turn it off: remove that line. (Later, a theme setting will toggle this file for you.)
+ *
+ * IRC has no profile pictures, so the avatar is a circle in the nick's colour.
+ */
+
+@media (width > 768px) {
+	#chat .msg {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 8px;
+		align-items: baseline;
+		padding: 2px 24px 2px 72px;
+		margin-top: 0;
+		min-height: 22px;
+	}
+
+	#chat .msg:not(.previous-source) {
+		margin-top: 17px;
+	}
+
+	#chat .msg .from,
+	#chat .msg .from .user {
+		position: static;
+	}
+
+	#chat .msg .from {
+		grid-row: 1;
+		grid-column: 1;
+		padding: 0;
+		line-height: 22px;
+	}
+
+	#chat .msg .time {
+		position: static;
+		grid-row: 1;
+		grid-column: 2;
+		width: auto;
+		padding: 0;
+		text-align: left;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 22px;
+		visibility: visible;
+	}
+
+	#chat .msg .content {
+		display: block;
+		grid-row: 2;
+		grid-column: 1 / -1;
+	}
+
+	/* Avatar: 40px circle in the nick's colour, in the 72px gutter */
+	#chat .msg:not(.previous-source) .from .user::before {
+		content: "";
+		position: absolute;
+		left: 16px;
+		top: 4px;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), currentcolor;
+		cursor: pointer;
+	}
+
+	/* Follow-on lines: text only; their time appears in the gutter on hover */
+	#chat .msg.previous-source .from {
+		display: none;
+	}
+
+	#chat .msg.previous-source .content {
+		grid-row: 1;
+	}
+
+	#chat .msg.previous-source .time {
+		position: absolute;
+		left: 0;
+		top: 2px;
+		width: 64px;
+		text-align: right;
+		font-size: 11px;
+		visibility: hidden;
+	}
+
+	#chat .msg.previous-source:hover .time {
+		visibility: visible;
+	}
+
+	#chat .chat-view[data-type="channel"] .msg.highlight {
+		padding-left: 72px;
+	}
+
+	/* Status lines and /me stay single compact lines */
+	#chat .msg[data-type="join"],
+	#chat .msg[data-type="part"],
+	#chat .msg[data-type="quit"],
+	#chat .msg[data-type="mode"],
+	#chat .msg[data-type="nick"],
+	#chat .msg[data-type="kick"],
+	#chat .msg[data-type="topic"],
+	#chat .msg[data-type="condensed"],
+	#chat .msg[data-type="action"] {
+		display: block;
+		margin-top: 4px;
+	}
+
+	#chat .msg[data-type="join"] .time,
+	#chat .msg[data-type="part"] .time,
+	#chat .msg[data-type="quit"] .time,
+	#chat .msg[data-type="mode"] .time,
+	#chat .msg[data-type="nick"] .time,
+	#chat .msg[data-type="kick"] .time,
+	#chat .msg[data-type="topic"] .time,
+	#chat .msg[data-type="condensed"] .time,
+	#chat .msg[data-type="action"] .time {
+		position: absolute;
+		left: 0;
+		top: 2px;
+		width: 64px;
+		text-align: right;
+		font-size: 11px;
+		visibility: hidden;
+	}
+
+	#chat .msg[data-type="join"]:hover .time,
+	#chat .msg[data-type="part"]:hover .time,
+	#chat .msg[data-type="quit"]:hover .time,
+	#chat .msg[data-type="mode"]:hover .time,
+	#chat .msg[data-type="nick"]:hover .time,
+	#chat .msg[data-type="kick"]:hover .time,
+	#chat .msg[data-type="topic"]:hover .time,
+	#chat .msg[data-type="condensed"]:hover .time,
+	#chat .msg[data-type="action"]:hover .time {
+		visibility: visible;
+	}
+
+	#chat .msg[data-type="join"] .content,
+	#chat .msg[data-type="part"] .content,
+	#chat .msg[data-type="quit"] .content,
+	#chat .msg[data-type="mode"] .content,
+	#chat .msg[data-type="nick"] .content,
+	#chat .msg[data-type="kick"] .content,
+	#chat .msg[data-type="topic"] .content,
+	#chat .msg[data-type="condensed"] .content,
+	#chat .msg[data-type="action"] .content {
+		display: inline;
+	}
+
+	#chat .msg[data-type="action"] .from .user::before {
+		display: none;
+	}
+}

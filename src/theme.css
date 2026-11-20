@@ -827,6 +827,9 @@ a,
 	display: inline;
 	width: auto;
 	padding: 0 6px 0 0;
+	/* core fades long nicks with a mask; ours are never truncated, and the mask would also
+	   hide anything drawn outside the name (the cozy avatar) */
+	mask-image: none;
 	text-align: left;
 	overflow: visible;
 	white-space: normal;
@@ -1045,6 +1048,17 @@ a,
 #chat .scroll-down {
 	background: var(--dc-bg-popout);
 	border-radius: 50%;
+}
+
+/* It lives in the same box as the member list; keep it over the chat */
+#viewport.userlist-open #chat .scroll-down {
+	right: calc(var(--dc-members) + 16px);
+}
+
+@media (width <= 768px) {
+	#viewport.userlist-open #chat .scroll-down {
+		right: 16px;
+	}
 }
 
 #chat .scroll-down-arrow {
