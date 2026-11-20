@@ -17,6 +17,6 @@ thelounge install file:/path/to/thelounge-theme-discord
 
 GitHub installs (`github:fHori/thelounge-theme-discord#vX.Y.Z`) will work once the fork's installer supports them.
 
-## Reference material
+## Research material
 
-`reference/` holds annotated screenshots used during development. It is not shipped in the package and should be removed before the repo goes public.
+`research/` holds screenshots, measurements and notes used during development. It is git-ignored, so it never lands in the repo or the package.

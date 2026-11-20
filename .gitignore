@@ -1,3 +1,6 @@
 node_modules/
 dist/
 *.tgz
+
+# Discord screenshots, measurements and notes used during development (never committed)
+research/
