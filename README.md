@@ -27,7 +27,7 @@ IRC has no profile pictures, so avatars are circles in each nick's colour.
 
 IRC has no profile pictures. Lounge servers with tracker avatars (the fork's `avatars` setting, plus an `avatarUrl` on the tracker, which Seedpool has by default) cache Seedpool avatars on the server and show them on every device. Seedpool avatars need a login, so the server can't fetch them itself; this userscript lets it fetch through your own logged-in browser.
 
-1. Install a userscript manager (Tampermonkey or Violentmonkey).
+1. Install a userscript manager (Tampermonkey or Violentmonkey) and make sure it may run userscripts: in recent Chrome, turn on "Allow user scripts" in the extension's details, and check the script is enabled in the manager.
 2. Open `https://<your-lounge>/packages/thelounge-theme-discord/seedpool-avatars.user.js` and accept the install.
 3. Be logged in to seedpool.org in the same browser, and keep a Lounge tab open there now and then.
 
