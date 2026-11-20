@@ -4,12 +4,31 @@
   "description": "A Discord-inspired theme for The Lounge",
   "private": true,
   "license": "MIT",
-  "files": ["src/theme.css", "dist"],
+  "files": [
+    "src/theme.css",
+    "font-*.woff2",
+    "FONTS-LICENSE.txt"
+  ],
   "thelounge": {
     "name": "Discord",
     "type": "theme",
     "css": "src/theme.css",
-    "themeColor": "#313338",
-    "supports": ">=4.4.3"
+    "themeColor": "#1a1a1e",
+    "supports": ">=4.4.3",
+    "files": [
+      "font-noto-sans-400-italic.woff2",
+      "font-noto-sans-400-normal.woff2",
+      "font-noto-sans-500-normal.woff2",
+      "font-noto-sans-600-normal.woff2",
+      "font-noto-sans-700-normal.woff2",
+      "font-noto-sans-800-normal.woff2",
+      "font-source-code-pro-400-normal.woff2",
+      "font-source-code-pro-700-normal.woff2"
+    ]
+  },
+  "main": "package.json",
+  "devDependencies": {
+    "@fontsource/noto-sans": "^5.3.0",
+    "@fontsource/source-code-pro": "^5.3.1"
   }
 }
