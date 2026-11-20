@@ -531,6 +531,92 @@ a,
 	opacity: 1;
 }
 
+/* --- Direct messages (the fork's per-network DM section): lower part of the channel panel --- */
+
+#sidebar .network .dm-section {
+	display: none;
+}
+
+#sidebar .network:has(.channel-list-item.active) .dm-section:has(.dm-list .channel-list-item) {
+	display: block;
+	position: absolute;
+	left: var(--dc-rail);
+	bottom: 74px;
+	width: var(--dc-sidebar);
+	height: 35%;
+	padding: 8px 8px 12px;
+	box-sizing: border-box;
+	overflow: hidden auto;
+	scrollbar-width: thin;
+	border-top: 1px solid var(--dc-border-subtle);
+	background: var(--dc-bg-lowest);
+	z-index: 1;
+}
+
+#sidebar .network:has(.channel-list-item.active):has(.dm-section .dm-list .channel-list-item) .channels {
+	bottom: calc(74px + 35%);
+}
+
+#sidebar .dm-section .dm-section-header {
+	height: auto;
+	padding: 8px 8px 4px;
+	background: none;
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 18px;
+	cursor: pointer;
+}
+
+#sidebar .dm-section .dm-section-header::before {
+	display: none;
+}
+
+#sidebar .dm-section .dm-list .channel-list-item {
+	height: 42px;
+	margin: 0 0 2px;
+	padding: 0 8px;
+	box-sizing: border-box;
+	border-radius: 8px;
+	align-items: center;
+	color: var(--dc-text-muted);
+	font-size: 16px;
+	font-weight: 500;
+}
+
+/* DM "avatar": a 32px circle, like the member list */
+#sidebar .dm-section .dm-list .channel-list-item::before {
+	content: "";
+	flex: 0 0 32px;
+	width: 32px;
+	height: 32px;
+	margin-right: 12px;
+	border-radius: 50%;
+	background: var(--dc-bg-input);
+}
+
+#sidebar .dm-section .dm-list .channel-list-item:hover {
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-normal);
+}
+
+#sidebar .dm-section .dm-list .channel-list-item.active {
+	background: var(--dc-mod-selected);
+	color: var(--dc-text-strong);
+}
+
+#sidebar .dm-section .dm-list .channel-list-item.has-unread:not(.active) {
+	color: var(--dc-text-strong);
+}
+
+#sidebar .dm-section .dm-list .channel-list-item .name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
 /* --- User panel (footer) --- */
 
 #footer {
@@ -1347,5 +1433,393 @@ a,
 
 	#form {
 		margin: 0 8px 8px;
+	}
+}
+
+/* ---------- Phone: Discord's native app look (Onyx) ----------
+   Measured from the native Android app: pure-black surfaces, pill shapes, a rounded channel
+   panel, cozy messages (avatar, name + time, text below), bottom-sheet menus. */
+
+@media (width <= 768px) {
+	:root {
+		--dc-m-bg: #010001;          /* page, chat, header, drawer */
+		--dc-m-surface: #131214;     /* search pill, cards on black */
+		--dc-m-input: #1a191d;       /* message box */
+		--dc-m-selected: #252327;    /* selected channel, chips */
+		--dc-m-panel: #0b090e;       /* floating user panel */
+		--dc-m-sheet: #0a0a0d;       /* bottom sheets, settings pages */
+		--dc-m-card: #1b1b1d;        /* grouped rows in sheets */
+		--dc-m-hairline: #201e23;
+		--dc-m-badge: #c41b3c;
+		--dc-m-muted: #94949a;
+
+		--window-bg-color: var(--dc-m-bg);
+		--body-bg-color: var(--dc-m-bg);
+	}
+
+	body,
+	.window,
+	#chat-container.window,
+	#chat .chat-view,
+	#chat .header,
+	#chat .userlist {
+		background: var(--dc-m-bg);
+	}
+
+	#chat .header {
+		height: 56px;
+		line-height: 56px;
+		border-bottom: 1px solid var(--dc-m-hairline);
+		padding: 0 4px 0 4px;
+	}
+
+	/* Menu button becomes a back arrow with a red unread badge */
+	#viewport #chat .lt::before {
+		content: "\f060";
+		font-size: 18px;
+		color: var(--dc-text-strong);
+	}
+
+	#viewport .lt::after {
+		top: 22px;
+		right: -2px;
+		width: auto;
+		min-width: 18px;
+		height: 14px;
+		padding: 0 3px;
+		box-sizing: border-box;
+		border: 0;
+		border-radius: 7px;
+		background: var(--dc-m-badge);
+		box-shadow: 0 0 0 2px var(--dc-m-bg);
+	}
+
+	#chat .header .title {
+		max-width: 45vw;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	/* "#" glyph and a chevron after the title, like the app */
+	#chat .chat-view[data-type="channel"] .header::before {
+		margin: 0 4px 0 6px;
+		font-size: 22px;
+	}
+
+	#chat .header .title::after {
+		content: "\203A";
+		margin-left: 6px;
+		color: var(--dc-m-muted);
+		font-size: 20px;
+		font-weight: 400;
+		text-indent: 0;
+	}
+
+	/* The topic doesn't fit on a phone; the app hides it too */
+	#chat .header .topic {
+		display: none;
+	}
+
+	/* --- Cozy messages: avatar, "name  time" line, text below --- */
+
+	#chat .msg {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 8px;
+		align-items: baseline;
+		padding: 2px 12px 2px 64px;
+		margin-top: 0;
+	}
+
+	#chat .msg:not(.previous-source) {
+		margin-top: 16px;
+	}
+
+	#chat .msg .from {
+		grid-row: 1;
+		grid-column: 1;
+		padding: 0;
+		font-size: 16px;
+		line-height: 22px;
+	}
+
+	#chat .msg .time {
+		position: static;
+		grid-row: 1;
+		grid-column: 2;
+		width: auto;
+		padding: 0;
+		text-align: left;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 22px;
+		visibility: visible;
+	}
+
+	#chat .msg .content {
+		display: block;
+		grid-row: 2;
+		grid-column: 1 / -1;
+		font-size: 16px;
+		line-height: 22px;
+	}
+
+	#chat .msg .from,
+	#chat .msg .from .user {
+		position: static;
+	}
+
+	/* Avatar: a 40px circle in the nick's colour (IRC has no pictures) */
+	#chat .msg:not(.previous-source) .from .user::before {
+		content: "";
+		position: absolute;
+		left: 12px;
+		top: 4px;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), currentcolor;
+	}
+
+	/* Follow-on lines from the same person: text only, aligned under the text above */
+	#chat .msg.previous-source .from,
+	#chat .msg.previous-source .time {
+		display: none;
+	}
+
+	#chat .msg.previous-source .content {
+		grid-row: 1;
+	}
+
+	/* Mentions keep the gutter */
+	#chat .chat-view[data-type="channel"] .msg.highlight {
+		padding-left: 64px;
+	}
+
+	/* Status lines (join/part/...) stay compact single lines */
+	#chat .msg[data-type="join"],
+	#chat .msg[data-type="part"],
+	#chat .msg[data-type="quit"],
+	#chat .msg[data-type="mode"],
+	#chat .msg[data-type="nick"],
+	#chat .msg[data-type="kick"],
+	#chat .msg[data-type="topic"],
+	#chat .msg[data-type="condensed"],
+	#chat .msg[data-type="action"] {
+		display: block;
+		margin-top: 4px;
+	}
+
+	#chat .msg[data-type="join"] .time,
+	#chat .msg[data-type="part"] .time,
+	#chat .msg[data-type="quit"] .time,
+	#chat .msg[data-type="mode"] .time,
+	#chat .msg[data-type="nick"] .time,
+	#chat .msg[data-type="kick"] .time,
+	#chat .msg[data-type="topic"] .time,
+	#chat .msg[data-type="condensed"] .time,
+	#chat .msg[data-type="action"] .time {
+		display: none;
+	}
+
+	#chat .msg[data-type="join"] .content,
+	#chat .msg[data-type="part"] .content,
+	#chat .msg[data-type="quit"] .content,
+	#chat .msg[data-type="mode"] .content,
+	#chat .msg[data-type="nick"] .content,
+	#chat .msg[data-type="kick"] .content,
+	#chat .msg[data-type="topic"] .content,
+	#chat .msg[data-type="condensed"] .content,
+	#chat .msg[data-type="action"] .content {
+		display: inline;
+	}
+
+	#chat .msg[data-type="action"] .from .user::before {
+		display: none;
+	}
+
+	/* Link previews: rounded embed cards */
+	#chat .toggle-content {
+		border-radius: 16px;
+		border-left-width: 4px;
+		background: var(--dc-m-surface);
+	}
+
+	#chat .toggle-content img,
+	#chat .toggle-content video {
+		border-radius: 12px;
+	}
+
+	/* --- Message box: a pill --- */
+
+	#form {
+		min-height: 52px;
+		margin: 0 12px 12px;
+		padding: 0 8px 0 16px;
+		border-radius: 26px;
+		background: var(--dc-m-input);
+		box-shadow: none;
+	}
+
+	#form #input {
+		margin: 15px 0;
+	}
+
+	/* --- Drawer: black rail, black channel panel with a big rounded corner --- */
+
+	#sidebar,
+	#sidebar::before,
+	#sidebar .jump-to-input,
+	#sidebar .network:has(.channel-list-item.active) .channels,
+	#sidebar .network:has(.channel-list-item.active) .dm-section {
+		background: var(--dc-m-bg);
+	}
+
+	#sidebar .network:has(.channel-list-item.active) .dm-section:has(.dm-list .channel-list-item) {
+		bottom: 84px;
+		border-top-color: var(--dc-m-hairline);
+		background: var(--dc-m-bg);
+	}
+
+	#sidebar .network:has(.channel-list-item.active):has(.dm-section .dm-list .channel-list-item) .channels {
+		bottom: calc(84px + 35%);
+	}
+
+	#sidebar .dm-section .dm-list .channel-list-item {
+		height: 48px;
+		border-radius: 10px;
+		font-size: 17px;
+	}
+
+	#sidebar .dm-section .dm-list .channel-list-item.active {
+		background: var(--dc-m-selected);
+	}
+
+	#sidebar::before {
+		border-left: 1px solid var(--dc-m-hairline);
+		border-top: 1px solid var(--dc-m-hairline);
+		border-top-left-radius: 24px;
+	}
+
+	#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after {
+		background: transparent;
+		border: 0;
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	#sidebar .channel-list-item[data-type="lobby"] .lobby-wrap {
+		border-radius: 16px;
+		background-color: var(--dc-m-surface);
+	}
+
+	#sidebar .jump-to-input {
+		padding: 4px 12px 0;
+	}
+
+	#sidebar .jump-to-input .input {
+		height: 40px;
+		border-radius: 12px;
+		background: var(--dc-m-surface);
+		font-size: 15px;
+	}
+
+	#sidebar .channels .channel-list-item {
+		height: 44px;
+		margin-bottom: 4px;
+		padding: 0 12px;
+		border-radius: 10px;
+		font-size: 17px;
+	}
+
+	#sidebar .channels .channel-list-item.active {
+		background: var(--dc-m-selected);
+	}
+
+	/* User panel: floating pill */
+	#footer {
+		left: 12px;
+		right: 12px;
+		bottom: 12px;
+		height: 60px;
+		border-radius: 30px;
+		background: var(--dc-m-panel);
+		box-shadow: inset 0 0 0 1px var(--dc-m-hairline);
+		padding: 0 12px;
+	}
+
+	/* Member list: full width, grouped like the app's lists */
+	#chat .userlist .search {
+		height: 40px;
+		border-radius: 12px;
+		background: var(--dc-m-surface);
+	}
+
+	/* --- Context menu as a bottom sheet with grouped rows --- */
+
+	#context-menu {
+		position: fixed;
+		left: 0 !important;
+		right: 0;
+		top: auto !important;
+		bottom: 0;
+		width: auto;
+		max-height: 75vh;
+		overflow-y: auto;
+		padding: 28px 16px 16px;
+		border-radius: 20px 20px 0 0;
+		background: var(--dc-m-sheet);
+		box-shadow: 0 -8px 24px rgb(0 0 0 / 50%);
+		font-size: 17px;
+	}
+
+	/* drag handle */
+	#context-menu::before {
+		content: "";
+		position: absolute;
+		top: 10px;
+		left: 50%;
+		width: 36px;
+		height: 4px;
+		margin-left: -18px;
+		border-radius: 2px;
+		background: #3a3a3f;
+	}
+
+	#context-menu .context-menu-item {
+		margin: 0;
+		padding: 0 16px;
+		height: 56px;
+		line-height: 56px;
+		border-radius: 0;
+		background: var(--dc-m-card);
+		box-shadow: inset 52px -1px 0 -51px var(--dc-m-hairline);
+	}
+
+	#context-menu .context-menu-title {
+		padding: 0 4px 12px;
+		font-size: 18px;
+	}
+
+	#context-menu .context-menu-title + .context-menu-item,
+	#context-menu .context-menu-divider + .context-menu-item {
+		border-top-left-radius: 16px;
+		border-top-right-radius: 16px;
+	}
+
+	#context-menu .context-menu-item:has(+ .context-menu-divider),
+	#context-menu .context-menu-item:last-child {
+		border-bottom-left-radius: 16px;
+		border-bottom-right-radius: 16px;
+		box-shadow: none;
+	}
+
+	#context-menu .context-menu-divider {
+		height: 0;
+		margin: 12px 0 0;
+		background: none;
+		border: 0;
 	}
 }
