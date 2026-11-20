@@ -2,6 +2,12 @@
   "name": "thelounge-theme-discord",
   "version": "0.0.0",
   "description": "A Discord-inspired theme for The Lounge",
+  "author": "fHori",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fHori/thelounge-theme-discord.git"
+  },
+  "homepage": "https://github.com/fHori/thelounge-theme-discord#readme",
   "private": true,
   "license": "MIT",
   "files": [
