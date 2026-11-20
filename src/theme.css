@@ -134,6 +134,8 @@ a,
 #loading .logo-inverted,
 .window .logo-inverted {
 	display: inline-block;
+	/* The Lounge logo with its orange accent recoloured to Discord blurple */
+	content: url("../packages/thelounge-theme-discord/logo-vertical.svg");
 }
 
 /* ---------- Sidebar: server rail + channel list ---------- */
@@ -226,7 +228,7 @@ a,
    So the unread pill and the mention dot are background layers, not positioned pseudo-elements. */
 
 #sidebar .channel-list-item[data-type="lobby"] {
-	position: static;
+	position: relative;
 	display: block;
 	width: var(--dc-rail);
 	height: 40px;
@@ -286,23 +288,40 @@ a,
 	color: #fff;
 }
 
-/* Mention dot, bottom right of the icon */
-#sidebar .network:has(.badge.highlight) .channel-list-item[data-type="lobby"] .lobby-wrap {
-	background-image: radial-gradient(circle at 34px 34px, var(--dc-red) 0 5px, var(--dc-bg-lowest) 5.5px 8px, transparent 8.5px);
+/* Mention dot, on the bottom-right edge of the icon (outside it, so nothing clips it) */
+#sidebar .network:has(.channels .badge.highlight) .channel-list-item[data-type="lobby"]::before {
+	content: "";
+	display: block;
+	position: absolute;
+	left: 46px;
+	top: 26px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--dc-red);
+	box-shadow: 0 0 0 3px var(--dc-bg-lowest);
+	z-index: 1;
 }
 
 /* Initial: the first letter of the network name, redrawn from its title attribute */
 #sidebar .channel-list-item[data-type="lobby"] .name {
 	position: static;
 	display: block;
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
 	overflow: visible;
 	font-size: 0;
 	line-height: 40px;
+	text-align: center;
 }
 
 #sidebar .channel-list-item[data-type="lobby"] .name::before {
 	content: attr(title);
 	font-size: 0;
+	letter-spacing: 0;
+	word-spacing: 0;
 }
 
 #sidebar .channel-list-item[data-type="lobby"] .name::first-letter {
@@ -323,10 +342,11 @@ a,
 	margin-bottom: 8px;
 }
 
-/* Server-name header above the channel list (::after of the active network's icon) */
+/* Server-name header above the channel list (::after of the active network's icon).
+   position: fixed resolves against #sidebar, which core gives will-change: transform. */
 #sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after {
 	content: attr(data-name);
-	position: absolute;
+	position: fixed;
 	left: var(--dc-rail);
 	top: 0;
 	width: var(--dc-sidebar);
@@ -479,8 +499,10 @@ a,
 
 /* IRC counts every unread message, so the count stays neutral. A mention adds a red dot;
    the exact mention count isn't available to CSS (a client module can show it later). */
-#sidebar .channels .channel-list-item.has-unread:not(.active, .is-muted) .badge {
-	color: var(--dc-text-strong);
+/* Plain unread counts stay muted: on IRC they count all chat traffic, not mentions */
+#sidebar .channels .channel-list-item .badge:not(.highlight) {
+	color: var(--dc-text-muted);
+	font-weight: 500;
 }
 
 #sidebar .channels .channel-list-item .badge.highlight {
@@ -1285,6 +1307,11 @@ a,
 /* ---------- Narrow screens: Discord's phone layout ---------- */
 
 @media (width <= 768px) {
+	:root {
+		/* Keep at least 56px of chat visible beside the open drawer (Discord leaves ~15px) */
+		--dc-sidebar: min(303px, calc(100vw - var(--dc-rail) - 56px));
+	}
+
 	.channel-list-item,
 	#sidebar .empty,
 	.messages .msg,
