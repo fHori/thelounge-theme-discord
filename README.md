@@ -25,20 +25,19 @@ IRC has no profile pictures, so avatars are circles in each nick's colour.
 
 ## Seedpool avatars (optional userscript)
 
-IRC has no profile pictures. If you use Seedpool, a userscript can show Seedpool avatars using your own Seedpool login, so the Lounge server needs no keys.
+IRC has no profile pictures. Lounge servers with tracker avatars (the fork's `avatars` setting, plus an `avatarUrl` on the tracker, which Seedpool has by default) cache Seedpool avatars on the server and show them on every device. Seedpool avatars need a login, so the server can't fetch them itself; this userscript lets it fetch through your own logged-in browser.
 
 1. Install a userscript manager (Tampermonkey or Violentmonkey).
 2. Open `https://<your-lounge>/packages/thelounge-theme-discord/seedpool-avatars.user.js` and accept the install.
-3. Be logged in to seedpool.org in the same browser.
+3. Be logged in to seedpool.org in the same browser, and keep a Lounge tab open there now and then.
 
-What it does, and how it keeps traffic to Seedpool low:
-- Looks up only people who speak in your Seedpool network's channels, and nicks you click or WHOIS. Never whole member lists.
-- At most **5 requests a minute**. Clicked profiles go first; speaker lookups that wait more than an hour are dropped.
-- Caches avatars in your browser for the long term: a cached avatar is re-checked at most every 30 days, and only when that person shows up again (an unchanged avatar costs a tiny "not modified" reply). "No avatar" is remembered for 7 days.
-- If you're not logged in to Seedpool, it pauses for 30 minutes.
-- Which networks count as Seedpool: any network whose name contains "seedpool" (change it from the userscript menu).
+How it stays gentle on Seedpool:
+- The Lounge server decides who to look up: only people who speak in Seedpool channels, and nicks someone clicks. Never whole member lists.
+- At most **5 lookups a minute** for the whole server (configurable).
+- Images are cached on the Lounge server for the long term and shared by all your devices. A cached avatar is re-checked at most every 30 days, only when its user is active, with a cheap "has it changed?" request. "No avatar" is remembered for 7 days.
+- The script only fetches Seedpool avatar addresses, never more than one every 10 seconds, and pauses the server's queue when you're not logged in.
 
-Avatars are only used inside that network's channels. Without the script (or for nicks with no avatar), the coloured circles stay.
+Phones and other browsers without the script still show the cached avatars. Without any cached avatar, the coloured circles stay.
 
 ## Install
 
