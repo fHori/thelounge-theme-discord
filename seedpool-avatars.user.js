@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Seedpool avatars for The Lounge
 // @namespace    https://github.com/fHori/thelounge-theme-discord
-// @version      0.2.0
+// @version      0.2.1
 // @description  Lets your Lounge server fetch Seedpool profile pictures through your own Seedpool login. The server decides what to fetch, limits it to 5 a minute and caches the images.
 // @author       fHori
 // @match        *://*/*
@@ -29,7 +29,8 @@
 (() => {
 	"use strict";
 
-	if (!document.getElementById("viewport") || !document.getElementById("sidebar")) {
+	// The Lounge's page says so from the start (the app itself renders later)
+	if (!document.querySelector('meta[name="application-name"][content="The Lounge"]')) {
 		return;
 	}
 
