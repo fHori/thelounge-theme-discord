@@ -15,7 +15,8 @@
     "font-*.woff2",
     "logo-*.svg",
     "FONTS-LICENSE.txt",
-    "cozy.css"
+    "cozy.css",
+    "seedpool-avatars.user.js"
   ],
   "thelounge": {
     "name": "Discord",
@@ -34,7 +35,8 @@
       "font-source-code-pro-400-normal.woff2",
       "font-source-code-pro-700-normal.woff2",
       "logo-horizontal.svg",
-      "logo-vertical.svg"
+      "logo-vertical.svg",
+      "seedpool-avatars.user.js"
     ]
   },
   "main": "package.json",
