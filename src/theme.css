@@ -586,13 +586,23 @@ a,
 
 /* DM "avatar": a 32px circle, like the member list */
 #sidebar .dm-section .dm-list .channel-list-item::before {
-	content: "";
+	/* initials when there's no picture (--tl-initials, from core); an avatar clears them */
+	content: var(--tl-initials, "");
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	-webkit-text-fill-color: var(--dc-text-strong);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.2px;
+	text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
 	flex: 0 0 32px;
 	width: 32px;
 	height: 32px;
 	margin-right: 12px;
 	border-radius: 50%;
-	background: var(--dc-bg-input);
+	background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-bg-input);
 }
 
 #sidebar .dm-section .dm-list .channel-list-item:hover {
@@ -1252,7 +1262,17 @@ a,
 
 /* Avatar: a 32px circle in the nick's colour, with the status dot cut into its corner */
 #chat .userlist .user::before {
-	content: "";
+	/* initials when there's no picture (--tl-initials, from core); an avatar clears them */
+	content: var(--tl-initials, "");
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	-webkit-text-fill-color: #fff; /* letters only: currentcolor stays the nick colour */
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.2px;
+	text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
 	flex: 0 0 32px;
 	width: 32px;
 	height: 32px;
@@ -1587,7 +1607,17 @@ a,
 
 	/* Avatar: a 40px circle in the nick's colour (IRC has no pictures) */
 	#chat .msg:not(.previous-source) .from .user::before {
-		content: "";
+		/* initials when there's no picture (--tl-initials, from core); an avatar clears them */
+		content: var(--tl-initials, "");
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		-webkit-text-fill-color: #fff; /* letters only: currentcolor stays the nick colour */
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.2px;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
 		position: absolute;
 		left: 12px;
 		top: 4px;
