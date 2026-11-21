@@ -2052,6 +2052,111 @@ a,
 	}
 }
 
+/* --- Message box buttons: + (upload) on the left, emoji on the right, like Discord ---
+   Each can be turned off in Settings → Appearance → Theme options. */
+
+#form #upload-tooltip {
+	order: -1;
+	margin: 0 8px 0 -4px;
+}
+
+#form #upload,
+#form #emoji {
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	color: var(--dc-text-muted);
+}
+
+#form #upload::before,
+#form #emoji::before {
+	content: "";
+	display: block;
+	width: 24px;
+	height: 24px;
+	margin: auto;
+	background: currentcolor;
+	mask: var(--dc-icon) center / contain no-repeat;
+}
+
+#form #upload::before {
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Zm1-16a1 1 0 1 0-2 0v4H7a1 1 0 1 0 0 2h4v4a1 1 0 1 0 2 0v-4h4a1 1 0 1 0 0-2h-4V7Z'/%3E%3C/svg%3E");
+}
+
+#form #emoji::before {
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22ZM8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm8.5-1.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm-9.7 4.3a1 1 0 0 0-1.6 1.2A6.5 6.5 0 0 0 12 17.5a6.5 6.5 0 0 0 5.3-3 1 1 0 0 0-1.6-1.2A4.5 4.5 0 0 1 12 15.5a4.5 4.5 0 0 1-3.7-2.2Z'/%3E%3C/svg%3E");
+}
+
+#form #upload:hover,
+#form #emoji:hover,
+#form #emoji[aria-expanded="true"] {
+	color: var(--dc-text-strong);
+}
+
+#form #emoji:hover::before,
+#form #emoji[aria-expanded="true"]::before {
+	transform: scale(1.12);
+}
+
+html[data-theme-composer-upload="false"] #form #upload-tooltip,
+html[data-theme-composer-emoji="false"] #form .emoji-picker-wrap {
+	display: none;
+}
+
+/* The picker */
+.emoji-picker {
+	right: -8px;
+	border: 1px solid var(--dc-border-subtle);
+	background: var(--dc-bg-popout);
+	box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+}
+
+.emoji-picker .emoji-picker-search {
+	height: 32px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--dc-bg-lowest);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+	box-shadow: none;
+}
+
+.emoji-picker-tabs,
+.emoji-picker-footer {
+	border-color: var(--dc-border-subtle);
+}
+
+.emoji-picker-tab:hover,
+.emoji-picker-item:hover {
+	background: var(--dc-mod-hover);
+}
+
+.emoji-picker-group {
+	background: var(--dc-bg-popout);
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: none;
+}
+
+.emoji-picker-item {
+	border-radius: 6px;
+	font-size: 28px;
+}
+
+.emoji-picker-footer {
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-normal);
+	font-weight: 600;
+}
+
+.emoji-picker-hint {
+	color: var(--dc-text-muted);
+	font-weight: 400;
+}
+
 /* ---------- Channel browser (/list): Discord's "Browse Channels" ---------- */
 
 /* Special views (channel list, ban list...) sit in one .msg: keep message layouts off it */

@@ -51,6 +51,17 @@
         "css": {
           "cozy": "cozy.css"
         }
+      },
+      "composerUpload": {
+        "type": "boolean",
+        "label": "Upload button in the message box",
+        "description": "The + on the left of the message box, for sending files. Only shows when this Lounge allows uploads.",
+        "default": true
+      },
+      "composerEmoji": {
+        "type": "boolean",
+        "label": "Emoji button in the message box",
+        "default": true
       }
     }
   },
