@@ -212,8 +212,8 @@ a,
 	padding: 0;
 }
 
-/* Rail divider under the first network, like Discord's under the home button */
-#sidebar .network:first-child::after {
+/* Rail divider under the Home button, like Discord's */
+#sidebar .home::after {
 	content: "";
 	display: block;
 	width: 32px;
@@ -543,34 +543,10 @@ a,
 	opacity: 1;
 }
 
-/* --- Direct messages (the fork's per-network DM section): lower part of the channel panel --- */
+/* --- Direct messages: only in Home (core's .home, every network's DMs), never in a server --- */
 
 #sidebar .network .dm-section {
-	display: none;
-}
-
-#sidebar .network:has(.channel-list-item.active) .dm-section:has(.dm-list .channel-list-item),
-#sidebar:not(:has(.channel-list-item.active)) .network.last-active .dm-section:has(.dm-list .channel-list-item),
-#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .dm-section:has(.dm-list .channel-list-item) {
-	display: block;
-	position: absolute;
-	left: var(--dc-rail);
-	bottom: 74px;
-	width: var(--dc-sidebar);
-	height: 35%;
-	padding: 8px 8px 12px;
-	box-sizing: border-box;
-	overflow: hidden auto;
-	scrollbar-width: thin;
-	border-top: 1px solid var(--dc-border-subtle);
-	background: var(--dc-bg-lowest);
-	z-index: 1;
-}
-
-#sidebar .network:has(.channel-list-item.active):has(.dm-section .dm-list .channel-list-item) .channels,
-#sidebar:not(:has(.channel-list-item.active)) .network.last-active:has(.dm-section .dm-list .channel-list-item) .channels,
-#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child:has(.dm-section .dm-list .channel-list-item) .channels {
-	bottom: calc(74px + 35%);
+	display: none !important;
 }
 
 #sidebar .dm-section .dm-section-header {
@@ -588,7 +564,8 @@ a,
 	display: none;
 }
 
-#sidebar .dm-section .dm-list .channel-list-item {
+#sidebar .dm-section .dm-list .channel-list-item,
+#sidebar .home-dms .channel-list-item {
 	height: 42px;
 	margin: 0 0 2px;
 	padding: 0 8px;
@@ -601,7 +578,8 @@ a,
 }
 
 /* DM "avatar": a 32px circle, like the member list */
-#sidebar .dm-section .dm-list .channel-list-item::before {
+#sidebar .dm-section .dm-list .channel-list-item::before,
+#sidebar .home-dms .channel-list-item::before {
 	/* initials when there's no picture (--tl-initials, from core); an avatar clears them */
 	content: var(--tl-initials, "");
 	display: flex;
@@ -621,26 +599,209 @@ a,
 	background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-bg-input);
 }
 
-#sidebar .dm-section .dm-list .channel-list-item:hover {
+#sidebar .dm-section .dm-list .channel-list-item:hover,
+#sidebar .home-dms .channel-list-item:hover {
 	background: var(--dc-mod-hover);
 	color: var(--dc-text-normal);
 }
 
-#sidebar .dm-section .dm-list .channel-list-item.active {
+#sidebar .dm-section .dm-list .channel-list-item.active,
+#sidebar .home-dms .channel-list-item.active {
 	background: var(--dc-mod-selected);
 	color: var(--dc-text-strong);
 }
 
-#sidebar .dm-section .dm-list .channel-list-item.has-unread:not(.active) {
+#sidebar .dm-section .dm-list .channel-list-item.has-unread:not(.active),
+#sidebar .home-dms .channel-list-item.has-unread:not(.active) {
 	color: var(--dc-text-strong);
 }
 
-#sidebar .dm-section .dm-list .channel-list-item .name {
+#sidebar .dm-section .dm-list .channel-list-item .name,
+#sidebar .home-dms .channel-list-item .name {
 	flex: 1 1 auto;
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+/* --- Home: the rail's first button, opening every network's direct messages --- */
+
+#sidebar .home {
+	display: block;
+	margin: 0 0 8px;
+}
+
+#sidebar .home-button {
+	position: relative;
+	display: block;
+	width: 40px;
+	height: 40px;
+	margin: 0 16px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23efeff1'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z'/%3E%3C/svg%3E")
+			center / 22px no-repeat,
+		var(--dc-bg-lower);
+	cursor: pointer;
+	transition: border-radius 0.15s ease-out, background-color 0.15s ease-out;
+}
+
+#sidebar .home-button:hover,
+#sidebar .home.open .home-button {
+	border-radius: 12px;
+	background-color: var(--dc-brand);
+}
+
+/* Pill on the rail's left edge, like the server icons */
+#sidebar .home-button::before {
+	content: "";
+	position: absolute;
+	left: -16px;
+	top: 50%;
+	width: 4px;
+	height: 0;
+	border-radius: 0 4px 4px 0;
+	background: var(--dc-text-strong);
+	transform: translateY(-50%);
+	transition: height 0.15s ease-out;
+}
+
+#sidebar .home-button.has-unread::before {
+	height: 8px;
+}
+
+#sidebar .home-button:hover::before {
+	height: 20px;
+}
+
+#sidebar .home.open .home-button::before {
+	height: 40px;
+}
+
+#sidebar .home-unread {
+	position: absolute;
+	right: -4px;
+	bottom: -4px;
+	min-width: 16px;
+	height: 16px;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 8px;
+	background: var(--dc-red);
+	box-shadow: 0 0 0 3px var(--dc-bg-lowest);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 16px;
+	text-align: center;
+}
+
+#sidebar .home-dms {
+	display: none;
+}
+
+#sidebar .home.open .home-dms {
+	display: block;
+	position: absolute;
+	left: var(--dc-rail);
+	top: calc(var(--dc-header) + 44px);
+	bottom: 74px;
+	width: var(--dc-sidebar);
+	padding: 8px 8px 16px;
+	box-sizing: border-box;
+	overflow: hidden auto;
+	scrollbar-width: thin;
+	background: var(--dc-bg-lowest);
+	z-index: 1;
+}
+
+/* "Direct Messages" takes the server-name header's place (fixed resolves against #sidebar) */
+#sidebar .home-dms-header {
+	position: fixed;
+	left: var(--dc-rail);
+	top: 0;
+	width: var(--dc-sidebar);
+	height: var(--dc-header);
+	padding: 0 16px;
+	box-sizing: border-box;
+	border-bottom: 1px solid var(--dc-border-subtle);
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: var(--dc-header);
+}
+
+#sidebar .home-dms-filter {
+	width: 100%;
+	height: 32px;
+	margin: 0 0 8px;
+	padding: 0 10px;
+	box-sizing: border-box;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-bg-input);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+}
+
+#sidebar .home-dms-empty {
+	padding: 16px 8px;
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	line-height: 18px;
+}
+
+/* Network name under the nick */
+#sidebar .home-dm-row {
+	position: relative;
+}
+
+#sidebar .home-dms .channel-list-item {
+	height: 44px;
+}
+
+#sidebar .home-dms .channel-list-item .name {
+	align-self: flex-start;
+	padding-top: 4px;
+	line-height: 20px;
+}
+
+#sidebar .home-dm-row::after {
+	content: attr(data-network-name);
+	position: absolute;
+	left: 52px;
+	right: 40px;
+	top: 23px;
+	overflow: hidden;
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 16px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	pointer-events: none;
+}
+
+/* With Home open, no server is selected */
+#sidebar:has(.home.open) .network .channels {
+	display: none !important;
+}
+
+#sidebar:has(.home.open) .network .channel-list-item[data-type="lobby"]::after {
+	display: none !important;
+}
+
+#sidebar:has(.home.open) .network .channel-list-item[data-type="lobby"]:not(:hover) {
+	background-image: none;
+}
+
+#sidebar:has(.home.open) .network .channel-list-item[data-type="lobby"]:not(:hover) .lobby-wrap {
+	border-radius: 50%;
+	background-color: var(--dc-bg-lower);
+	color: var(--dc-text-strong);
 }
 
 /* --- User panel (footer) --- */
@@ -2280,33 +2441,34 @@ a,
 	#sidebar .network:has(.channel-list-item.active) .channels,
 	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channels,
 	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channels,
-	#sidebar .network:has(.channel-list-item.active) .dm-section,
-	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .dm-section,
-	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .dm-section {
+	#sidebar .home.open .home-dms {
 		background: var(--dc-m-bg);
 	}
 
-	#sidebar .network:has(.channel-list-item.active) .dm-section:has(.dm-list .channel-list-item),
-	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .dm-section:has(.dm-list .channel-list-item),
-	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .dm-section:has(.dm-list .channel-list-item) {
+	#sidebar .home.open .home-dms {
 		bottom: 84px;
-		border-top-color: var(--dc-m-hairline);
-		background: var(--dc-m-bg);
 	}
 
-	#sidebar .network:has(.channel-list-item.active):has(.dm-section .dm-list .channel-list-item) .channels,
-	#sidebar:not(:has(.channel-list-item.active)) .network.last-active:has(.dm-section .dm-list .channel-list-item) .channels,
-	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child:has(.dm-section .dm-list .channel-list-item) .channels {
-		bottom: calc(84px + 35%);
+	#sidebar .home-dms-header {
+		border: 0;
+		font-size: 18px;
+		font-weight: 700;
 	}
 
-	#sidebar .dm-section .dm-list .channel-list-item {
+	#sidebar .home-button {
+		border-radius: 16px;
+		background-color: var(--dc-m-surface);
+	}
+
+	#sidebar .dm-section .dm-list .channel-list-item,
+	#sidebar .home-dms .channel-list-item {
 		height: 48px;
 		border-radius: 10px;
 		font-size: 17px;
 	}
 
-	#sidebar .dm-section .dm-list .channel-list-item.active {
+	#sidebar .dm-section .dm-list .channel-list-item.active,
+	#sidebar .home-dms .channel-list-item.active {
 		background: var(--dc-m-selected);
 	}
 
