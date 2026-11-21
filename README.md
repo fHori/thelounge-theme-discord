@@ -13,13 +13,13 @@ A Discord-inspired theme for [The Lounge](https://thelounge.chat). It copies the
 
 Desktop uses Discord's **compact** display by default (time in the gutter, name and text on one line), which suits IRC. Phones always use the **cozy** display, like Discord's app.
 
-To use cozy on desktop too, open Settings → Appearance → Custom stylesheet and put this as the first line:
+To use cozy on desktop too, open Settings → Appearance → Theme options and set **Message display** to **Cozy**. The choice is saved with your other settings and follows you to your other devices when settings sync is on.
+
+On a Lounge without theme options, put this as the first line of Settings → Appearance → Custom stylesheet instead:
 
 ```css
 @import url("packages/thelounge-theme-discord/cozy.css");
 ```
-
-Remove the line to go back to compact. Once the fork's theme-module API exists, this becomes a normal setting.
 
 IRC has no profile pictures, so avatars are circles in each nick's colour.
 

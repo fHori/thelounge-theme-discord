@@ -37,7 +37,22 @@
       "logo-horizontal.svg",
       "logo-vertical.svg",
       "seedpool-avatars.user.js"
-    ]
+    ],
+    "options": {
+      "messageDisplay": {
+        "type": "select",
+        "label": "Message display",
+        "description": "Compact puts the name and text on one line, which suits IRC. Cozy shows avatars and puts the text under the name. Phones always use cozy.",
+        "default": "compact",
+        "choices": {
+          "compact": "Compact",
+          "cozy": "Cozy"
+        },
+        "css": {
+          "cozy": "cozy.css"
+        }
+      }
+    }
   },
   "main": "package.json",
   "devDependencies": {

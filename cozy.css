@@ -4,9 +4,9 @@
  * The theme defaults to Discord's compact display, which suits IRC. This file switches desktop
  * to the cozy display: avatar, "name  time" line, text below. Phones always use cozy.
  *
- * Turn it on: Settings → Appearance → Custom stylesheet, put this as the first line:
+ * Turn it on: Settings → Appearance → Theme options → Message display → Cozy (The Lounge
+ * builds with theme options). Elsewhere, put this as the first line of the custom stylesheet:
  *   @import url("packages/thelounge-theme-discord/cozy.css");
- * Turn it off: remove that line. (Later, a theme setting will toggle this file for you.)
  *
  * IRC has no profile pictures, so the avatar is a circle in the nick's colour.
  */
