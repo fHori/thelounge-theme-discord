@@ -1065,6 +1065,78 @@ a,
 	font-weight: 600;
 }
 
+/* Server messages (the lobby) and channel browser buttons, right of the server name */
+#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
+	padding-right: 84px;
+}
+
+#sidebar .network:has(.channel-list-item.active) .network-lobby-open,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .network-lobby-open,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .network-lobby-open,
+#sidebar .network:has(.channel-list-item.active) .network-browse,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .network-browse,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .network-browse {
+	position: fixed;
+	top: calc((var(--dc-header) - 32px) / 2);
+	z-index: 3;
+	display: block;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--dc-text-muted);
+	cursor: pointer;
+}
+
+#sidebar .network:has(.channel-list-item.active) .network-lobby-open,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .network-lobby-open,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .network-lobby-open {
+	left: calc(var(--dc-rail) + var(--dc-sidebar) - 76px);
+}
+
+#sidebar .network:has(.channel-list-item.active) .network-browse,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .network-browse,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .network-browse {
+	left: calc(var(--dc-rail) + var(--dc-sidebar) - 40px);
+}
+
+#sidebar .network-lobby-open::before,
+#sidebar .network-browse::before {
+	content: "";
+	display: block;
+	width: 20px;
+	height: 20px;
+	margin: auto;
+	background: currentcolor;
+	mask: var(--dc-icon) center / contain no-repeat;
+}
+
+/* Server messages: a terminal window */
+#sidebar .network-lobby-open::before {
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6Zm4.3 3.3a1 1 0 0 1 1.4 0l2 2a1 1 0 0 1 0 1.4l-2 2a1 1 0 1 1-1.4-1.4L7.6 12l-1.3-1.3a1 1 0 0 1 0-1.4ZM12 14a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2h-5Z'/%3E%3C/svg%3E");
+}
+
+/* Browse channels: a list with a hash */
+#sidebar .network-browse::before {
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 3.1a1 1 0 0 1 .8 1.2L9.9 6.5h3.5l.5-2.6a1 1 0 0 1 2 .4l-.5 2.2H17a1 1 0 1 1 0 2h-2l-.6 3H16a1 1 0 1 1 0 2h-2l-.5 2.6a1 1 0 0 1-2-.4l.5-2.2H8.6l-.5 2.6a1 1 0 0 1-2-.4l.5-2.2H5a1 1 0 1 1 0-2h2l.6-3H6a1 1 0 0 1 0-2h2l.5-2.6a1 1 0 0 1 1-.8Zm-.3 5.4-.6 3h3.4l.6-3H9.2ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z'/%3E%3C/svg%3E");
+}
+
+#sidebar .network-lobby-open:hover,
+#sidebar .network-browse:hover,
+#sidebar .network-lobby-open.active {
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-strong);
+}
+
+#sidebar:has(.home.open) .network-lobby-open,
+#sidebar:has(.home.open) .network-browse {
+	display: none !important;
+}
+
 /* --- User panel (footer) --- */
 
 #footer {
@@ -3334,6 +3406,17 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 	text-decoration: none;
 }
 
+#chat .channel-browser-network {
+	margin-left: 8px;
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: var(--dc-mod-selected);
+	color: var(--dc-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
 #chat .channel-browser-icon::before {
 	content: "#";
 	display: block;
@@ -3614,6 +3697,18 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 
 	#chat .chat-view .header > .rt-tooltip {
 		display: none;
+	}
+
+	/* With the member list open, its button comes back as an × to close it */
+	#viewport.userlist-open #chat .chat-view[data-type="channel"] .header > .rt-tooltip {
+		display: block;
+		order: 11;
+	}
+
+	#viewport.userlist-open #chat .chat-view[data-type="channel"] .header .rt::before {
+		content: "\f00d";
+		color: var(--dc-text-strong);
+		font-size: 20px;
 	}
 
 	/* Tapping the name opens the details page (core's .title-details over it) */
