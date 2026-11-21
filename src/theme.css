@@ -141,6 +141,7 @@ a,
 /* ---------- Sidebar: server rail + channel list ---------- */
 
 #sidebar {
+	flex-shrink: 0;
 	width: calc(var(--dc-rail) + var(--dc-sidebar));
 	background: var(--dc-bg-lowest);
 	color: var(--dc-text-muted);
@@ -1381,10 +1382,90 @@ a,
 	color: var(--dc-text-strong);
 }
 
+.window h1 {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 30px;
+}
+
 .window h2 {
 	font-size: 20px;
 	font-weight: 600;
-	border-bottom-color: var(--dc-border-subtle);
+	border-bottom: 0;
+}
+
+/* Help, edit network, changelog: Discord's wider content column */
+@media (width > 768px) {
+	#help .container,
+	#changelog .container,
+	#connect .container {
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 780px;
+		padding: 60px 40px 80px;
+	}
+}
+
+.window code,
+.window pre,
+#chat .irc-monospace {
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 4px;
+	background: var(--dc-bg-menu);
+	color: var(--dc-text-normal);
+	font-family: var(--dc-font-code);
+	font-size: 0.875em;
+}
+
+.window kbd {
+	min-width: 24px;
+	padding: 3px 6px;
+	border: 1px solid var(--dc-border-subtle);
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	background: var(--dc-bg-menu);
+	box-shadow: none;
+	color: var(--dc-text-normal);
+	font-size: 12px;
+	font-weight: 600;
+	text-shadow: none;
+}
+
+#version-checker {
+	padding: 12px 16px;
+	border: 1px solid var(--dc-border-subtle);
+	border-left: 4px solid var(--dc-text-muted);
+	border-radius: 8px;
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-normal);
+}
+
+#version-checker.up-to-date {
+	border-left-color: var(--dc-online);
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-normal);
+}
+
+#version-checker.up-to-date::before {
+	color: var(--dc-online);
+}
+
+#version-checker.new-version,
+#version-checker.new-packages {
+	border-left-color: var(--dc-brand);
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-normal);
+}
+
+#version-checker.error {
+	border-left-color: var(--dc-danger);
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-normal);
+}
+
+#version-checker.loading {
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-muted);
 }
 
 .window .input,
@@ -1411,7 +1492,12 @@ a,
 	color: #fff;
 	font-weight: 500;
 	letter-spacing: 0;
+	word-spacing: normal;
 	text-transform: none;
+}
+
+#settings .container .btn {
+	margin: 0 8px 8px 0;
 }
 
 .btn:hover,
@@ -1422,6 +1508,140 @@ a,
 
 .btn-small {
 	border-radius: 6px;
+}
+
+/* --- Settings on desktop: Discord's user settings (nav column on the left, centred content) --- */
+
+@media (width > 768px) {
+	#settings {
+		display: grid;
+		grid-template-columns: 254px minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr);
+		overflow: hidden;
+	}
+
+	#settings > .header {
+		display: none;
+	}
+
+	#settings .settings-menu {
+		position: static;
+		grid-column: 1;
+		width: auto;
+		margin: 0;
+		padding: 20px 8px 20px 16px;
+		overflow-y: auto;
+		background: var(--dc-bg-panel);
+		scrollbar-width: thin;
+	}
+
+	#settings > .container {
+		grid-column: 2;
+		width: auto;
+		margin: 0;
+		padding: 60px 40px 80px;
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+
+	#settings > .container > form {
+		max-width: 700px;
+		margin: 0 auto;
+	}
+}
+
+#settings .settings-menu h2 {
+	margin: 0 0 4px;
+	padding: 6px 10px;
+	border: 0;
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 16px;
+	text-transform: none;
+}
+
+#settings .settings-menu li {
+	font-size: 16px;
+}
+
+#settings .settings-menu li:not(:last-of-type) button {
+	margin-bottom: 2px;
+}
+
+#settings .settings-menu button {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: auto;
+	padding: 6px 10px;
+	border-radius: 8px;
+	color: var(--dc-text-muted);
+	font-family: var(--dc-font);
+	font-weight: 500;
+	line-height: 20px;
+}
+
+#settings .settings-menu button::before {
+	width: 20px;
+	margin: 0;
+	text-align: center;
+}
+
+#settings .settings-menu button:hover {
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-normal);
+}
+
+#settings .settings-menu button.active {
+	background: var(--dc-mod-selected);
+	color: var(--dc-text-strong);
+}
+
+/* Section headings: Discord's 20px titles, no rule under them */
+#settings .container h2 {
+	margin: 40px 0 16px;
+	padding: 0;
+	border: 0;
+	color: var(--dc-text-strong);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+#settings .container form > div > h2:first-child,
+#settings .container form > div > div:first-child > h2:first-child {
+	margin-top: 0;
+}
+
+#settings .opt {
+	color: var(--dc-text-normal);
+	font-size: 16px;
+	line-height: 20px;
+}
+
+#settings .opt input[type="checkbox"],
+#settings .opt input[type="radio"] {
+	accent-color: var(--dc-brand);
+}
+
+#settings .help,
+#settings .theme-option-description {
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	opacity: 1;
+}
+
+#settings .theme-credits {
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	opacity: 1;
+}
+
+#settings .settings-sync-panel {
+	border-radius: 8px;
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-normal);
 }
 
 /* ---------- Channel browser (/list): Discord's "Browse Channels" ---------- */
