@@ -255,7 +255,9 @@ a,
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='20'%3E%3Crect x='-4' width='8' height='20' rx='4' fill='%23fbfbfb'/%3E%3C/svg%3E");
 }
 
-#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"] {
+#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"],
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"],
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"] {
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='40'%3E%3Crect x='-4' width='8' height='40' rx='4' fill='%23fbfbfb'/%3E%3C/svg%3E");
 }
 
@@ -264,7 +266,9 @@ a,
 	display: none;
 }
 
-#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after {
+#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
 	display: block;
 }
 
@@ -283,7 +287,9 @@ a,
 }
 
 #sidebar .channel-list-item[data-type="lobby"]:hover .lobby-wrap,
-#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"] .lobby-wrap {
+#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"] .lobby-wrap,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"] .lobby-wrap,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"] .lobby-wrap {
 	border-radius: 12px;
 	background-color: var(--dc-brand);
 	color: #fff;
@@ -344,8 +350,11 @@ a,
 }
 
 /* Server-name header above the channel list (::after of the active network's icon).
-   position: fixed resolves against #sidebar, which core gives will-change: transform. */
-#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after {
+   position: fixed resolves against #sidebar,
+   which core gives will-change: transform. */
+#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
 	content: attr(data-name);
 	position: fixed;
 	left: var(--dc-rail);
@@ -377,7 +386,9 @@ a,
 	display: none;
 }
 
-#sidebar .network:has(.channel-list-item.active) .channels {
+#sidebar .network:has(.channel-list-item.active) .channels,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channels,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channels {
 	display: block;
 	position: absolute;
 	left: var(--dc-rail);
@@ -538,7 +549,9 @@ a,
 	display: none;
 }
 
-#sidebar .network:has(.channel-list-item.active) .dm-section:has(.dm-list .channel-list-item) {
+#sidebar .network:has(.channel-list-item.active) .dm-section:has(.dm-list .channel-list-item),
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active .dm-section:has(.dm-list .channel-list-item),
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .dm-section:has(.dm-list .channel-list-item) {
 	display: block;
 	position: absolute;
 	left: var(--dc-rail);
@@ -554,7 +567,9 @@ a,
 	z-index: 1;
 }
 
-#sidebar .network:has(.channel-list-item.active):has(.dm-section .dm-list .channel-list-item) .channels {
+#sidebar .network:has(.channel-list-item.active):has(.dm-section .dm-list .channel-list-item) .channels,
+#sidebar:not(:has(.channel-list-item.active)) .network.last-active:has(.dm-section .dm-list .channel-list-item) .channels,
+#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child:has(.dm-section .dm-list .channel-list-item) .channels {
 	bottom: calc(74px + 35%);
 }
 
@@ -1510,14 +1525,21 @@ a,
 	border-radius: 6px;
 }
 
-/* --- Settings on desktop: Discord's user settings (nav column on the left, centred content) --- */
+/* --- Settings on desktop: Discord's user settings, a modal over the whole app ---
+   Nav column on the left, centred content, × / Esc (core's .window-close) back to the
+   channel. Full screen on smaller windows, inset 40px with a dimmed backdrop on larger ones. */
 
 @media (width > 768px) {
 	#settings {
+		position: fixed;
+		inset: 0;
+		z-index: 100;
 		display: grid;
 		grid-template-columns: 254px minmax(0, 1fr);
 		grid-template-rows: minmax(0, 1fr);
+		height: auto;
 		overflow: hidden;
+		background: var(--dc-bg-lower);
 	}
 
 	#settings > .header {
@@ -1527,6 +1549,8 @@ a,
 	#settings .settings-menu {
 		position: static;
 		grid-column: 1;
+		grid-row: 1;
+		align-self: stretch;
 		width: auto;
 		margin: 0;
 		padding: 20px 8px 20px 16px;
@@ -1537,16 +1561,81 @@ a,
 
 	#settings > .container {
 		grid-column: 2;
+		grid-row: 1;
+		align-self: stretch;
 		width: auto;
 		margin: 0;
-		padding: 60px 40px 80px;
+		padding: 60px 72px 80px 40px;
 		overflow-y: auto;
+		background: var(--dc-bg-lower);
 		scrollbar-width: thin;
 	}
 
 	#settings > .container > form {
 		max-width: 700px;
 		margin: 0 auto;
+	}
+
+	#settings .window-close {
+		position: absolute;
+		top: 16px;
+		right: 16px;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		width: 36px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--dc-text-muted);
+		cursor: pointer;
+	}
+
+	#settings .window-close::before {
+		content: "";
+		width: 36px;
+		height: 36px;
+		box-sizing: border-box;
+		border: 2px solid currentcolor;
+		border-radius: 50%;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381828a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E")
+			center / 18px no-repeat;
+	}
+
+	#settings .window-close:hover {
+		color: var(--dc-text-normal);
+	}
+
+	#settings .window-close:hover::before {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efeff1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
+	}
+
+	#settings .window-close-key {
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1;
+	}
+}
+
+@media (width > 1100px) {
+	#settings {
+		padding: 40px;
+		background: rgb(0 0 0 / 70%);
+	}
+
+	#settings .settings-menu {
+		border-radius: 8px 0 0 8px;
+	}
+
+	#settings > .container {
+		border-radius: 0 8px 8px 0;
+	}
+
+	#settings .window-close {
+		top: 56px;
+		right: 56px;
 	}
 }
 
@@ -2136,23 +2225,32 @@ a,
 		margin: 15px 0;
 	}
 
-	/* --- Drawer: black rail, black channel panel with a big rounded corner --- */
+	/* --- Drawer: black rail,
+	black channel panel with a big rounded corner --- */
 
 	#sidebar,
 	#sidebar::before,
 	#sidebar .jump-to-input,
 	#sidebar .network:has(.channel-list-item.active) .channels,
-	#sidebar .network:has(.channel-list-item.active) .dm-section {
+	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channels,
+	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channels,
+	#sidebar .network:has(.channel-list-item.active) .dm-section,
+	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .dm-section,
+	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .dm-section {
 		background: var(--dc-m-bg);
 	}
 
-	#sidebar .network:has(.channel-list-item.active) .dm-section:has(.dm-list .channel-list-item) {
+	#sidebar .network:has(.channel-list-item.active) .dm-section:has(.dm-list .channel-list-item),
+	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .dm-section:has(.dm-list .channel-list-item),
+	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .dm-section:has(.dm-list .channel-list-item) {
 		bottom: 84px;
 		border-top-color: var(--dc-m-hairline);
 		background: var(--dc-m-bg);
 	}
 
-	#sidebar .network:has(.channel-list-item.active):has(.dm-section .dm-list .channel-list-item) .channels {
+	#sidebar .network:has(.channel-list-item.active):has(.dm-section .dm-list .channel-list-item) .channels,
+	#sidebar:not(:has(.channel-list-item.active)) .network.last-active:has(.dm-section .dm-list .channel-list-item) .channels,
+	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child:has(.dm-section .dm-list .channel-list-item) .channels {
 		bottom: calc(84px + 35%);
 	}
 
@@ -2172,7 +2270,9 @@ a,
 		border-top-left-radius: 24px;
 	}
 
-	#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after {
+	#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
+	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
+	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
 		background: transparent;
 		border: 0;
 		font-size: 18px;
