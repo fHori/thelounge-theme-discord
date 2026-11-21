@@ -1424,6 +1424,210 @@ a,
 	border-radius: 6px;
 }
 
+/* ---------- Channel browser (/list): Discord's "Browse Channels" ---------- */
+
+/* Special views (channel list, ban list...) sit in one .msg: keep message layouts off it */
+#chat .chat-view[data-type="special"] .messages > .msg {
+	display: block;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+}
+
+#chat .chat-view[data-type="special"] .messages > .msg:hover {
+	background: none;
+}
+
+#chat .channel-browser {
+	max-width: none;
+	padding: 16px 16px 32px;
+}
+
+#chat .channel-browser-header {
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+#chat .channel-browser-title {
+	padding: 0;
+	border: 0;
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+#chat .channel-browser-count {
+	color: var(--dc-text-muted);
+	font-size: 14px;
+}
+
+#chat .channel-browser-tools {
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+#chat .channel-browser-search {
+	height: 40px;
+	padding: 0 12px 0 38px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 8px;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381828a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E")
+			12px center / 18px no-repeat,
+		var(--dc-bg-lowest);
+	color: var(--dc-text-normal);
+	font-size: 16px;
+	box-shadow: none;
+}
+
+#chat .channel-browser-search::placeholder {
+	color: var(--dc-text-muted);
+}
+
+#chat .channel-browser-search:focus {
+	border-color: var(--dc-brand);
+}
+
+#chat .channel-browser-sort select {
+	height: 40px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 8px;
+	background-color: var(--dc-bg-lowest);
+	color: var(--dc-text-normal);
+	box-shadow: none;
+}
+
+#chat .channel-browser-status {
+	color: var(--dc-text-muted);
+	font-size: 14px;
+}
+
+#chat .channel-browser-group {
+	margin: 20px 0 8px;
+	color: var(--dc-text-strong);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 24px;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+#chat .channel-browser-list {
+	overflow: hidden;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 8px;
+	background: var(--dc-bg-panel);
+}
+
+#chat .channel-browser-item {
+	column-gap: 16px;
+	row-gap: 2px;
+	min-height: 56px;
+	padding: 8px 16px 8px 12px;
+	border-bottom: 1px solid var(--dc-border-subtle);
+}
+
+#chat .channel-browser-item:last-child {
+	border-bottom: 0;
+}
+
+#chat .channel-browser-item:hover {
+	background: var(--dc-mod-hover);
+}
+
+#chat .channel-browser-name {
+	gap: 8px;
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 20px;
+}
+
+#chat .channel-browser-item:not(.joined) .channel-browser-name {
+	color: var(--dc-text-normal);
+}
+
+#chat .channel-browser-name:hover .channel-browser-label {
+	text-decoration: none;
+}
+
+#chat .channel-browser-icon::before {
+	content: "#";
+	display: block;
+	width: 20px;
+	color: var(--dc-text-muted);
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 20px;
+	text-align: center;
+}
+
+#chat .channel-browser-meta {
+	gap: 0;
+	padding-left: 28px;
+	font-size: 12px;
+	line-height: 16px;
+}
+
+#chat .channel-browser-users {
+	color: var(--dc-text-muted);
+}
+
+#chat .channel-browser-topic {
+	color: var(--dc-text-normal);
+}
+
+#chat .channel-browser-topic::before {
+	content: "•";
+	margin: 0 8px;
+	color: var(--dc-text-muted);
+}
+
+/* The join button is Discord's checkbox: filled and ticked once joined */
+#chat .channel-browser-join {
+	position: relative;
+	width: 24px;
+	min-width: 0;
+	height: 24px;
+	padding: 0;
+	border: 1px solid rgb(151 151 159 / 40%);
+	border-radius: 6px;
+	background: transparent;
+	color: transparent;
+	font-size: 0;
+}
+
+#chat .channel-browser-join:hover:not(:disabled) {
+	border-color: var(--dc-text-muted);
+	background: transparent;
+}
+
+#chat .channel-browser-join[aria-pressed="true"],
+#chat .channel-browser-join[aria-pressed="true"]:hover {
+	border-color: var(--dc-brand);
+	background: var(--dc-brand);
+}
+
+#chat .channel-browser-join[aria-pressed="true"]::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E")
+		center / 18px no-repeat;
+}
+
+#chat .channel-browser-join.pending:disabled {
+	border-color: var(--dc-brand);
+	opacity: 1;
+	animation: dc-join-pending 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes dc-join-pending {
+	to {
+		background: hsl(235 86% 65% / 35%);
+	}
+}
+
 /* ---------- Narrow screens: Discord's phone layout ---------- */
 
 @media (width <= 768px) {
