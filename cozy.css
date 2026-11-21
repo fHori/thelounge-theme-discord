@@ -168,7 +168,7 @@
 		display: none;
 	}
 
-	/* Status lines like Discord's system messages: the icon sits in the avatar column,
+	/* Status lines and /me like Discord's system messages: the icon sits in the avatar column,
 	   the time shows after the text on hover */
 	#chat .msg[data-type="join"],
 	#chat .msg[data-type="part"],
@@ -177,7 +177,8 @@
 	#chat .msg[data-type="nick"],
 	#chat .msg[data-type="kick"],
 	#chat .msg[data-type="topic"],
-	#chat .msg[data-type="condensed"] {
+	#chat .msg[data-type="condensed"],
+	#chat .msg[data-type="action"] {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -192,7 +193,8 @@
 	#chat .msg[data-type="nick"] .from::before,
 	#chat .msg[data-type="kick"] .from::before,
 	#chat .msg[data-type="topic"] .from::before,
-	#chat .msg[data-type="condensed"] .from::before {
+	#chat .msg[data-type="condensed"] .from::before,
+	#chat .msg[data-type="action"] .from::before {
 		position: absolute;
 		left: 16px;
 		top: 4px;
@@ -208,7 +210,8 @@
 	#chat .msg[data-type="nick"] .content,
 	#chat .msg[data-type="kick"] .content,
 	#chat .msg[data-type="topic"] .content,
-	#chat .msg[data-type="condensed"] .content {
+	#chat .msg[data-type="condensed"] .content,
+	#chat .msg[data-type="action"] .content {
 		order: 1;
 		min-width: 0;
 	}
@@ -220,7 +223,8 @@
 	#chat .msg[data-type="nick"] .time,
 	#chat .msg[data-type="kick"] .time,
 	#chat .msg[data-type="topic"] .time,
-	#chat .msg[data-type="condensed"] .time {
+	#chat .msg[data-type="condensed"] .time,
+	#chat .msg[data-type="action"] .time {
 		position: static;
 		order: 2;
 		width: auto;
