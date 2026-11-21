@@ -828,6 +828,91 @@ a,
 	margin-right: auto;
 }
 
+/* Who you are on the current network (core's .footer-identity): avatar, nick, network */
+#footer .footer-identity {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 auto;
+	min-width: 0;
+	order: -1;
+	height: 42px;
+	margin-left: -4px;
+	padding: 0 8px 0 4px;
+	border-radius: 8px;
+	cursor: default;
+}
+
+#footer .footer-identity:hover {
+	background: var(--dc-mod-hover);
+}
+
+#footer:has(.footer-identity)::before {
+	display: none;
+}
+
+#footer .footer-avatar {
+	position: relative;
+	flex: 0 0 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-brand);
+}
+
+#footer .footer-avatar::before {
+	content: var(--tl-initials, "");
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* Status dot: green when connected, grey when not */
+#footer .footer-avatar::after {
+	content: "";
+	position: absolute;
+	right: -2px;
+	bottom: -2px;
+	width: 10px;
+	height: 10px;
+	border: 3px solid var(--dc-bg-panel);
+	border-radius: 50%;
+	background: var(--dc-online);
+}
+
+#footer .footer-identity[data-status="offline"] .footer-avatar::after {
+	background: var(--dc-offline);
+}
+
+#footer .footer-names {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 18px;
+}
+
+#footer .footer-nick,
+#footer .footer-status {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+#footer .footer-nick {
+	color: var(--dc-text-strong);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+#footer .footer-status {
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	line-height: 14px;
+}
+
 #footer .tooltipped {
 	display: inline-flex;
 }
@@ -1937,6 +2022,33 @@ a,
 
 	#chat form.message-search button.search {
 		display: none;
+	}
+}
+
+/* --- Header search on the far right, after the icons, like Discord --- */
+
+#chat .header form.message-search {
+	order: 10;
+	margin-left: 8px;
+}
+
+/* --- Member list runs the full height; the message box stops at it (desktop) --- */
+
+@media (width > 768px) {
+	#viewport.userlist-open #chat .chat-view[data-type="channel"] .userlist {
+		position: fixed;
+		top: var(--dc-header);
+		right: 0;
+		bottom: 0;
+		z-index: 2;
+	}
+
+	#viewport.userlist-open #chat .chat-view[data-type="channel"] .chat-content {
+		padding-right: var(--dc-members);
+	}
+
+	#viewport.userlist-open #chat-container:has(.chat-view[data-type="channel"]) #form {
+		margin-right: calc(var(--dc-members) + 16px);
 	}
 }
 
