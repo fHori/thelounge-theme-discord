@@ -61,6 +61,9 @@
 	--dc-font-code: "gg mono", "Source Code Pro", Consolas, "Andale Mono WT", "Andale Mono", "Lucida Console", "DejaVu Sans Mono", "Liberation Mono", Monaco, "Courier New", monospace;
 
 	--dc-rail: 72px;
+
+	/* Ask core for the quick switcher (Ctrl+K) */
+	--tl-quick-switcher: 1;
 	--dc-sidebar: 303px;
 	--dc-members: 264px;
 	--dc-header: 49px;
@@ -167,8 +170,13 @@ a,
 	display: none;
 }
 
-/* Jump-to box becomes the search button at the top of the channel column */
+/* The jump-to box reads as "search this server" here: the quick switcher (Ctrl+K,
+   "Find or start a conversation" in Home) replaces it */
 #sidebar .jump-to-input {
+	display: none !important;
+}
+
+#sidebar .jump-to-input-unused {
 	position: absolute;
 	left: var(--dc-rail);
 	top: var(--dc-header);
@@ -392,7 +400,7 @@ a,
 	display: block;
 	position: absolute;
 	left: var(--dc-rail);
-	top: calc(var(--dc-header) + 44px);
+	top: calc(var(--dc-header) + 8px);
 	bottom: 74px;
 	width: var(--dc-sidebar);
 	padding: 8px 8px 16px;
@@ -802,6 +810,259 @@ a,
 	border-radius: 50%;
 	background-color: var(--dc-bg-lower);
 	color: var(--dc-text-strong);
+}
+
+/* The quick switcher does what Home's own filter box did */
+#sidebar .home-dms-filter {
+	display: none;
+}
+
+/* "Find or start a conversation": opens the quick switcher, at the top of Home */
+#sidebar .home.open .quick-switcher-open {
+	position: fixed;
+	left: calc(var(--dc-rail) + 8px);
+	top: calc(var(--dc-header) + 8px);
+	display: block;
+	width: calc(var(--dc-sidebar) - 16px);
+	height: 30px;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-bg-input);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+#sidebar .home.open .quick-switcher-open:hover {
+	color: var(--dc-text-strong);
+}
+
+/* Rail buttons under the servers: add a network (+), browse channels (compass) */
+#sidebar .rail-actions {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 0 0 12px;
+}
+
+#sidebar .rail-action {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--dc-bg-lower);
+	color: var(--dc-text-normal);
+	cursor: pointer;
+	transition: border-radius 0.15s ease-out, background-color 0.15s ease-out;
+}
+
+#sidebar .rail-action::before {
+	content: "";
+	display: block;
+	width: 22px;
+	height: 22px;
+	margin: auto;
+	background: currentcolor;
+	mask: var(--dc-icon) center / contain no-repeat;
+}
+
+#sidebar .rail-add-network::before {
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Zm1-16a1 1 0 1 0-2 0v4H7a1 1 0 1 0 0 2h4v4a1 1 0 1 0 2 0v-4h4a1 1 0 1 0 0-2h-4V7Z'/%3E%3C/svg%3E");
+}
+
+#sidebar .rail-browse::before {
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Zm4.2-15.9c.4-.2.8.2.7.7l-2 5.7a2 2 0 0 1-1.2 1.2l-5.7 2c-.5.1-.9-.3-.7-.7l2-5.7a2 2 0 0 1 1.2-1.2l5.7-2ZM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z'/%3E%3C/svg%3E");
+}
+
+#sidebar .rail-action:hover {
+	border-radius: 12px;
+	background: var(--dc-online);
+	color: #fff;
+}
+
+/* The + in the user panel moved to the rail */
+#footer .tooltipped:has(.connect) {
+	display: none;
+}
+
+/* The quick switcher (Ctrl+K) */
+.quick-switcher-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 18vh 16px 16px;
+	background: rgb(0 0 0 / 70%);
+}
+
+.quick-switcher {
+	display: flex;
+	flex-direction: column;
+	width: min(570px, 100%);
+	max-height: 64vh;
+	padding: 20px;
+	box-sizing: border-box;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 8px;
+	background: var(--dc-bg-popout);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+	color: var(--dc-text-normal);
+	font-family: var(--dc-font);
+}
+
+.quick-switcher-input {
+	flex: none;
+	height: 70px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-bg-lowest);
+	color: var(--dc-text-strong);
+	font: inherit;
+	font-size: 20px;
+	outline: none;
+}
+
+.quick-switcher-input::placeholder {
+	color: var(--dc-text-muted);
+}
+
+.quick-switcher-results {
+	flex: 1;
+	min-height: 0;
+	margin-top: 12px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+}
+
+.quick-switcher-heading {
+	padding: 4px 8px 8px;
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+.quick-switcher-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: 36px;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: var(--dc-text-normal);
+	font: inherit;
+	font-size: 16px;
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+}
+
+.quick-switcher-item.selected {
+	background: var(--dc-mod-selected);
+	color: var(--dc-text-strong);
+}
+
+.quick-switcher-icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.quick-switcher-item.type-channel .quick-switcher-icon::before {
+	content: "#";
+	font-size: 22px;
+	font-weight: 400;
+}
+
+.quick-switcher-item.type-lobby .quick-switcher-icon {
+	border-radius: 7px;
+	background: var(--dc-bg-lower);
+	color: var(--dc-text-strong);
+	text-transform: uppercase;
+}
+
+.quick-switcher-item:is(.type-query, .type-start) .quick-switcher-icon::before {
+	content: var(--tl-initials, "");
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	-webkit-text-fill-color: #fff;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, currentcolor;
+	font-size: 9px;
+	font-weight: 600;
+}
+
+.quick-switcher-label {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.quick-switcher-unread {
+	min-width: 16px;
+	padding: 0 5px;
+	border-radius: 8px;
+	background: var(--dc-red);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 16px;
+	text-align: center;
+}
+
+.quick-switcher-network {
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.quick-switcher-empty {
+	padding: 16px 8px;
+	color: var(--dc-text-muted);
+}
+
+.quick-switcher-tip {
+	margin-top: 12px;
+	color: var(--dc-text-muted);
+	font-size: 12px;
+}
+
+.quick-switcher-tip kbd {
+	min-width: 0;
+	margin: 0 2px;
+	padding: 1px 5px;
+	border: 0;
+	box-shadow: none;
+	text-shadow: none;
+	border-radius: 3px;
+	background: var(--dc-bg-lowest);
+	color: var(--dc-text-normal);
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 600;
 }
 
 /* --- User panel (footer) --- */
