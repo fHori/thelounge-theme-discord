@@ -167,4 +167,66 @@
 	#chat .msg[data-type="action"] .from .user::before {
 		display: none;
 	}
+
+	/* Status lines like Discord's system messages: the icon sits in the avatar column,
+	   the time shows after the text on hover */
+	#chat .msg[data-type="join"],
+	#chat .msg[data-type="part"],
+	#chat .msg[data-type="quit"],
+	#chat .msg[data-type="mode"],
+	#chat .msg[data-type="nick"],
+	#chat .msg[data-type="kick"],
+	#chat .msg[data-type="topic"],
+	#chat .msg[data-type="condensed"] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0;
+		position: relative;
+	}
+
+	#chat .msg[data-type="join"] .from::before,
+	#chat .msg[data-type="part"] .from::before,
+	#chat .msg[data-type="quit"] .from::before,
+	#chat .msg[data-type="mode"] .from::before,
+	#chat .msg[data-type="nick"] .from::before,
+	#chat .msg[data-type="kick"] .from::before,
+	#chat .msg[data-type="topic"] .from::before,
+	#chat .msg[data-type="condensed"] .from::before {
+		position: absolute;
+		left: 16px;
+		top: 4px;
+		width: 40px;
+		margin: 0;
+		text-align: center;
+	}
+
+	#chat .msg[data-type="join"] .content,
+	#chat .msg[data-type="part"] .content,
+	#chat .msg[data-type="quit"] .content,
+	#chat .msg[data-type="mode"] .content,
+	#chat .msg[data-type="nick"] .content,
+	#chat .msg[data-type="kick"] .content,
+	#chat .msg[data-type="topic"] .content,
+	#chat .msg[data-type="condensed"] .content {
+		order: 1;
+		min-width: 0;
+	}
+
+	#chat .msg[data-type="join"] .time,
+	#chat .msg[data-type="part"] .time,
+	#chat .msg[data-type="quit"] .time,
+	#chat .msg[data-type="mode"] .time,
+	#chat .msg[data-type="nick"] .time,
+	#chat .msg[data-type="kick"] .time,
+	#chat .msg[data-type="topic"] .time,
+	#chat .msg[data-type="condensed"] .time {
+		position: static;
+		order: 2;
+		width: auto;
+		margin-left: 8px;
+		color: var(--dc-text-muted);
+		font-size: 12px;
+		text-align: left;
+	}
 }

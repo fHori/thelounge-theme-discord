@@ -1284,7 +1284,8 @@ a,
 	line-height: 13px;
 }
 
-/* Link previews: Discord embed card */
+/* Link previews: Discord embeds. Websites get a card (text left, thumbnail right),
+   images and videos show large on their own. */
 #chat .preview,
 #chat .msg .preview {
 	margin-left: 0;
@@ -1293,33 +1294,123 @@ a,
 #chat .toggle-content {
 	margin-top: 4px;
 	border-radius: 4px;
-	border-left: 4px solid var(--dc-bg-input);
 	background: var(--dc-bg-popout);
+	box-shadow: none;
 	color: var(--dc-text-normal);
+}
+
+#chat .toggle-content.toggle-type-link {
+	max-width: 432px;
+	padding: 8px 16px 16px 12px;
+	box-sizing: border-box;
+	border: 1px solid var(--dc-border-subtle);
+	border-left: 4px solid var(--dc-bg-menu);
+	gap: 16px;
+}
+
+#chat .toggle-type-link .toggle-text {
+	order: 1;
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	white-space: normal;
+}
+
+#chat .toggle-type-link .toggle-thumbnail {
+	order: 2;
+	flex: none;
+	margin-top: 8px;
+}
+
+#chat .toggle-type-link .thumb {
+	max-width: 80px;
+	max-height: 80px;
+	border-radius: 4px;
+	object-fit: cover;
 }
 
 #chat .toggle-content .head {
+	margin-top: 8px;
 	color: var(--dc-text-link);
+	font-size: 16px;
 	font-weight: 600;
+	line-height: 22px;
+}
+
+#chat .toggle-content .head .overflowable {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#chat .toggle-content .head a:hover {
+	text-decoration: underline;
 }
 
 #chat .toggle-content .body {
+	margin-top: 8px;
 	color: var(--dc-text-normal);
+	font-size: 14px;
+	line-height: 18px;
 }
 
-#chat .toggle-content .toggle-text {
-	padding: 8px 12px 12px;
+#chat .toggle-type-link:not(.opened) .body a {
+	display: -webkit-box;
+	overflow: hidden;
+	white-space: normal;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
 }
 
-#chat .toggle-content img,
-#chat .toggle-content video {
-	border-radius: 4px;
+#chat .toggle-type-image,
+#chat .toggle-type-video {
+	border: 0;
+	background: transparent;
+}
+
+#chat .toggle-type-image img {
+	max-width: min(400px, 100%);
+	max-height: 300px;
+	border-radius: 8px;
+}
+
+#chat .toggle-type-video video {
+	max-width: min(400px, 100%);
+	max-height: 300px;
+	border-radius: 8px;
+}
+
+#chat .toggle-type-error {
+	border: 1px solid var(--dc-border-subtle);
+	color: var(--dc-text-muted);
 }
 
 /* Scroll-to-bottom button */
 #chat .scroll-down {
-	background: var(--dc-bg-popout);
+	background: none;
 	border-radius: 50%;
+}
+
+/* No tooltip arrow, just a dark round button with a white chevron */
+#chat .scroll-down::before,
+#chat .scroll-down::after {
+	display: none !important;
+}
+
+#chat .scroll-down-arrow {
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--dc-border-subtle);
+	background: var(--dc-bg-popout);
+	box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
+	color: var(--dc-text-strong);
+	font-size: 18px;
+	line-height: 38px;
+}
+
+#chat .scroll-down:hover .scroll-down-arrow {
+	border-color: var(--dc-brand);
+	background: var(--dc-brand);
+	color: #fff;
 }
 
 /* It lives in the same box as the member list; keep it over the chat */
@@ -1333,9 +1424,6 @@ a,
 	}
 }
 
-#chat .scroll-down-arrow {
-	border-color: var(--dc-text-strong);
-}
 
 /* Nick colours, brightened for the dark background */
 .user.color-1,
@@ -1407,7 +1495,7 @@ a,
 
 #form {
 	min-height: 56px;
-	margin: 0 16px 24px;
+	margin: 0 16px 8px;
 	padding: 0 8px 0 16px;
 	border: 0;
 	border-radius: 8px;
@@ -2061,6 +2149,7 @@ a,
 }
 
 #form #upload,
+#form #gif,
 #form #emoji {
 	width: 32px;
 	height: 32px;
@@ -2069,8 +2158,11 @@ a,
 }
 
 #form #upload::before,
+#form #gif::before,
 #form #emoji::before {
 	content: "";
+	padding: 0;
+	border: 0;
 	display: block;
 	width: 24px;
 	height: 24px;
@@ -2080,7 +2172,11 @@ a,
 }
 
 #form #upload::before {
-	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Zm1-16a1 1 0 1 0-2 0v4H7a1 1 0 1 0 0 2h4v4a1 1 0 1 0 2 0v-4h4a1 1 0 1 0 0-2h-4V7Z'/%3E%3C/svg%3E");
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7v7a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4Z'/%3E%3C/svg%3E");
+}
+
+#form #gif::before {
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6Zm4.4 3.2c-1 .6-1.5 1.6-1.5 2.8s.5 2.2 1.5 2.8c.9.6 2.1.6 3 0l.4-.3V12h-2.1v1.1h.9v.7c-.6.3-1.2.3-1.7 0-.6-.4-.9-1-.9-1.8s.3-1.4.9-1.8c.5-.3 1.2-.3 1.8.1l.6-.9c-1-.7-2.1-.8-2.9-.2ZM12 9h-1.2v6H12V9Zm1.6 0H18v1.1h-3.2v1.4h2.8v1.1h-2.8V15h-1.2V9Z'/%3E%3C/svg%3E");
 }
 
 #form #emoji::before {
@@ -2088,6 +2184,8 @@ a,
 }
 
 #form #upload:hover,
+#form #gif:hover,
+#form #gif[aria-expanded="true"],
 #form #emoji:hover,
 #form #emoji[aria-expanded="true"] {
 	color: var(--dc-text-strong);
@@ -2099,62 +2197,170 @@ a,
 }
 
 html[data-theme-composer-upload="false"] #form #upload-tooltip,
-html[data-theme-composer-emoji="false"] #form .emoji-picker-wrap {
+html[data-theme-composer-gif="false"] #form #gif,
+html[data-theme-composer-emoji="false"] #form #emoji {
 	display: none;
 }
 
-/* The picker */
-.emoji-picker {
+/* The GIF / emoji picker */
+.expression-picker {
 	right: -8px;
+	width: min(498px, calc(100vw - 20px));
+	height: min(490px, 70vh);
 	border: 1px solid var(--dc-border-subtle);
 	background: var(--dc-bg-popout);
 	box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
 }
 
-.emoji-picker .emoji-picker-search {
-	height: 32px;
-	padding: 0 10px;
-	border: 0;
-	border-radius: 6px;
-	background: var(--dc-bg-lowest);
+.expression-picker-tabs {
+	gap: 8px;
+	padding: 16px 16px 0;
+}
+
+.expression-picker-tab {
+	padding: 2px 8px;
+	border-radius: 4px;
 	color: var(--dc-text-normal);
 	font-size: 14px;
+	font-weight: 500;
+	line-height: 24px;
+}
+
+.expression-picker-tab:hover {
+	background: var(--dc-mod-hover);
+}
+
+.expression-picker-tab[aria-selected="true"] {
+	background: var(--dc-mod-selected);
+	color: var(--dc-text-strong);
+}
+
+.emoji-picker-top,
+.gif-picker-top {
+	gap: 12px;
+	padding: 12px 16px;
+}
+
+.expression-picker .expression-picker-search {
+	height: 40px;
+	padding: 0 12px 0 38px;
+	border: 1px solid var(--dc-brand);
+	border-radius: 8px;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381828a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E")
+			12px center / 18px no-repeat,
+		var(--dc-bg-lowest);
+	color: var(--dc-text-normal);
+	font-size: 16px;
 	box-shadow: none;
 }
 
-.emoji-picker-tabs,
-.emoji-picker-footer {
+.expression-picker .expression-picker-search::placeholder {
+	color: var(--dc-text-muted);
+}
+
+.emoji-picker-big {
+	font-size: 30px;
+}
+
+.emoji-picker-body {
 	border-color: var(--dc-border-subtle);
 }
 
-.emoji-picker-tab:hover,
-.emoji-picker-item:hover {
+.emoji-picker-rail {
+	width: 48px;
+	padding: 8px 4px;
+	background: var(--dc-bg-lowest);
+}
+
+.emoji-picker-rail-item {
+	height: 40px;
+	border-radius: 8px;
+	font-size: 22px;
+}
+
+.emoji-picker-rail-item:hover {
 	background: var(--dc-mod-hover);
 }
 
 .emoji-picker-group {
+	padding: 12px 4px 6px;
 	background: var(--dc-bg-popout);
-	color: var(--dc-text-muted);
-	font-size: 12px;
+	color: var(--dc-text-normal);
+	font-size: 14px;
 	font-weight: 600;
-	letter-spacing: 0.02em;
+	letter-spacing: 0;
 	text-transform: none;
+}
+
+.emoji-picker-group:hover {
+	color: var(--dc-text-strong);
+}
+
+.emoji-picker-group-icon {
+	filter: grayscale(1) brightness(1.4);
 }
 
 .emoji-picker-item {
 	border-radius: 6px;
-	font-size: 28px;
+}
+
+.emoji-picker-item:hover {
+	background: var(--dc-mod-hover);
 }
 
 .emoji-picker-footer {
+	height: 48px;
+	border-color: var(--dc-border-subtle);
 	background: var(--dc-bg-panel);
-	color: var(--dc-text-normal);
+	color: var(--dc-text-strong);
+	font-size: 16px;
 	font-weight: 600;
 }
 
 .emoji-picker-hint {
 	color: var(--dc-text-muted);
+	font-size: 14px;
 	font-weight: 400;
+}
+
+.gif-picker-back {
+	color: var(--dc-text-muted);
+}
+
+.gif-picker-grid {
+	padding: 0 16px 16px;
+}
+
+.gif-picker-tiles {
+	gap: 12px;
+}
+
+.gif-picker-tile {
+	height: 110px;
+	border-radius: 8px;
+	background-color: var(--dc-bg-lowest);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.gif-picker-tile.favorites {
+	background: hsl(235 86% 65% / 75%);
+}
+
+.gif-picker-item {
+	border-radius: 8px;
+	background: var(--dc-bg-lowest);
+}
+
+.gif-picker-footer {
+	border-color: var(--dc-border-subtle);
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-muted);
+}
+
+.expression-picker-empty {
+	color: var(--dc-text-muted);
 }
 
 /* ---------- Channel browser (/list): Discord's "Browse Channels" ---------- */
