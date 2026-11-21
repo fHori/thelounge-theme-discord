@@ -1733,6 +1733,52 @@ a,
 	color: var(--dc-text-normal);
 }
 
+/* --- Message search: Discord's always-visible search box in the channel header (desktop) --- */
+
+@media (width > 768px) {
+	#chat form.message-search .input-wrapper {
+		position: static;
+		height: auto;
+		overflow: visible;
+		background: none;
+	}
+
+	#chat form.message-search .input-wrapper input {
+		width: 214px;
+		min-width: 0;
+		height: 32px !important;
+		margin: 0 8px 0 0;
+		padding: 0 32px 0 10px;
+		border: 1px solid var(--dc-border-subtle);
+		border-radius: 8px;
+		background:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381828a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E")
+				right 9px center / 16px no-repeat,
+			var(--dc-bg-lowest);
+		color: var(--dc-text-normal);
+		font-size: 14px;
+		transition: width 0.15s ease;
+	}
+
+	#chat form.message-search .input-wrapper input:focus {
+		width: 300px;
+		min-width: 0;
+		border-color: var(--dc-brand);
+	}
+
+	#chat form.message-search .input-wrapper input::placeholder {
+		color: var(--dc-text-muted);
+	}
+
+	#chat form.message-search .input-wrapper input::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	#chat form.message-search button.search {
+		display: none;
+	}
+}
+
 /* ---------- Channel browser (/list): Discord's "Browse Channels" ---------- */
 
 /* Special views (channel list, ban list...) sit in one .msg: keep message layouts off it */
