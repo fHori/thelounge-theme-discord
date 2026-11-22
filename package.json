@@ -32,6 +32,13 @@
       "profilePanel": true,
       "homeDms": true
     },
+    "recommends": [
+      {
+        "name": "thelounge-tracker-avatars",
+        "description": "tracker profile pictures in the member list, messages and DMs",
+        "install": "thelounge install github:fHori/thelounge-tracker-avatars"
+      }
+    ],
     "options": {
       "messageDisplay": {
         "type": "select",

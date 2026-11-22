@@ -25,7 +25,7 @@ IRC has no profile pictures, so avatars are circles in each nick's colour.
 
 ## Tracker avatars
 
-IRC has no profile pictures; without anything else, avatars are circles in each nick's colour with their initials. With the [thelounge-tracker-avatars](https://github.com/fHori/thelounge-tracker-avatars) package installed (and allowed to run server code), tracker profile pictures (Seedpool out of the box) show in the member list, cozy messages, DMs and profiles. The package serves its own userscript, made for your Lounge; see its README.
+IRC has no profile pictures; without anything else, avatars are circles in each nick's colour with their initials. The theme recommends (but doesn't require) the [thelounge-tracker-avatars](https://github.com/fHori/thelounge-tracker-avatars) package: `thelounge install` mentions it, and Settings shows a note while it isn't installed. With it installed (and allowed to run server code), tracker profile pictures (Seedpool out of the box) show in the member list, cozy messages, DMs and profiles. The package serves its own userscript, made for your Lounge; see its README.
 
 ## Install
 
