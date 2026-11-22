@@ -50,3 +50,10 @@ GitHub installs (`github:fHori/thelounge-theme-discord#vX.Y.Z`) will work once t
 ## Research material
 
 `research/` holds screenshots, measurements and notes used during development. It is git-ignored, so it never lands in the repo or the package.
+
+## Client module and features
+
+`client.js` is the theme's client module (The Lounge theme client API, version 1). It adds the parts of Discord's layout that aren't just styling to core's slots: the + and compass buttons on the server rail, the server messages and channel browser buttons by the server name, the user panel, "N online" under a channel's name on phones, and the close button of the settings modal.
+
+The theme also turns on these optional core features by default (`"features"` in `package.json`): quick switcher, Discover, conversation details, the profile next to private conversations, and all conversations in one place. Users can still turn each one off in Settings → Appearance → Features.
+

@@ -61,9 +61,6 @@
 	--dc-font-code: "gg mono", "Source Code Pro", Consolas, "Andale Mono WT", "Andale Mono", "Lucida Console", "DejaVu Sans Mono", "Liberation Mono", Monaco, "Courier New", monospace;
 
 	--dc-rail: 72px;
-
-	/* Ask core for the quick switcher (Ctrl+K) */
-	--tl-quick-switcher: 1;
 	--dc-sidebar: 303px;
 	--dc-members: 264px;
 	--dc-header: 49px;
@@ -884,8 +881,9 @@ a,
 	color: #fff;
 }
 
-/* The + in the user panel moved to the rail */
-#footer .tooltipped:has(.connect) {
+/* The + and Discover in the user panel are on the rail instead */
+#footer .tooltipped:has(.connect),
+#footer .tooltipped:has(.discover) {
 	display: none;
 }
 
@@ -1135,6 +1133,33 @@ a,
 #sidebar:has(.home.open) .network-lobby-open,
 #sidebar:has(.home.open) .network-browse {
 	display: none !important;
+}
+
+/* Core's default styles for Home, the switcher button and DM rows, undone for this layout */
+#sidebar .home-button::after {
+	content: none;
+}
+
+#sidebar .home.open .home-dms-header {
+	display: block;
+}
+
+#sidebar .home-dm-row::after {
+	transform: none;
+}
+
+#sidebar .home.open .quick-switcher-open {
+	margin: 0;
+}
+
+#chat .details-member-avatar,
+#chat .details-link-avatar {
+	display: inline-flex;
+}
+
+/* "N online" is for phones; desktop has the member list button */
+#chat .header .title-online {
+	display: none;
 }
 
 /* --- User panel (footer) --- */
@@ -2782,6 +2807,7 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 }
 
 #chat .profile-section h3 {
+	text-transform: none;
 	margin: 0 0 4px;
 	padding: 0;
 	border: 0;
@@ -3711,17 +3737,6 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 		font-size: 20px;
 	}
 
-	/* Tapping the name opens the details page (core's .title-details over it) */
-	#chat .chat-view .header > .title-details {
-		display: block;
-		grid-column: 2 / 4;
-		grid-row: 1;
-		align-self: stretch;
-		z-index: 1;
-		width: 100%;
-		background: transparent;
-	}
-
 	/* DMs: the person's avatar before their name, name centred over both rows */
 	#chat .chat-view[data-type="query"] .header::before {
 		content: var(--tl-initials, "");
@@ -3750,11 +3765,6 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 		grid-row: 1 / 3;
 		align-self: center;
 		text-indent: 0;
-	}
-
-	#chat .chat-view[data-type="query"] .header > .title-details {
-		grid-column: 2 / 4;
-		grid-row: 1 / 3;
 	}
 
 	#chat .conversation-details .profile-banner {

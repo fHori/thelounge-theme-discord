@@ -11,6 +11,7 @@
   "private": true,
   "license": "MIT",
   "files": [
+    "client.js",
     "src/theme.css",
     "font-*.woff2",
     "logo-*.svg",
@@ -22,22 +23,16 @@
     "name": "Discord",
     "type": "theme",
     "css": "src/theme.css",
+    "client": "client.js",
     "themeColor": "#1a1a1e",
     "supports": ">=4.4.3",
-    "files": [
-      "cozy.css",
-      "font-noto-sans-400-italic.woff2",
-      "font-noto-sans-400-normal.woff2",
-      "font-noto-sans-500-normal.woff2",
-      "font-noto-sans-600-normal.woff2",
-      "font-noto-sans-700-normal.woff2",
-      "font-noto-sans-800-normal.woff2",
-      "font-source-code-pro-400-normal.woff2",
-      "font-source-code-pro-700-normal.woff2",
-      "logo-horizontal.svg",
-      "logo-vertical.svg",
-      "seedpool-avatars.user.js"
-    ],
+    "features": {
+      "quickSwitcher": true,
+      "discover": true,
+      "conversationDetails": true,
+      "profilePanel": true,
+      "homeDms": true
+    },
     "options": {
       "messageDisplay": {
         "type": "select",
@@ -69,7 +64,22 @@
         "label": "Emoji button in the message box",
         "default": true
       }
-    }
+    },
+    "files": [
+      "client.js",
+      "cozy.css",
+      "font-noto-sans-400-italic.woff2",
+      "font-noto-sans-400-normal.woff2",
+      "font-noto-sans-500-normal.woff2",
+      "font-noto-sans-600-normal.woff2",
+      "font-noto-sans-700-normal.woff2",
+      "font-noto-sans-800-normal.woff2",
+      "font-source-code-pro-400-normal.woff2",
+      "font-source-code-pro-700-normal.woff2",
+      "logo-horizontal.svg",
+      "logo-vertical.svg",
+      "seedpool-avatars.user.js"
+    ]
   },
   "main": "package.json",
   "devDependencies": {
