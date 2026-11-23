@@ -1063,7 +1063,13 @@ a,
 	font-weight: 600;
 }
 
-/* Server messages (the lobby) and channel browser buttons, right of the server name */
+/* Server messages (the lobby) and channel browser buttons, right of the server name:
+   only the current server's, the other servers' stay hidden */
+#sidebar .network-lobby-open,
+#sidebar .network-browse {
+	display: none;
+}
+
 #sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
 #sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
 #sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
