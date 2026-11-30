@@ -2615,6 +2615,11 @@ a,
 }
 
 /* Results of "Find a setting" */
+#settings .setting-results-list {
+	margin: 0;
+	padding: 0;
+}
+
 #settings .settings-results button:hover .setting-row-label {
 	color: var(--dc-text-strong);
 }
@@ -2702,6 +2707,14 @@ a,
 	/* The box: core's .search-box holds the filter chips and the text input */
 	#chat form.message-search .input-wrapper {
 		position: relative;
+		top: 0;
+	}
+
+	/* Let the suggestions and calendar drop out of the header, over the member list */
+	#chat .header:has(form.message-search) {
+		position: relative;
+		z-index: 3;
+		overflow: visible;
 	}
 
 	#chat form.message-search .input-wrapper .search-box {
@@ -2784,12 +2797,12 @@ form.message-search .search-chip-key {
 	opacity: 0.8;
 }
 
-form.message-search .search-chip-remove {
+#chat form.message-search .search-chip-remove {
 	color: inherit;
 	opacity: 0.7;
 }
 
-form.message-search .search-chip-remove:hover {
+#chat form.message-search .search-chip-remove:hover {
 	color: inherit;
 	opacity: 1;
 }
@@ -2825,31 +2838,32 @@ form.message-search .search-suggestion-hint {
 	color: var(--dc-text-muted);
 }
 
-.search-calendar button {
+/* #chat: core colours every button in the search form */
+#chat form.message-search .search-calendar button {
 	color: var(--dc-text-normal);
 	font-size: 14px;
 }
 
-.search-calendar button:hover:not(:disabled) {
+#chat form.message-search .search-calendar button:hover:not(:disabled) {
 	background: var(--dc-mod-hover);
 	color: var(--dc-text-strong);
 }
 
-.search-calendar-grid button.active {
+#chat form.message-search .search-calendar-grid button.active {
 	background: var(--dc-brand);
 	color: #fff;
 }
 
-.search-calendar .search-calendar-step,
+#chat form.message-search .search-calendar .search-calendar-step,
 .search-calendar-weekday {
 	color: var(--dc-text-muted);
 }
 
-.search-calendar-title {
+#chat form.message-search .search-calendar-title {
 	color: var(--dc-text-strong);
 }
 
-.search-calendar-grid button.other-month {
+#chat form.message-search .search-calendar-grid button.other-month {
 	color: var(--dc-text-muted);
 	opacity: 0.6;
 }
