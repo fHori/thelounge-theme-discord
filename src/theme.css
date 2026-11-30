@@ -2107,11 +2107,10 @@ a,
 	border-bottom: 0;
 }
 
-/* Help, edit network, changelog: Discord's wider content column */
+/* Help and changelog: Discord's wider content column */
 @media (width > 768px) {
 	#help .container,
-	#changelog .container,
-	#connect .container {
+	#changelog .container {
 		box-sizing: border-box;
 		width: 100%;
 		max-width: 780px;
@@ -2209,10 +2208,6 @@ a,
 	text-transform: none;
 }
 
-#settings .container .btn {
-	margin: 0 8px 8px 0;
-}
-
 .btn:hover,
 .btn:focus {
 	background: var(--dc-brand-hover);
@@ -2223,9 +2218,20 @@ a,
 	border-radius: 6px;
 }
 
-/* --- Settings on desktop: Discord's user settings, a modal over the whole app ---
-   Nav column on the left, centred content, × / Esc (core's .window-close) back to the
-   channel. Full screen on smaller windows, inset 40px with a dimmed backdrop on larger ones. */
+/* --- Settings: Discord's user settings ---
+   Desktop: a modal over the whole app. The menu column has core's "Find a setting" box on
+   top, like Discord's sidebar search; the page is centred on the right; × / Esc (the theme's
+   .window-close) goes back to the channel. Full screen on smaller windows, inset 40px with a
+   dimmed backdrop on larger ones. Phones keep core's one-page-at-a-time layout. */
+
+/* Core's settings and network pages mix their lines and fills from these */
+#settings,
+#connect {
+	--settings-line: var(--dc-border-subtle);
+	--settings-soft: var(--dc-mod-hover);
+	--settings-active: var(--dc-mod-selected);
+	--settings-active-text: var(--dc-text-strong);
+}
 
 @media (width > 768px) {
 	#settings {
@@ -2234,42 +2240,58 @@ a,
 		z-index: 100;
 		display: grid;
 		grid-template-columns: 254px minmax(0, 1fr);
-		grid-template-rows: minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
 		height: auto;
 		overflow: hidden;
 		background: var(--dc-bg-lower);
 	}
 
-	#settings > .header {
+	/* The header keeps only the search box, at the top of the menu column */
+	#settings > .settings-header {
+		grid-column: 1;
+		grid-row: 1;
+		height: auto;
+		padding: 20px 8px 8px 16px;
+		border: 0;
+		background: var(--dc-bg-panel);
+		line-height: normal;
+	}
+
+	#viewport #settings > .settings-header .lt,
+	#settings > .settings-header .title,
+	#settings > .settings-header .settings-back {
 		display: none;
 	}
 
-	#settings .settings-menu {
-		position: static;
-		grid-column: 1;
-		grid-row: 1;
-		align-self: stretch;
-		width: auto;
+	#settings .settings-search {
+		width: 100%;
+		max-width: none;
 		margin: 0;
-		padding: 20px 8px 20px 16px;
-		overflow-y: auto;
+	}
+
+	/* Menu and page become the modal's two columns */
+	#settings > .settings-shell {
+		display: contents;
+	}
+
+	#settings .settings-shell > .settings-nav {
+		grid-column: 1;
+		grid-row: 2;
+		width: auto;
+		padding: 8px 8px 20px 16px;
+		border: 0;
 		background: var(--dc-bg-panel);
 		scrollbar-width: thin;
 	}
 
-	#settings > .container {
+	#settings .settings-shell > .settings-page {
 		grid-column: 2;
-		grid-row: 1;
-		align-self: stretch;
-		width: auto;
-		margin: 0;
+		grid-row: 1 / -1;
 		padding: 60px 72px 80px 40px;
-		overflow-y: auto;
 		background: var(--dc-bg-lower);
-		scrollbar-width: thin;
 	}
 
-	#settings > .container > form {
+	#settings .settings-page-inner {
 		max-width: 700px;
 		margin: 0 auto;
 	}
@@ -2323,11 +2345,15 @@ a,
 		background: rgb(0 0 0 / 70%);
 	}
 
-	#settings .settings-menu {
-		border-radius: 8px 0 0 8px;
+	#settings > .settings-header {
+		border-top-left-radius: 8px;
 	}
 
-	#settings > .container {
+	#settings .settings-shell > .settings-nav {
+		border-bottom-left-radius: 8px;
+	}
+
+	#settings .settings-shell > .settings-page {
 		border-radius: 0 8px 8px 0;
 	}
 
@@ -2337,98 +2363,330 @@ a,
 	}
 }
 
-#settings .settings-menu h2 {
-	margin: 0 0 4px;
-	padding: 6px 10px;
+/* Phones: core's header has a back arrow; the sidebar button leaves settings */
+@media (width <= 768px) {
+	#settings .window-close {
+		display: none;
+	}
+}
+
+/* Search box: Discord's sidebar search */
+#settings .settings-search input {
+	height: 32px;
+	padding: 0 34px 0 32px;
 	border: 0;
+	border-radius: 8px;
+	background: var(--dc-bg-lowest);
+	box-shadow: inset 0 0 0 1px var(--dc-border-subtle);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+}
+
+#settings .settings-search input:focus {
+	outline: 0;
+	box-shadow: inset 0 0 0 1px var(--dc-brand);
+}
+
+#settings .settings-search::before {
+	left: 12px;
+	color: var(--dc-text-muted);
+}
+
+#settings .settings-search kbd {
+	min-width: 0;
+	padding: 0 5px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 4px;
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-muted);
+	font: 600 11px/16px var(--dc-font);
+}
+
+/* Menu: small group names, 16px items, a filled pill for the page that's open
+   (also the network sections of Connect / Edit network) */
+.settings-nav .settings-nav-group {
+	padding: 16px 10px 6px;
 	color: var(--dc-text-muted);
 	font-size: 12px;
 	font-weight: 600;
+	letter-spacing: 0;
 	line-height: 16px;
 	text-transform: none;
 }
 
-#settings .settings-menu li {
-	font-size: 16px;
+.settings-nav .settings-nav-group:first-child {
+	padding-top: 6px;
 }
 
-#settings .settings-menu li:not(:last-of-type) button {
-	margin-bottom: 2px;
+.settings-nav li:not(.settings-nav-group) + li:not(.settings-nav-group) button {
+	margin-top: 2px;
 }
 
-#settings .settings-menu button {
-	display: flex;
-	align-items: center;
+.settings-nav button {
 	gap: 10px;
-	height: auto;
 	padding: 6px 10px;
 	border-radius: 8px;
 	color: var(--dc-text-muted);
 	font-family: var(--dc-font);
+	font-size: 16px;
 	font-weight: 500;
 	line-height: 20px;
 }
 
-#settings .settings-menu button::before {
+.settings-nav button::before {
 	width: 20px;
-	margin: 0;
-	text-align: center;
+	color: inherit;
+	font-size: 15px;
 }
 
-#settings .settings-menu button:hover {
+.settings-nav button:hover {
 	background: var(--dc-mod-hover);
 	color: var(--dc-text-normal);
 }
 
-#settings .settings-menu button.active {
+.settings-nav button.active {
 	background: var(--dc-mod-selected);
 	color: var(--dc-text-strong);
+	font-weight: 500;
 }
 
-/* Section headings: Discord's 20px titles, no rule under them */
-#settings .container h2 {
-	margin: 40px 0 16px;
-	padding: 0;
-	border: 0;
+@media (width <= 768px) {
+	.settings-nav button,
+	.settings-nav button.active {
+		padding: 12px 6px;
+		border-radius: 0;
+		background: none;
+		color: var(--dc-text-normal);
+	}
+}
+
+/* Page title and section titles: Discord's 24px and 20px headings */
+#settings .settings-page-title,
+#connect .settings-page-title {
+	margin: 0 0 20px;
+	color: var(--dc-text-strong);
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 30px;
+}
+
+#settings .setting-section-title,
+#connect .network-form section > h2 {
+	margin: 0 0 8px;
 	color: var(--dc-text-strong);
 	font-size: 20px;
 	font-weight: 600;
 	line-height: 24px;
 }
 
-#settings .container form > div > h2:first-child,
-#settings .container form > div > div:first-child > h2:first-child {
-	margin-top: 0;
+#connect .network-form section > h3,
+#settings .setting-section h3 {
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: none;
 }
 
-#settings .opt {
+.setting-section {
+	margin-bottom: 40px;
+}
+
+/* Rows sit on the page with a hairline between them, like Discord's settings lists */
+#settings .setting-section-body {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+#settings .setting-row,
+#settings .setting-block,
+#settings .setting-action-row {
+	padding: 16px 0;
+}
+
+#settings .setting-row-label {
 	color: var(--dc-text-normal);
 	font-size: 16px;
+	font-weight: 500;
 	line-height: 20px;
 }
 
-#settings .opt input[type="checkbox"],
-#settings .opt input[type="radio"] {
-	accent-color: var(--dc-brand);
-}
-
+#settings .setting-row-description,
+#settings .setting-section-intro,
+#settings .setting-note,
+#settings .settings-page-intro,
 #settings .help,
-#settings .theme-option-description {
-	color: var(--dc-text-muted);
-	font-size: 14px;
-	opacity: 1;
-}
-
 #settings .theme-credits {
 	color: var(--dc-text-muted);
 	font-size: 14px;
+	line-height: 18px;
 	opacity: 1;
 }
 
-#settings .settings-sync-panel {
+#settings .setting-section-intro {
+	padding: 4px 0 12px;
+}
+
+.setting-help {
+	border-color: var(--dc-text-muted);
+	color: var(--dc-text-muted);
+}
+
+.setting-help:hover,
+.setting-help[aria-expanded="true"] {
+	border-color: var(--dc-text-normal);
+	color: var(--dc-text-normal);
+}
+
+/* Switch: Discord's 40×24 toggle */
+.setting-toggle {
+	width: 40px;
+	height: 24px;
+}
+
+.setting-toggle .toggle-track {
+	border-radius: 12px;
+	background-color: var(--dc-scroll-thumb);
+}
+
+.setting-toggle .toggle-thumb {
+	top: 3px;
+	left: 3px;
+	box-shadow: none;
+}
+
+.setting-toggle input:checked + .toggle-track .toggle-thumb {
+	transform: translateX(16px);
+}
+
+.setting-toggle input:checked + .toggle-track {
+	background-color: var(--dc-brand);
+}
+
+.setting-toggle input:focus-visible + .toggle-track {
+	box-shadow: 0 0 0 2px var(--dc-bg-lower), 0 0 0 4px var(--dc-text-link);
+}
+
+/* Segmented choices */
+.setting-choice {
+	padding: 2px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-bg-lowest);
+	box-shadow: inset 0 0 0 1px var(--dc-border-subtle);
+}
+
+.setting-choice span {
+	border-radius: 6px;
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.setting-choice label:hover span {
+	color: var(--dc-text-normal);
+}
+
+.setting-choice input:checked + span {
+	background: var(--dc-mod-selected);
+	box-shadow: none;
+	color: var(--dc-text-strong);
+	font-weight: 500;
+}
+
+/* Theme tiles: Discord's theme swatches, a blurple ring on the chosen one */
+.theme-tile {
+	border: 0;
 	border-radius: 8px;
 	background: var(--dc-bg-panel);
+	box-shadow: inset 0 0 0 1px var(--dc-border-subtle);
 	color: var(--dc-text-normal);
+	font-weight: 500;
+}
+
+.theme-tile:has(input:checked) {
+	box-shadow: inset 0 0 0 2px var(--dc-brand);
+}
+
+.theme-preview {
+	border: 0;
+	border-radius: 4px;
+}
+
+/* Results of "Find a setting" */
+#settings .settings-results button:hover .setting-row-label {
+	color: var(--dc-text-strong);
+}
+
+#settings .setting-flash {
+	animation-name: dc-setting-flash;
+}
+
+@keyframes dc-setting-flash {
+	0%,
+	40% {
+		background: hsl(235 86% 65% / 16%);
+	}
+
+	100% {
+		background: transparent;
+	}
+}
+
+.setting-quiet-button {
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-normal);
+}
+
+.setting-quiet-button:hover,
+.setting-quiet-button:focus-visible {
+	background: var(--dc-mod-selected);
+	color: var(--dc-text-strong);
+}
+
+#settings .error,
+#settings .feedback.error {
+	color: var(--dc-danger);
+}
+
+#settings .feedback.success {
+	color: var(--dc-online);
+}
+
+/* Connect / Edit network: the same menu, rows on the page's colours */
+#connect .settings-header {
+	border-bottom: 1px solid var(--dc-border-subtle);
+}
+
+#connect .settings-header .title {
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+@media (width > 768px) {
+	#connect .settings-shell > .settings-nav {
+		width: 232px;
+		padding: 16px 8px 20px 16px;
+		border-right: 0;
+		background: var(--dc-bg-panel);
+	}
+
+	#connect .settings-shell > .settings-page {
+		padding: 40px 40px 80px;
+	}
+
+	#connect .settings-page-inner {
+		max-width: 700px;
+	}
+}
+
+#connect .network-form .connect-row {
+	border-color: var(--dc-border-subtle);
+	background: var(--dc-bg-panel);
 }
 
 /* --- Message search: Discord's always-visible search box in the channel header (desktop) --- */

@@ -161,7 +161,10 @@ export default function setup(api) {
 			name: "DiscordSettingsClose",
 			setup() {
 				const onKey = (e) => {
-					if (e.key === "Escape" && !e.defaultPrevented) {
+					// Esc in "Find a setting" clears the search first
+					const typed = e.target?.closest?.(".settings-search") && e.target.value;
+
+					if (e.key === "Escape" && !e.defaultPrevented && !typed) {
 						actions.backToConversation();
 					}
 				};
