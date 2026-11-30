@@ -80,6 +80,7 @@
 	--highlight-bg-color: var(--dc-mentioned-row);
 	--highlight-border-color: var(--dc-mentioned-bar);
 	--upload-progressbar-color: var(--dc-brand);
+	--form-bg-color: var(--dc-bg-input);
 }
 
 /* ---------- Base ---------- */
@@ -602,6 +603,39 @@ a,
 	margin-right: 12px;
 	border-radius: 50%;
 	background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-bg-input);
+}
+
+/* Online / away / offline dot (core's status icon) on the avatar's corner */
+#sidebar .channel-list-item[data-type="query"] > .status-icon {
+	left: 28px;
+	top: 24px;
+	width: 16px;
+	height: 16px;
+}
+
+#sidebar .channel-list-item[data-type="query"] > .status-icon span::after {
+	width: 10px;
+	height: 10px;
+	box-shadow: 0 0 0 3px var(--dc-bg-lowest);
+}
+
+#sidebar .channel-list-item[data-type="query"] > .status-icon > .status-online::after {
+	background-color: var(--dc-online);
+}
+
+#sidebar .channel-list-item[data-type="query"] > .status-icon > .status-away::after {
+	background-color: var(--dc-idle);
+}
+
+/* Offline: Discord's hollow grey ring */
+#sidebar .channel-list-item[data-type="query"] > .status-icon > .status-offline::after {
+	background: var(--dc-bg-lowest);
+	box-shadow: inset 0 0 0 3px var(--dc-offline), 0 0 0 3px var(--dc-bg-lowest);
+}
+
+#sidebar .channel-list-item[data-type="query"] > .status-icon.status-style-away {
+	left: 30px;
+	top: 0;
 }
 
 #sidebar .dm-section .dm-list .channel-list-item:hover,
@@ -1541,6 +1575,22 @@ a,
 	color: var(--dc-danger);
 }
 
+/* Errors, warnings and notes from The Lounge itself */
+#chat .msg[data-type="error"],
+#chat .msg[data-type="error"] .from {
+	color: var(--dc-danger);
+}
+
+#chat .msg[data-type="warn"],
+#chat .msg[data-type="warn"] .from {
+	color: var(--dc-idle);
+}
+
+#chat .msg[data-type="note"],
+#chat .msg[data-type="note"] .from {
+	color: var(--dc-text-link);
+}
+
 #chat .msg .hostmask {
 	color: var(--dc-text-muted);
 	opacity: 0.7;
@@ -1577,7 +1627,7 @@ a,
 	border-radius: 3px;
 }
 
-/* Inline code */
+/* Inline code (IRC monospace and `backticks`) */
 #chat .msg .content .irc-monospace,
 #chat .msg .content code {
 	padding: 0 3px;
@@ -1587,14 +1637,216 @@ a,
 	font-size: 0.85em;
 }
 
-/* Reply button on hover */
-#chat .msg .actions {
+/* Code blocks (```): Discord's soft box with a hairline edge */
+#chat pre.irc-code-block,
+#chat .blend-code-line {
+	background: hsl(235 86% 65% / 8%);
+	color: hsl(240 4% 90%);
+	font-family: var(--dc-font-code);
+	font-size: 14px;
+}
+
+#chat pre.irc-code-block {
+	max-width: 100%;
+	box-sizing: border-box;
+	margin: 4px 0;
+	padding: 7px 8px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 4px;
+
+	/* 18px, unitless so the hidden ``` lines (font-size 0) add no height */
+	line-height: 1.2857;
+}
+
+#chat .blend-code-first,
+#chat .blend-code-last,
+#chat .blend-code-only {
+	border-color: var(--dc-border-subtle);
+}
+
+/* Inside a block the code is plain text on the block's own box */
+#chat .msg .content pre.irc-code-block code,
+#chat .msg .content pre.irc-code-block .irc-monospace,
+#chat .msg .content .blend-code-line code,
+#chat .msg .content .blend-code-line .irc-monospace {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+}
+
+/* Syntax colours, Discord's */
+#chat .irc-code-block .hljs,
+#chat .blend-code-line .hljs {
+	--code-keyword: hsl(3 100% 78%);
+	--code-string: hsl(138 41% 61%);
+	--code-number: hsl(22 79% 70%);
+	--code-title: hsl(228 100% 81%);
+	--code-attr: hsl(213 89% 74%);
+	--code-meta: hsl(185 49% 59%);
+}
+
+#chat .hljs .hljs-tag,
+#chat .hljs .hljs-type {
+	color: hsl(315 100% 77%);
+}
+
+#chat .hljs .hljs-built_in {
+	color: hsl(39 100% 48%);
+}
+
+#chat .hljs .hljs-comment,
+#chat .hljs .hljs-quote {
+	color: hsl(233 4% 62%);
+	opacity: 1;
+}
+
+/* Action bars on hover: core's quote-reply button (.actions) and the reply button of
+   servers with threaded replies (.msg-actions), as Discord's floating bar */
+#chat .msg .actions,
+#chat .msg .msg-actions {
 	position: absolute;
 	top: -12px;
 	right: 16px;
 	border-radius: 8px;
 	background: var(--dc-bg-popout);
 	box-shadow: 0 0 0 1px var(--dc-border-subtle), 0 4px 8px rgb(0 0 0 / 24%);
+}
+
+#chat .msg .actions.beside-msg-actions {
+	right: 56px;
+}
+
+#chat .msg .msg-actions {
+	gap: 0;
+	padding: 2px;
+	border: 0;
+}
+
+#chat .msg:has(.reply-context) .msg-actions {
+	top: -12px;
+	bottom: auto;
+}
+
+#chat .msg .msg-actions button {
+	width: 32px;
+	height: 28px;
+	border-radius: 6px;
+	color: var(--dc-text-muted);
+	font-size: 16px;
+}
+
+#chat .msg .msg-actions button:hover,
+#chat .msg .msg-actions button:focus-visible {
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-strong);
+}
+
+/* Replies: the quoted line sits above the message, joined to it by Discord's curved line */
+#chat .msg:has(> .content > .reply-context) {
+	padding-top: 22px;
+}
+
+#chat .msg:has(> .content > .reply-context) > .time {
+	top: 24px;
+}
+
+#chat .msg.previous-source:has(> .content > .reply-context) > .time {
+	visibility: visible;
+}
+
+#chat .msg > .content > .reply-context {
+	position: absolute;
+	top: 2px;
+	left: 80px;
+	max-width: calc(100% - 96px);
+	box-sizing: border-box;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	border-radius: 0;
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	font-style: normal;
+	line-height: 20px;
+}
+
+#chat .msg .reply-context:not(.disabled):hover {
+	background: none;
+	color: var(--dc-text-strong);
+}
+
+#chat .msg > .content > .reply-context .reply-context-icon {
+	position: absolute;
+	left: -36px;
+	top: 10px;
+	width: 30px;
+	height: 12px;
+	box-sizing: border-box;
+	border: 2px solid var(--dc-scroll-thumb);
+	border-right: 0;
+	border-bottom: 0;
+	border-top-left-radius: 6px;
+}
+
+#chat .msg > .content > .reply-context .reply-context-icon::before {
+	display: none;
+}
+
+#chat .msg .reply-context-nick {
+	margin-right: 0;
+	color: var(--dc-text-normal);
+	font-weight: 500;
+}
+
+#chat .msg .reply-context-nick::before {
+	content: "@";
+}
+
+#chat .msg .reply-context:not(.disabled):hover .reply-context-nick {
+	color: var(--dc-text-strong);
+}
+
+/* The message being replied to, while the reply is written */
+#chat .msg.is-reply-target,
+#chat .msg.is-reply-target:hover {
+	background: hsl(235 86% 65% / 10%);
+	box-shadow: inset 2px 0 0 var(--dc-brand);
+}
+
+/* Bots: Discord's tag after the name (core writes "[bot]") */
+#chat .msg .from .user:has(.user-bot-indicator) {
+	display: inline-flex;
+	align-items: center;
+}
+
+#chat .user-bot-indicator {
+	order: 1;
+	margin-left: 4px;
+	font-size: 0;
+}
+
+#chat .user-bot-indicator::after {
+	content: "BOT";
+	display: inline-block;
+	padding: 0 4px;
+	border-radius: 4px;
+	background: var(--dc-brand);
+	color: #fff;
+	-webkit-text-fill-color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 15px;
+	vertical-align: 1px;
+}
+
+/* Status dots: the member list draws its own on the avatar */
+#chat .userlist .status-icon,
+#chat .msg .status-icon {
+	display: none;
 }
 
 /* Date divider: thin line with the date in the middle */
@@ -1902,6 +2154,91 @@ a,
 
 #upload-progressbar {
 	border-radius: 8px 8px 0 0;
+}
+
+/* "Replying to nick": a strip across the top of the message box, × on the right */
+#form .reply-bar {
+	order: -2;
+	box-sizing: border-box;
+	width: calc(100% + 24px);
+	height: 36px;
+	margin: 0 -8px 0 -16px;
+	padding: 0 12px 0 16px;
+	border: 1px solid var(--dc-border-subtle);
+	border-bottom: 0;
+	border-radius: 8px 8px 0 0;
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+#form .reply-bar-text::before {
+	display: none;
+}
+
+#form .reply-bar-text strong {
+	color: var(--dc-text-normal);
+	font-weight: 600;
+}
+
+#form .reply-bar-snippet {
+	margin-left: 6px;
+}
+
+#form .reply-bar-close {
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--dc-text-muted);
+	color: var(--dc-bg-panel);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 18px;
+	text-align: center;
+}
+
+#form .reply-bar-close:hover {
+	background: var(--dc-text-strong);
+	color: var(--dc-bg-panel);
+	opacity: 1;
+}
+
+/* Typing indicator: a line just above the message box, names in bold, three bouncing dots */
+.typing-indicator {
+	min-height: 24px;
+	margin-top: -24px;
+	padding: 0 16px 0 32px;
+	gap: 6px;
+	background: var(--window-bg-color);
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 24px;
+	position: relative;
+	z-index: 1;
+	pointer-events: none;
+}
+
+/* It sits in the messages' bottom padding, so nobody typing leaves the chat uncovered */
+.typing-indicator:empty {
+	background: none;
+}
+
+.typing-indicator strong {
+	color: var(--dc-text-normal);
+	font-weight: 700;
+}
+
+.typing-dots {
+	gap: 3px;
+}
+
+.typing-dots span {
+	width: 5px;
+	height: 5px;
+	background: var(--dc-text-normal);
 }
 
 /* ---------- Member list ---------- */
@@ -4242,6 +4579,21 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, currentcolor;
 	}
 
+	/* Replies: the quoted line above the name, the avatar moved down under it */
+	#chat .msg > .content > .reply-context {
+		left: 64px;
+		max-width: calc(100% - 76px);
+	}
+
+	#chat .msg > .content > .reply-context .reply-context-icon {
+		left: -32px;
+		width: 26px;
+	}
+
+	#chat .msg:has(> .content > .reply-context) .from .user::before {
+		top: 24px;
+	}
+
 	/* Follow-on lines from the same person: text only, aligned under the text above */
 	#chat .msg.previous-source .from,
 	#chat .msg.previous-source .time {
@@ -4324,6 +4676,20 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 
 	#form #input {
 		margin: 15px 0;
+	}
+
+	#form:has(.reply-bar) {
+		border-radius: 20px;
+	}
+
+	#form .reply-bar {
+		border: 0;
+		border-radius: 20px 20px 0 0;
+		background: var(--dc-m-selected);
+	}
+
+	#form .reply-bar-close {
+		color: var(--dc-m-selected);
 	}
 
 	/* --- Drawer: black rail,
