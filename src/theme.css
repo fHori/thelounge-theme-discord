@@ -616,7 +616,7 @@ a,
 #sidebar .channel-list-item[data-type="query"] > .status-icon span::after {
 	width: 10px;
 	height: 10px;
-	box-shadow: 0 0 0 3px var(--dc-bg-lowest);
+	box-shadow: 0 0 0 3px var(--body-bg-color);
 }
 
 #sidebar .channel-list-item[data-type="query"] > .status-icon > .status-online::after {
@@ -629,8 +629,8 @@ a,
 
 /* Offline: Discord's hollow grey ring */
 #sidebar .channel-list-item[data-type="query"] > .status-icon > .status-offline::after {
-	background: var(--dc-bg-lowest);
-	box-shadow: inset 0 0 0 3px var(--dc-offline), 0 0 0 3px var(--dc-bg-lowest);
+	background: var(--body-bg-color);
+	box-shadow: inset 0 0 0 3px var(--dc-offline), 0 0 0 3px var(--body-bg-color);
 }
 
 #sidebar .channel-list-item[data-type="query"] > .status-icon.status-style-away {
@@ -1662,6 +1662,26 @@ a,
 #chat .blend-code-last,
 #chat .blend-code-only {
 	border-color: var(--dc-border-subtle);
+}
+
+/* "Join pasted lines": the rows of one paste read as one message, with no name line
+   or gaps between them (the name stays on the first) */
+#chat .messages .msg.blend-continued {
+	min-height: 0;
+	margin-top: 0;
+	padding-top: 0;
+}
+
+#chat .messages .msg.blend-continues {
+	padding-bottom: 0;
+}
+
+#chat .messages .msg.blend-continued > .from {
+	display: none;
+}
+
+#chat .messages .msg.blend-continued > .time {
+	top: 0;
 }
 
 /* Inside a block the code is plain text on the block's own box */
@@ -4680,6 +4700,11 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 
 	#form:has(.reply-bar) {
 		border-radius: 20px;
+	}
+
+	/* The search box drops below the taller phone header */
+	#chat form.message-search .input-wrapper {
+		top: 56px;
 	}
 
 	#form .reply-bar {

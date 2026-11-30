@@ -160,17 +160,26 @@ export default function setup(api) {
 		defineComponent({
 			name: "DiscordSettingsClose",
 			setup() {
+				// Esc in "Find a setting" clears the search first. Core empties the box
+				// before this listener runs, so look at it on the way down.
+				let clearingSearch = false;
+				const onKeyCapture = (e) => {
+					clearingSearch = Boolean(e.target?.closest?.(".settings-search") && e.target.value);
+				};
 				const onKey = (e) => {
-					// Esc in "Find a setting" clears the search first
-					const typed = e.target?.closest?.(".settings-search") && e.target.value;
-
-					if (e.key === "Escape" && !e.defaultPrevented && !typed) {
+					if (e.key === "Escape" && !e.defaultPrevented && !clearingSearch) {
 						actions.backToConversation();
 					}
 				};
 
-				onMounted(() => document.addEventListener("keydown", onKey));
-				onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
+				onMounted(() => {
+					document.addEventListener("keydown", onKeyCapture, true);
+					document.addEventListener("keydown", onKey);
+				});
+				onBeforeUnmount(() => {
+					document.removeEventListener("keydown", onKeyCapture, true);
+					document.removeEventListener("keydown", onKey);
+				});
 
 				return () =>
 					h(
