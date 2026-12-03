@@ -519,6 +519,7 @@ a,
 
 #sidebar .channels .channel-list-item.has-unread:not(.active, .is-muted) {
 	color: var(--dc-text-strong);
+	font-weight: 600;
 }
 
 /* Unread pill on the far left edge of the channel column */
@@ -571,43 +572,41 @@ a,
 	white-space: nowrap;
 }
 
+/* Badges as in Discord: plain unreads get no number (the pill on the left and
+   the bright name say it), mentions a red pill with their count. Core's badge
+   text is the unread count; its data-highlight is the mention count. */
 #sidebar .channels .channel-list-item .badge {
-	min-width: 16px;
-	height: 16px;
-	margin-left: 8px;
-	padding: 0 5px;
-	box-sizing: border-box;
-	border-radius: 8px;
-	background: transparent;
-	color: var(--dc-text-muted);
-	font-size: 12px;
-	font-weight: 600;
-	line-height: 16px;
-	text-align: center;
-}
-
-/* IRC counts every unread message, so the count stays neutral. A mention adds a red dot;
-   the exact mention count isn't available to CSS (a client module can show it later). */
-/* Plain unread counts stay muted: on IRC they count all chat traffic, not mentions */
-#sidebar .channels .channel-list-item .badge:not(.highlight) {
-	color: var(--dc-text-muted);
-	font-weight: 500;
+	display: none;
 }
 
 #sidebar .channels .channel-list-item .badge.highlight {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	background: transparent;
-	color: var(--dc-text-strong);
+	display: block;
+	min-width: 16px;
+	height: 16px;
+	margin-left: 8px;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 8px;
+	background: var(--dc-red);
+	color: transparent;
+	font-size: 0;
+	text-align: center;
 }
 
-#sidebar .channels .channel-list-item .badge.highlight::after {
-	content: "";
+#sidebar .channels .channel-list-item .badge.highlight[data-highlight]::after {
+	content: attr(data-highlight);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 16px;
+}
+
+/* A core without data-highlight: a red dot instead of a pill */
+#sidebar .channels .channel-list-item .badge.highlight:not([data-highlight]) {
+	min-width: 8px;
 	width: 8px;
 	height: 8px;
-	border-radius: 50%;
-	background: var(--dc-red);
+	padding: 0;
 }
 
 #sidebar .channels .channel-list-item .close {
