@@ -97,6 +97,13 @@
         "default": "#faa200",
         "cssVar": "--dc-mention",
         "group": "Colours"
+      },
+      "serverSiteIcons": {
+        "type": "boolean",
+        "label": "Site icons for servers",
+        "description": "Servers without an image of their own show their website's icon (irc.libera.chat shows libera.chat's). Your Lounge fetches it.",
+        "default": true,
+        "group": "Servers"
       }
     },
     "files": [

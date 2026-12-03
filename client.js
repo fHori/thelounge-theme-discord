@@ -460,4 +460,204 @@ export default function setup(api) {
 			})
 		);
 	}
+
+	// Server icons: an image per network on the rail. Uploaded ones are kept in
+	// the theme's storage ("icon:<uuid>"); with the Site icons option, networks
+	// without one show their website's icon ("site:<uuid>", false when it has
+	// none). Images are cropped to a 128px square here, so they stay small.
+	if (api.storage && api.networks && api.networkPages) {
+		const iconSize = 128;
+		const siteOption = "data-theme-server-site-icons";
+		const siteIconsOn = () => document.documentElement.getAttribute(siteOption) === "true";
+
+		const squareImage = (src) =>
+			new Promise((resolve) => {
+				const image = new Image();
+				image.onload = () => {
+					const side = Math.min(image.naturalWidth, image.naturalHeight) || iconSize;
+					const canvas = document.createElement("canvas");
+					canvas.width = iconSize;
+					canvas.height = iconSize;
+					const ctx = canvas.getContext("2d");
+					ctx.imageSmoothingQuality = "high";
+					ctx.drawImage(
+						image,
+						(image.naturalWidth - side) / 2,
+						(image.naturalHeight - side) / 2,
+						side,
+						side,
+						0,
+						0,
+						iconSize,
+						iconSize
+					);
+					const webp = canvas.toDataURL("image/webp", 0.9);
+					resolve(webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/png"));
+				};
+				image.onerror = () => resolve(null);
+				image.src = src;
+			});
+
+		const iconFor = (uuid) => {
+			const all = api.storage.all();
+			return {own: all[`icon:${uuid}`] || null, site: all[`site:${uuid}`] || null};
+		};
+
+		// Site icons not fetched yet, for networks without their own
+		const asked = new Set();
+
+		const fetchSiteIcons = () => {
+			if (!siteIconsOn()) {
+				return;
+			}
+
+			for (const network of store.state.networks) {
+				const key = `site:${network.uuid}`;
+
+				if (asked.has(network.uuid) || key in api.storage.all() || iconFor(network.uuid).own) {
+					continue;
+				}
+
+				asked.add(network.uuid);
+				api.networks.favicon(network).then(async (dataUrl) => {
+					const square = dataUrl ? await squareImage(dataUrl) : null;
+					api.storage.set(key, square || false);
+				});
+			}
+		};
+
+		const style = document.createElement("style");
+		style.id = "dc-server-icons";
+		document.head.appendChild(style);
+
+		const cssUrl = (url) => `url("${url.replace(/["\\\n]/g, "")}")`;
+
+		watch(
+			() =>
+				store.state.networks.map((n) => {
+					const {own, site} = iconFor(n.uuid);
+					return [n.uuid, own, site];
+				}),
+			(list) => {
+				let css = "";
+
+				for (const [uuid, own, site] of list) {
+					const at = `#network-${CSS.escape(uuid)} .channel-list-item[data-type="lobby"]`;
+					const scope = own ? "" : `html[${siteOption}="true"] `;
+					const url = own || site;
+
+					if (url) {
+						css += `${scope}${at} .lobby-wrap{background-image:${cssUrl(url)}}${scope}${at} .name{visibility:hidden}\n`;
+					}
+				}
+
+				style.textContent = css;
+				fetchSiteIcons();
+			},
+			{immediate: true, deep: true}
+		);
+
+		// The option is an attribute on <html>: fetch when it's turned on
+		new MutationObserver(fetchSiteIcons).observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: [siteOption],
+		});
+
+		api.networkPages.register(
+			"discord",
+			"Discord",
+			defineComponent({
+				name: "DiscordNetworkPage",
+				props: {network: {type: Object, default: null}},
+				setup(props) {
+					const busy = ref(false);
+					const error = ref("");
+					const icon = computed(() => (props.network ? iconFor(props.network.uuid) : {}));
+					const shown = computed(() => icon.value.own || (siteIconsOn() && icon.value.site) || null);
+
+					const upload = (e) => {
+						const file = e.target.files?.[0];
+						e.target.value = "";
+
+						if (!file || !props.network) {
+							return;
+						}
+
+						error.value = "";
+						busy.value = true;
+						const reader = new FileReader();
+						reader.onload = async () => {
+							const square = await squareImage(reader.result);
+							busy.value = false;
+
+							if (square) {
+								api.storage.set(`icon:${props.network.uuid}`, square);
+							} else {
+								error.value = "That file isn't an image this browser can read.";
+							}
+						};
+						reader.readAsDataURL(file);
+					};
+
+					const remove = () => api.storage.set(`icon:${props.network.uuid}`, null);
+
+					const refetch = () => {
+						asked.delete(props.network.uuid);
+						api.storage.set(`site:${props.network.uuid}`, null);
+					};
+
+					return () =>
+						props.network
+							? h("div", {class: "dc-network-page"}, [
+									h("div", {class: "connect-row dc-server-icon-row"}, [
+										h(
+											"span",
+											{
+												class: ["dc-server-icon-preview", {empty: !shown.value}],
+												style: shown.value ? {backgroundImage: `url("${shown.value}")`} : {},
+												"aria-hidden": "true",
+											},
+											shown.value ? "" : (props.network.name || "?").charAt(0).toUpperCase()
+										),
+										h("div", {class: "dc-server-icon-text"}, [
+											h("div", {class: "dc-server-icon-label"}, "Server icon"),
+											h(
+												"div",
+												{class: "dc-server-icon-hint"},
+												icon.value.own
+													? "Your image"
+													: shown.value
+														? "The website's icon"
+														: "The first letter of the name"
+											),
+											error.value ? h("div", {class: "dc-server-icon-error"}, error.value) : null,
+										]),
+										h("div", {class: "dc-server-icon-actions"}, [
+											h("label", {class: ["btn btn-small", {disabled: busy.value}]}, [
+												busy.value ? "Reading…" : "Upload image",
+												h("input", {
+													type: "file",
+													accept: "image/*",
+													hidden: true,
+													disabled: busy.value,
+													onChange: upload,
+												}),
+											]),
+											icon.value.own
+												? h("button", {type: "button", class: "btn btn-small", onClick: remove}, "Remove")
+												: siteIconsOn()
+													? h(
+															"button",
+															{type: "button", class: "btn btn-small", onClick: refetch},
+															"Fetch again"
+														)
+													: null,
+										]),
+									]),
+								])
+							: null;
+				},
+			})
+		);
+	}
 }
