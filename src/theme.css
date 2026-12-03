@@ -23,13 +23,29 @@
 /* ---------- Tokens ---------- */
 
 :root {
-	/* Surfaces, darkest to lightest (measured) */
-	--dc-bg-lowest: #121214;   /* server rail, channel sidebar, window chrome */
-	--dc-bg-lower: #1a1a1e;    /* chat, header, member list */
+	color-scheme: dark;
+
+	/* Discord's colours (measured), in The Lounge's theme variables. Core's own
+	   UI reads these, and Settings > Appearance > Accent / Custom colours
+	   override them, so the --dc-* tokens below are built from them. */
+	--window-bg-color: #1a1a1e;    /* chat, header, member list */
+	--sidebar-bg-color: #121214;   /* server rail, channel sidebar, window chrome */
+	--surface-color: #242429;      /* popouts, tooltips, menus */
+	--body-color: #efeff1;
+	--body-color-muted: #81828a;
+	--button-color: hsl(235 86% 65%);
+	--link-color: hsl(213 83% 62%);
+	--highlight-bg-color: hsl(39 100% 49% / 8%);
+	--highlight-border-color: hsl(39 100% 49%);
+	--border-color: color-mix(in srgb, #97979f 12%, var(--window-bg-color));
+
+	/* Surfaces, darkest to lightest */
+	--dc-bg-lowest: var(--sidebar-bg-color);
+	--dc-bg-lower: var(--window-bg-color);
 	--dc-bg-panel: #202024;    /* user panel */
 	--dc-bg-input: #222327;    /* message box, inputs */
-	--dc-bg-popout: #242429;   /* profile popout, tooltips */
-	--dc-bg-menu: #28282d;     /* context menus */
+	--dc-bg-popout: var(--surface-color);
+	--dc-bg-menu: color-mix(in srgb, #fff 2%, var(--surface-color));   /* context menus */
 
 	/* Neutral overlays: #97979f at various alphas */
 	--dc-mod-hover: rgb(151 151 159 / 12%);
@@ -38,17 +54,17 @@
 
 	/* Text */
 	--dc-text-strong: #fbfbfb;
-	--dc-text-normal: #efeff1;
-	--dc-text-muted: #81828a;
-	--dc-text-link: hsl(213 83% 62%);
+	--dc-text-normal: var(--body-color);
+	--dc-text-muted: var(--body-color-muted);
+	--dc-text-link: var(--link-color);
 
 	/* Accent and states */
-	--dc-brand: hsl(235 86% 65%);
-	--dc-brand-hover: hsl(233 47% 50%);
-	--dc-mention-bg: hsl(235 86% 65% / 24%);
-	--dc-mention-fg: hsl(227 100% 83%);
-	--dc-mentioned-row: hsl(39 100% 49% / 8%);
-	--dc-mentioned-bar: hsl(39 100% 49%);
+	--dc-brand: var(--button-color);
+	--dc-brand-hover: color-mix(in srgb, var(--button-color) 80%, #000);
+	--dc-mention-bg: color-mix(in srgb, var(--button-color) 24%, transparent);
+	--dc-mention-fg: color-mix(in srgb, var(--button-color) 45%, #fff);
+	--dc-mentioned-row: var(--highlight-bg-color);
+	--dc-mentioned-bar: var(--highlight-border-color);
 	--dc-red: #d22d39;
 	--dc-danger: hsl(358 68% 55%);
 	--dc-online: hsl(142 44% 43%);
@@ -65,21 +81,70 @@
 	--dc-members: 264px;
 	--dc-header: 49px;
 
-	/* The Lounge's own theme variables */
-	--body-color: var(--dc-text-normal);
-	--body-color-muted: var(--dc-text-muted);
-	--body-bg-color: var(--dc-bg-lowest);
-	--button-color: var(--dc-brand);
+	/* The rest of The Lounge's theme variables */
+	--body-bg-color: var(--sidebar-bg-color);
 	--button-text-color-hover: #fff;
+	--accent-color: var(--button-color);
+	--focus-ring-color: color-mix(in srgb, var(--button-color) 50%, transparent);
+	--logo-accent-color: var(--button-color);
+	--logo-color: var(--dc-text-strong);
+	--upload-progressbar-color: var(--button-color);
 	--overlay-bg-color: rgb(0 0 0 / 70%);
-	--link-color: var(--dc-text-link);
-	--window-bg-color: var(--dc-bg-lower);
+	--form-bg-color: var(--dc-bg-input);
 	--window-heading-color: var(--dc-text-strong);
 	--date-marker-color: var(--dc-text-muted);
 	--unread-marker-color: var(--dc-danger);
-	--highlight-bg-color: var(--dc-mentioned-row);
-	--highlight-border-color: var(--dc-mentioned-bar);
-	--upload-progressbar-color: var(--dc-brand);
+	--font-family: var(--dc-font);
+	--font-family-mono: var(--dc-font-code);
+	--border-radius: 4px;
+	--border-subtle-color: var(--dc-border-subtle);
+
+	--sidebar-text-color: var(--dc-text-muted);
+	--sidebar-text-strong-color: var(--dc-text-strong);
+	--sidebar-heading-color: var(--dc-text-muted);
+	--sidebar-heading-strong-color: var(--dc-text-strong);
+	--sidebar-hover-bg-color: var(--dc-mod-hover);
+	--sidebar-active-bg-color: var(--dc-mod-selected);
+	--sidebar-input-bg-color: var(--dc-bg-input);
+	--sidebar-warning-strong-color: var(--dc-idle);
+	--sidebar-error-strong-color: var(--dc-danger);
+	--badge-bg-color: transparent;
+	--badge-text-color: var(--dc-text-muted);
+	--badge-highlight-bg-color: var(--dc-red);
+	--badge-highlight-text-color: #fff;
+
+	--input-bg-color: var(--dc-bg-input);
+	--input-text-color: var(--dc-text-normal);
+	--input-border-color: var(--dc-border-subtle);
+	--input-disabled-bg-color: var(--dc-bg-panel);
+	--placeholder-color: var(--dc-text-muted);
+	--toggle-thumb-color: #fff;
+
+	--surface-text-color: var(--dc-text-normal);
+	--surface-hover-color: var(--dc-mod-hover);
+	--popup-border-color: var(--dc-border-subtle);
+	--popup-divider-color: var(--dc-border-subtle);
+	--shadow-color: #000;
+
+	--subtle-bg-color: color-mix(in srgb, #fff 3%, var(--window-bg-color));
+	--hover-bg-color: var(--dc-mod-hover);
+	--msg-hover-bg-color: rgb(151 151 159 / 4%);
+	--icon-color: var(--dc-text-muted);
+	--userlist-header-bg-color: var(--window-bg-color);
+
+	--code-color: hsl(240 4% 90%);
+	--code-bg-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+	--code-block-color: hsl(240 4% 90%);
+	--code-block-bg-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+
+	--success-color: var(--dc-online);
+	--error-color: var(--dc-danger);
+	--warning-color: var(--dc-idle);
+	--action-color: var(--dc-text-normal);
+	--notice-color: var(--dc-text-link);
+	--note-color: var(--dc-text-link);
+	--highlight-time-color: var(--dc-text-muted);
+	--scrollbar-color: var(--dc-scroll-thumb) transparent;
 }
 
 /* ---------- Base ---------- */
@@ -117,7 +182,7 @@ a,
 }
 
 ::selection {
-	background: hsl(235 86% 65% / 40%);
+	background: color-mix(in srgb, var(--dc-brand) 40%, transparent);
 }
 
 ::placeholder {
@@ -350,13 +415,20 @@ a,
 	display: none;
 }
 
+/* The rail's and sidebar's pinned pieces use position: fixed against #sidebar.
+   Core no longer gives it a transform when closed (that GPU layer blanked rows
+   on iOS); layout containment makes it their containing block without one,
+   so on phones they slide away with the closed drawer. */
+#sidebar {
+	contain: layout;
+}
+
 #sidebar .network {
 	margin-bottom: 8px;
 }
 
 /* Server-name header above the channel list (::after of the active network's icon).
-   position: fixed resolves against #sidebar,
-   which core gives will-change: transform. */
+   position: fixed resolves against #sidebar (see its contain: layout below). */
 #sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
 #sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
 #sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
@@ -602,6 +674,39 @@ a,
 	margin-right: 12px;
 	border-radius: 50%;
 	background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-bg-input);
+}
+
+/* Online / away / offline dot (core's status icon) on the avatar's corner */
+#sidebar .channel-list-item[data-type="query"] > .status-icon {
+	left: 28px;
+	top: 24px;
+	width: 16px;
+	height: 16px;
+}
+
+#sidebar .channel-list-item[data-type="query"] > .status-icon span::after {
+	width: 10px;
+	height: 10px;
+	box-shadow: 0 0 0 3px var(--body-bg-color);
+}
+
+#sidebar .channel-list-item[data-type="query"] > .status-icon > .status-online::after {
+	background-color: var(--dc-online);
+}
+
+#sidebar .channel-list-item[data-type="query"] > .status-icon > .status-away::after {
+	background-color: var(--dc-idle);
+}
+
+/* Offline: Discord's hollow grey ring */
+#sidebar .channel-list-item[data-type="query"] > .status-icon > .status-offline::after {
+	background: var(--body-bg-color);
+	box-shadow: inset 0 0 0 3px var(--dc-offline), 0 0 0 3px var(--body-bg-color);
+}
+
+#sidebar .channel-list-item[data-type="query"] > .status-icon.status-style-away {
+	left: 30px;
+	top: 0;
 }
 
 #sidebar .dm-section .dm-list .channel-list-item:hover,
@@ -1395,8 +1500,38 @@ a,
 
 /* ---------- Messages (Discord compact display) ---------- */
 
+/* Discord's chat scrollbar: a rounded thumb inset in a dark track, no arrows
+   (Chrome draws arrows on standard coloured scrollbars, so it gets the
+   -webkit- ones; Firefox keeps the standard colours) */
 #chat .chat {
 	scrollbar-width: auto;
+}
+
+@supports selector(::-webkit-scrollbar) {
+	#chat .chat {
+		scrollbar-color: auto;
+	}
+
+	#chat .chat::-webkit-scrollbar {
+		width: 16px;
+	}
+
+	#chat .chat::-webkit-scrollbar-track {
+		border: 4px solid transparent;
+		border-radius: 8px;
+		background: var(--dc-bg-panel) padding-box;
+	}
+
+	#chat .chat::-webkit-scrollbar-thumb {
+		min-height: 40px;
+		border: 4px solid transparent;
+		border-radius: 8px;
+		background: var(--dc-scroll-thumb) padding-box;
+	}
+
+	#chat .chat::-webkit-scrollbar-button {
+		display: none;
+	}
 }
 
 #chat .messages {
@@ -1418,8 +1553,22 @@ a,
 }
 
 #chat .msg:hover {
-	background: var(--dc-mod-hover);
-	background: rgb(151 151 159 / 4%);
+	background: var(--msg-hover-bg-color);
+}
+
+/* Discord tints the hovered row only; the bar on the left marks the message
+   being replied to, flat */
+#chat .msg:hover:not(.is-reply-target)::after {
+	content: none;
+}
+
+#chat .msg.is-reply-target {
+	background: var(--dc-mention-bg);
+}
+
+#chat .msg.is-reply-target::after {
+	background: var(--dc-brand);
+	box-shadow: none;
 }
 
 #chat .time,
@@ -1541,6 +1690,22 @@ a,
 	color: var(--dc-danger);
 }
 
+/* Errors, warnings and notes from The Lounge itself */
+#chat .msg[data-type="error"],
+#chat .msg[data-type="error"] .from {
+	color: var(--dc-danger);
+}
+
+#chat .msg[data-type="warn"],
+#chat .msg[data-type="warn"] .from {
+	color: var(--dc-idle);
+}
+
+#chat .msg[data-type="note"],
+#chat .msg[data-type="note"] .from {
+	color: var(--dc-text-link);
+}
+
 #chat .msg .hostmask {
 	color: var(--dc-text-muted);
 	opacity: 0.7;
@@ -1577,24 +1742,246 @@ a,
 	border-radius: 3px;
 }
 
-/* Inline code */
+/* Inline code (IRC monospace and `backticks`) */
 #chat .msg .content .irc-monospace,
 #chat .msg .content code {
 	padding: 0 3px;
 	border-radius: 4px;
-	background: hsl(235 86% 65% / 8%);
+	background: color-mix(in srgb, var(--dc-brand) 8%, transparent);
 	color: hsl(240 4% 90%);
 	font-size: 0.85em;
 }
 
-/* Reply button on hover */
-#chat .msg .actions {
+/* Code blocks (```): Discord's soft box with a hairline edge */
+#chat pre.irc-code-block,
+#chat .blend-code-line {
+	background: color-mix(in srgb, var(--dc-brand) 8%, transparent);
+	color: hsl(240 4% 90%);
+	font-family: var(--dc-font-code);
+	font-size: 14px;
+}
+
+#chat pre.irc-code-block {
+	max-width: 100%;
+	box-sizing: border-box;
+	margin: 4px 0;
+	padding: 7px 8px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 4px;
+
+	/* 18px, unitless so the hidden ``` lines (font-size 0) add no height */
+	line-height: 1.2857;
+}
+
+#chat .blend-code-first,
+#chat .blend-code-last,
+#chat .blend-code-only {
+	border-color: var(--dc-border-subtle);
+}
+
+/* "Join pasted lines": the rows of one paste read as one message, with no name line
+   or gaps between them (the name stays on the first) */
+#chat .messages .msg.blend-continued {
+	min-height: 0;
+	margin-top: 0;
+	padding-top: 0;
+}
+
+#chat .messages .msg.blend-continues {
+	padding-bottom: 0;
+}
+
+#chat .messages .msg.blend-continued > .from {
+	display: none;
+}
+
+#chat .messages .msg.blend-continued > .time {
+	top: 0;
+}
+
+/* Inside a block the code is plain text on the block's own box */
+#chat .msg .content pre.irc-code-block code,
+#chat .msg .content pre.irc-code-block .irc-monospace,
+#chat .msg .content .blend-code-line code,
+#chat .msg .content .blend-code-line .irc-monospace {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+}
+
+/* Syntax colours, Discord's */
+#chat .irc-code-block .hljs,
+#chat .blend-code-line .hljs {
+	--code-keyword: hsl(3 100% 78%);
+	--code-string: hsl(138 41% 61%);
+	--code-number: hsl(22 79% 70%);
+	--code-title: hsl(228 100% 81%);
+	--code-attr: hsl(213 89% 74%);
+	--code-meta: hsl(185 49% 59%);
+}
+
+#chat .hljs .hljs-tag,
+#chat .hljs .hljs-type {
+	color: hsl(315 100% 77%);
+}
+
+#chat .hljs .hljs-built_in {
+	color: hsl(39 100% 48%);
+}
+
+#chat .hljs .hljs-comment,
+#chat .hljs .hljs-quote {
+	color: hsl(233 4% 62%);
+	opacity: 1;
+}
+
+/* Action bars on hover: core's quote-reply button (.actions) and the reply button of
+   servers with threaded replies (.msg-actions), as Discord's floating bar */
+#chat .msg .actions,
+#chat .msg .msg-actions {
 	position: absolute;
 	top: -12px;
 	right: 16px;
 	border-radius: 8px;
 	background: var(--dc-bg-popout);
 	box-shadow: 0 0 0 1px var(--dc-border-subtle), 0 4px 8px rgb(0 0 0 / 24%);
+}
+
+#chat .msg .actions.beside-msg-actions {
+	right: 56px;
+}
+
+#chat .msg .msg-actions {
+	gap: 0;
+	padding: 2px;
+	border: 0;
+}
+
+#chat .msg:has(.reply-context) .msg-actions {
+	top: -12px;
+	bottom: auto;
+}
+
+#chat .msg .msg-actions button {
+	width: 32px;
+	height: 28px;
+	border-radius: 6px;
+	color: var(--dc-text-muted);
+	font-size: 16px;
+}
+
+#chat .msg .msg-actions button:hover,
+#chat .msg .msg-actions button:focus-visible {
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-strong);
+}
+
+/* Replies: the quoted line sits above the message, joined to it by Discord's curved line */
+#chat .msg:has(> .content > .reply-context) {
+	padding-top: 22px;
+}
+
+#chat .msg:has(> .content > .reply-context) > .time {
+	top: 24px;
+}
+
+#chat .msg.previous-source:has(> .content > .reply-context) > .time {
+	visibility: visible;
+}
+
+#chat .msg > .content > .reply-context {
+	position: absolute;
+	top: 2px;
+	left: 80px;
+	max-width: calc(100% - 96px);
+	box-sizing: border-box;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	border-radius: 0;
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	font-style: normal;
+	line-height: 20px;
+}
+
+#chat .msg .reply-context:not(.disabled):hover {
+	background: none;
+	color: var(--dc-text-strong);
+}
+
+#chat .msg > .content > .reply-context .reply-context-icon {
+	position: absolute;
+	left: -36px;
+	top: 10px;
+	width: 30px;
+	height: 12px;
+	box-sizing: border-box;
+	border: 2px solid var(--dc-scroll-thumb);
+	border-right: 0;
+	border-bottom: 0;
+	border-top-left-radius: 6px;
+}
+
+#chat .msg > .content > .reply-context .reply-context-icon::before {
+	display: none;
+}
+
+#chat .msg .reply-context-nick {
+	margin-right: 0;
+	color: var(--dc-text-normal);
+	font-weight: 500;
+}
+
+#chat .msg .reply-context-nick::before {
+	content: "@";
+}
+
+#chat .msg .reply-context:not(.disabled):hover .reply-context-nick {
+	color: var(--dc-text-strong);
+}
+
+/* The message being replied to, while the reply is written */
+#chat .msg.is-reply-target,
+#chat .msg.is-reply-target:hover {
+	background: color-mix(in srgb, var(--dc-brand) 10%, transparent);
+	box-shadow: inset 2px 0 0 var(--dc-brand);
+}
+
+/* Bots: Discord's tag after the name (core writes "[bot]") */
+#chat .msg .from .user:has(.user-bot-indicator) {
+	display: inline-flex;
+	align-items: center;
+}
+
+#chat .user-bot-indicator {
+	order: 1;
+	margin-left: 4px;
+	font-size: 0;
+}
+
+#chat .user-bot-indicator::after {
+	content: "BOT";
+	display: inline-block;
+	padding: 0 4px;
+	border-radius: 4px;
+	background: var(--dc-brand);
+	color: #fff;
+	-webkit-text-fill-color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 15px;
+	vertical-align: 1px;
+}
+
+/* Status dots: the member list draws its own on the avatar */
+#chat .userlist .status-icon,
+#chat .msg .status-icon {
+	display: none;
 }
 
 /* Date divider: thin line with the date in the middle */
@@ -1904,6 +2291,91 @@ a,
 	border-radius: 8px 8px 0 0;
 }
 
+/* "Replying to nick": a strip across the top of the message box, × on the right */
+#form .reply-bar {
+	order: -2;
+	box-sizing: border-box;
+	width: calc(100% + 24px);
+	height: 36px;
+	margin: 0 -8px 0 -16px;
+	padding: 0 12px 0 16px;
+	border: 1px solid var(--dc-border-subtle);
+	border-bottom: 0;
+	border-radius: 8px 8px 0 0;
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+#form .reply-bar-text::before {
+	display: none;
+}
+
+#form .reply-bar-text strong {
+	color: var(--dc-text-normal);
+	font-weight: 600;
+}
+
+#form .reply-bar-snippet {
+	margin-left: 6px;
+}
+
+#form .reply-bar-close {
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--dc-text-muted);
+	color: var(--dc-bg-panel);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 18px;
+	text-align: center;
+}
+
+#form .reply-bar-close:hover {
+	background: var(--dc-text-strong);
+	color: var(--dc-bg-panel);
+	opacity: 1;
+}
+
+/* Typing indicator: a line just above the message box, names in bold, three bouncing dots */
+.typing-indicator {
+	min-height: 24px;
+	margin-top: -24px;
+	padding: 0 16px 0 32px;
+	gap: 6px;
+	background: var(--window-bg-color);
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 24px;
+	position: relative;
+	z-index: 1;
+	pointer-events: none;
+}
+
+/* It sits in the messages' bottom padding, so nobody typing leaves the chat uncovered */
+.typing-indicator:empty {
+	background: none;
+}
+
+.typing-indicator strong {
+	color: var(--dc-text-normal);
+	font-weight: 700;
+}
+
+.typing-dots {
+	gap: 3px;
+}
+
+.typing-dots span {
+	width: 5px;
+	height: 5px;
+	background: var(--dc-text-normal);
+}
+
 /* ---------- Member list ---------- */
 
 #chat .userlist {
@@ -2107,11 +2579,9 @@ a,
 	border-bottom: 0;
 }
 
-/* Help, edit network, changelog: Discord's wider content column */
+/* Changelog: Discord's wider content column */
 @media (width > 768px) {
-	#help .container,
-	#changelog .container,
-	#connect .container {
+	#changelog .container {
 		box-sizing: border-box;
 		width: 100%;
 		max-width: 780px;
@@ -2209,10 +2679,6 @@ a,
 	text-transform: none;
 }
 
-#settings .container .btn {
-	margin: 0 8px 8px 0;
-}
-
 .btn:hover,
 .btn:focus {
 	background: var(--dc-brand-hover);
@@ -2223,58 +2689,96 @@ a,
 	border-radius: 6px;
 }
 
-/* --- Settings on desktop: Discord's user settings, a modal over the whole app ---
-   Nav column on the left, centred content, × / Esc (core's .window-close) back to the
-   channel. Full screen on smaller windows, inset 40px with a dimmed backdrop on larger ones. */
+/* --- Settings (and Help, laid out the same): Discord's user settings ---
+   Desktop: a modal over the whole app. The menu column has core's "Find a setting" box on
+   top, like Discord's sidebar search; the page is centred on the right; × / Esc (the theme's
+   .window-close) goes back to the channel. Full screen on smaller windows, inset 40px with a
+   dimmed backdrop on larger ones. Phones keep core's one-page-at-a-time layout. */
+
+/* Core's settings and network pages mix their lines and fills from these */
+#settings,
+#help,
+#connect {
+	--settings-line: var(--dc-border-subtle);
+	--settings-soft: var(--dc-mod-hover);
+	--settings-active: var(--dc-mod-selected);
+	--settings-active-text: var(--dc-text-strong);
+}
 
 @media (width > 768px) {
-	#settings {
+	#settings,
+	#help {
 		position: fixed;
 		inset: 0;
 		z-index: 100;
 		display: grid;
 		grid-template-columns: 254px minmax(0, 1fr);
-		grid-template-rows: minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
 		height: auto;
 		overflow: hidden;
 		background: var(--dc-bg-lower);
 	}
 
-	#settings > .header {
+	/* The header keeps only the search box, at the top of the menu column */
+	#settings > .settings-header,
+	#help > .settings-header {
+		grid-column: 1;
+		grid-row: 1;
+		height: auto;
+		padding: 20px 8px 8px 16px;
+		border: 0;
+		background: var(--dc-bg-panel);
+		line-height: normal;
+	}
+
+	#viewport #settings > .settings-header .lt,
+	#viewport #help > .settings-header .lt,
+	#settings > .settings-header .title,
+	#help > .settings-header .title,
+	#settings > .settings-header .settings-back,
+	#help > .settings-header .settings-back {
 		display: none;
 	}
 
-	#settings .settings-menu {
-		position: static;
-		grid-column: 1;
-		grid-row: 1;
-		align-self: stretch;
-		width: auto;
+	#settings .settings-search {
+		width: 100%;
+		max-width: none;
 		margin: 0;
-		padding: 20px 8px 20px 16px;
-		overflow-y: auto;
+	}
+
+	/* Menu and page become the modal's two columns */
+	#settings > .settings-shell,
+	#help > .settings-shell {
+		display: contents;
+	}
+
+	#settings .settings-shell > .settings-nav,
+	#help .settings-shell > .settings-nav {
+		grid-column: 1;
+		grid-row: 2;
+		width: auto;
+		padding: 8px 8px 20px 16px;
+		border: 0;
 		background: var(--dc-bg-panel);
 		scrollbar-width: thin;
 	}
 
-	#settings > .container {
+	#settings .settings-shell > .settings-page,
+	#help .settings-shell > .settings-page {
 		grid-column: 2;
-		grid-row: 1;
-		align-self: stretch;
-		width: auto;
-		margin: 0;
+		grid-row: 1 / -1;
 		padding: 60px 72px 80px 40px;
-		overflow-y: auto;
 		background: var(--dc-bg-lower);
-		scrollbar-width: thin;
 	}
 
-	#settings > .container > form {
+	#settings .settings-page-inner,
+	#help .settings-page-inner {
 		max-width: 700px;
 		margin: 0 auto;
 	}
 
-	#settings .window-close {
+	#settings .window-close,
+	#help .window-close {
 		position: absolute;
 		top: 16px;
 		right: 16px;
@@ -2291,7 +2795,8 @@ a,
 		cursor: pointer;
 	}
 
-	#settings .window-close::before {
+	#settings .window-close::before,
+	#help .window-close::before {
 		content: "";
 		width: 36px;
 		height: 36px;
@@ -2302,15 +2807,18 @@ a,
 			center / 18px no-repeat;
 	}
 
-	#settings .window-close:hover {
+	#settings .window-close:hover,
+	#help .window-close:hover {
 		color: var(--dc-text-normal);
 	}
 
-	#settings .window-close:hover::before {
+	#settings .window-close:hover::before,
+	#help .window-close:hover::before {
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efeff1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
 	}
 
-	#settings .window-close-key {
+	#settings .window-close-key,
+	#help .window-close-key {
 		font-size: 13px;
 		font-weight: 600;
 		line-height: 1;
@@ -2318,117 +2826,364 @@ a,
 }
 
 @media (width > 1100px) {
-	#settings {
+	#settings,
+	#help {
 		padding: 40px;
 		background: rgb(0 0 0 / 70%);
 	}
 
-	#settings .settings-menu {
-		border-radius: 8px 0 0 8px;
+	#settings > .settings-header,
+	#help > .settings-header {
+		border-top-left-radius: 8px;
 	}
 
-	#settings > .container {
+	#settings .settings-shell > .settings-nav,
+	#help .settings-shell > .settings-nav {
+		border-bottom-left-radius: 8px;
+	}
+
+	#settings .settings-shell > .settings-page,
+	#help .settings-shell > .settings-page {
 		border-radius: 0 8px 8px 0;
 	}
 
-	#settings .window-close {
+	#settings .window-close,
+	#help .window-close {
 		top: 56px;
 		right: 56px;
 	}
 }
 
-#settings .settings-menu h2 {
-	margin: 0 0 4px;
-	padding: 6px 10px;
+/* Phones: core's header has a back arrow; the sidebar button leaves settings */
+@media (width <= 768px) {
+	#settings .window-close,
+	#help .window-close {
+		display: none;
+	}
+}
+
+/* Search box: Discord's sidebar search */
+#settings .settings-search input {
+	height: 32px;
+	padding: 0 34px 0 32px;
 	border: 0;
+	border-radius: 8px;
+	background: var(--dc-bg-lowest);
+	box-shadow: inset 0 0 0 1px var(--dc-border-subtle);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+}
+
+#settings .settings-search input:focus {
+	outline: 0;
+	box-shadow: inset 0 0 0 1px var(--dc-brand);
+}
+
+#settings .settings-search::before {
+	left: 12px;
+	color: var(--dc-text-muted);
+}
+
+#settings .settings-search kbd {
+	min-width: 0;
+	padding: 0 5px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 4px;
+	background: var(--dc-bg-panel);
+	color: var(--dc-text-muted);
+	font: 600 11px/16px var(--dc-font);
+}
+
+/* Menu: small group names, 16px items, a filled pill for the page that's open
+   (also the network sections of Connect / Edit network) */
+.settings-nav .settings-nav-group {
+	padding: 16px 10px 6px;
 	color: var(--dc-text-muted);
 	font-size: 12px;
 	font-weight: 600;
+	letter-spacing: 0;
 	line-height: 16px;
 	text-transform: none;
 }
 
-#settings .settings-menu li {
-	font-size: 16px;
+.settings-nav .settings-nav-group:first-child {
+	padding-top: 6px;
 }
 
-#settings .settings-menu li:not(:last-of-type) button {
-	margin-bottom: 2px;
+.settings-nav li:not(.settings-nav-group) + li:not(.settings-nav-group) button {
+	margin-top: 2px;
 }
 
-#settings .settings-menu button {
-	display: flex;
-	align-items: center;
+.settings-nav button {
 	gap: 10px;
-	height: auto;
 	padding: 6px 10px;
 	border-radius: 8px;
 	color: var(--dc-text-muted);
 	font-family: var(--dc-font);
+	font-size: 16px;
 	font-weight: 500;
 	line-height: 20px;
 }
 
-#settings .settings-menu button::before {
+.settings-nav button::before {
 	width: 20px;
-	margin: 0;
-	text-align: center;
+	color: inherit;
+	font-size: 15px;
 }
 
-#settings .settings-menu button:hover {
+.settings-nav button:hover {
 	background: var(--dc-mod-hover);
 	color: var(--dc-text-normal);
 }
 
-#settings .settings-menu button.active {
+.settings-nav button.active {
 	background: var(--dc-mod-selected);
 	color: var(--dc-text-strong);
+	font-weight: 500;
 }
 
-/* Section headings: Discord's 20px titles, no rule under them */
-#settings .container h2 {
-	margin: 40px 0 16px;
-	padding: 0;
-	border: 0;
+@media (width <= 768px) {
+	.settings-nav button,
+	.settings-nav button.active {
+		padding: 12px 6px;
+		border-radius: 0;
+		background: none;
+		color: var(--dc-text-normal);
+	}
+}
+
+/* Page title and section titles: Discord's 24px and 20px headings */
+#settings .settings-page-title,
+#connect .settings-page-title {
+	margin: 0 0 20px;
+	color: var(--dc-text-strong);
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 30px;
+}
+
+#settings .setting-section-title,
+#connect .network-form section > h2 {
+	margin: 0 0 8px;
 	color: var(--dc-text-strong);
 	font-size: 20px;
 	font-weight: 600;
 	line-height: 24px;
 }
 
-#settings .container form > div > h2:first-child,
-#settings .container form > div > div:first-child > h2:first-child {
-	margin-top: 0;
+#connect .network-form section > h3,
+#settings .setting-section h3 {
+	color: var(--dc-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: none;
 }
 
-#settings .opt {
+.setting-section {
+	margin-bottom: 40px;
+}
+
+/* Rows sit on the page with a hairline between them, like Discord's settings lists */
+#settings .setting-section-body {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+#settings .setting-row,
+#settings .setting-block,
+#settings .setting-action-row {
+	padding: 16px 0;
+}
+
+#settings .setting-row-label {
 	color: var(--dc-text-normal);
 	font-size: 16px;
+	font-weight: 500;
 	line-height: 20px;
 }
 
-#settings .opt input[type="checkbox"],
-#settings .opt input[type="radio"] {
-	accent-color: var(--dc-brand);
-}
-
+#settings .setting-row-description,
+#settings .setting-section-intro,
+#settings .setting-note,
+#settings .settings-page-intro,
 #settings .help,
-#settings .theme-option-description {
-	color: var(--dc-text-muted);
-	font-size: 14px;
-	opacity: 1;
-}
-
 #settings .theme-credits {
 	color: var(--dc-text-muted);
 	font-size: 14px;
+	line-height: 18px;
 	opacity: 1;
 }
 
-#settings .settings-sync-panel {
+#settings .setting-section-intro {
+	padding: 4px 0 12px;
+}
+
+.setting-help {
+	border-color: var(--dc-text-muted);
+	color: var(--dc-text-muted);
+}
+
+.setting-help:hover,
+.setting-help[aria-expanded="true"] {
+	border-color: var(--dc-text-normal);
+	color: var(--dc-text-normal);
+}
+
+/* Switch: Discord's 40×24 toggle */
+.setting-toggle {
+	width: 40px;
+	height: 24px;
+}
+
+.setting-toggle .toggle-track {
+	border-radius: 12px;
+	background-color: var(--dc-scroll-thumb);
+}
+
+.setting-toggle .toggle-thumb {
+	top: 3px;
+	left: 3px;
+	box-shadow: none;
+}
+
+.setting-toggle input:checked + .toggle-track .toggle-thumb {
+	transform: translateX(16px);
+}
+
+.setting-toggle input:checked + .toggle-track {
+	background-color: var(--dc-brand);
+}
+
+.setting-toggle input:focus-visible + .toggle-track {
+	box-shadow: 0 0 0 2px var(--dc-bg-lower), 0 0 0 4px var(--dc-text-link);
+}
+
+/* Segmented choices */
+.setting-choice {
+	padding: 2px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-bg-lowest);
+	box-shadow: inset 0 0 0 1px var(--dc-border-subtle);
+}
+
+.setting-choice span {
+	border-radius: 6px;
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.setting-choice label:hover span {
+	color: var(--dc-text-normal);
+}
+
+.setting-choice input:checked + span {
+	background: var(--dc-mod-selected);
+	box-shadow: none;
+	color: var(--dc-text-strong);
+	font-weight: 500;
+}
+
+/* Theme tiles: Discord's theme swatches, a blurple ring on the chosen one */
+.theme-tile {
+	border: 0;
 	border-radius: 8px;
 	background: var(--dc-bg-panel);
+	box-shadow: inset 0 0 0 1px var(--dc-border-subtle);
 	color: var(--dc-text-normal);
+	font-weight: 500;
+}
+
+.theme-tile:has(input:checked) {
+	box-shadow: inset 0 0 0 2px var(--dc-brand);
+}
+
+.theme-preview {
+	border: 0;
+	border-radius: 4px;
+}
+
+/* Results of "Find a setting" */
+#settings .setting-results-list {
+	margin: 0;
+	padding: 0;
+}
+
+#settings .settings-results button:hover .setting-row-label {
+	color: var(--dc-text-strong);
+}
+
+#settings .setting-flash {
+	animation-name: dc-setting-flash;
+}
+
+@keyframes dc-setting-flash {
+	0%,
+	40% {
+		background: color-mix(in srgb, var(--dc-brand) 16%, transparent);
+	}
+
+	100% {
+		background: transparent;
+	}
+}
+
+.setting-quiet-button {
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-normal);
+}
+
+.setting-quiet-button:hover,
+.setting-quiet-button:focus-visible {
+	background: var(--dc-mod-selected);
+	color: var(--dc-text-strong);
+}
+
+#settings .error,
+#settings .feedback.error {
+	color: var(--dc-danger);
+}
+
+#settings .feedback.success {
+	color: var(--dc-online);
+}
+
+/* Connect / Edit network: the same menu, rows on the page's colours */
+#connect .settings-header {
+	border-bottom: 1px solid var(--dc-border-subtle);
+}
+
+#connect .settings-header .title {
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+@media (width > 768px) {
+	#connect .settings-shell > .settings-nav {
+		width: 232px;
+		padding: 16px 8px 20px 16px;
+		border-right: 0;
+		background: var(--dc-bg-panel);
+	}
+
+	#connect .settings-shell > .settings-page {
+		padding: 40px 40px 80px;
+	}
+
+	#connect .settings-page-inner {
+		max-width: 700px;
+	}
+}
+
+#connect .network-form .connect-row {
+	border-color: var(--dc-border-subtle);
+	background: var(--dc-bg-panel);
 }
 
 /* --- Message search: Discord's always-visible search box in the channel header (desktop) --- */
@@ -2441,14 +3196,28 @@ a,
 		background: none;
 	}
 
-	#chat form.message-search .input-wrapper input {
+	/* The box: core's .search-box holds the filter chips and the text input */
+	#chat form.message-search .input-wrapper {
+		position: relative;
+		top: 0;
+	}
+
+	/* Let the suggestions and calendar drop out of the header, over the member list */
+	#chat .header:has(form.message-search) {
+		position: relative;
+		z-index: 3;
+		overflow: visible;
+	}
+
+	#chat form.message-search .input-wrapper .search-box {
 		width: 214px;
 		min-width: 0;
 		height: 32px !important;
 		margin: 0 8px 0 0;
-		padding: 0 32px 0 10px;
+		padding: 0 32px 0 8px;
 		border: 1px solid var(--dc-border-subtle);
 		border-radius: 8px;
+		box-shadow: none;
 		background:
 			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381828a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E")
 				right 9px center / 16px no-repeat,
@@ -2458,18 +3227,32 @@ a,
 		transition: width 0.15s ease;
 	}
 
-	#chat form.message-search .input-wrapper input:focus {
+	#chat form.message-search .input-wrapper .search-box:focus-within {
 		width: 300px;
 		min-width: 0;
 		border-color: var(--dc-brand);
 	}
 
-	#chat form.message-search .input-wrapper input::placeholder {
-		color: var(--dc-text-muted);
+	#chat form.message-search .input-wrapper .search-box input {
+		height: 30px;
+		line-height: 30px;
 	}
 
 	#chat form.message-search .input-wrapper input::-webkit-search-cancel-button {
 		display: none;
+	}
+
+	/* Suggestions and the calendar drop from the box's right edge */
+	#chat form.message-search .search-suggestions,
+	#chat form.message-search .search-calendar {
+		top: calc(100% + 8px);
+		right: 8px;
+		left: auto;
+	}
+
+	#chat form.message-search .search-suggestions {
+		width: 300px;
+		box-sizing: border-box;
 	}
 
 	#chat form.message-search button.search {
@@ -2482,6 +3265,103 @@ a,
 #chat .header form.message-search {
 	order: 10;
 	margin-left: 8px;
+}
+
+/* --- Search filters: chips in the box, suggestions and a calendar in Discord's popout --- */
+
+#chat form.message-search .search-box {
+	color: var(--dc-text-normal);
+}
+
+form.message-search .search-chip {
+	padding: 0 2px 0 6px;
+	border-radius: 4px;
+	background: var(--dc-mention-bg);
+	color: var(--dc-mention-fg);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 20px;
+}
+
+form.message-search .search-chip-key {
+	color: inherit;
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+#chat form.message-search .search-chip-remove {
+	color: inherit;
+	opacity: 0.7;
+}
+
+#chat form.message-search .search-chip-remove:hover {
+	color: inherit;
+	opacity: 1;
+}
+
+form.message-search .search-suggestions,
+.search-calendar {
+	padding: 8px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-bg-menu);
+	box-shadow: 0 0 0 1px var(--dc-border-subtle), 0 12px 24px rgb(0 0 0 / 24%);
+	color: var(--dc-text-normal);
+	font-family: var(--dc-font);
+}
+
+form.message-search .search-suggestions li {
+	padding: 8px;
+	border-radius: 4px;
+	font-size: 14px;
+	line-height: 18px;
+}
+
+form.message-search .search-suggestions li.active {
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-strong);
+}
+
+form.message-search .search-suggestion-label {
+	font-weight: 600;
+}
+
+form.message-search .search-suggestion-hint {
+	color: var(--dc-text-muted);
+}
+
+/* #chat: core colours every button in the search form */
+#chat form.message-search .search-calendar button {
+	color: var(--dc-text-normal);
+	font-size: 14px;
+}
+
+#chat form.message-search .search-calendar button:hover:not(:disabled) {
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-strong);
+}
+
+#chat form.message-search .search-calendar-grid button.active {
+	background: var(--dc-brand);
+	color: #fff;
+}
+
+#chat form.message-search .search-calendar .search-calendar-step,
+.search-calendar-weekday {
+	color: var(--dc-text-muted);
+}
+
+#chat form.message-search .search-calendar-title {
+	color: var(--dc-text-strong);
+}
+
+#chat form.message-search .search-calendar-grid button.other-month {
+	color: var(--dc-text-muted);
+	opacity: 0.6;
+}
+
+.search-calendar-grid button.today {
+	box-shadow: inset 0 -2px 0 var(--dc-brand);
 }
 
 /* --- Member list runs the full height; the message box stops at it (desktop) --- */
@@ -2560,9 +3440,7 @@ a,
 	transform: scale(1.12);
 }
 
-html[data-theme-composer-upload="false"] #form #upload-tooltip,
-html[data-theme-composer-gif="false"] #form #gif,
-html[data-theme-composer-emoji="false"] #form #emoji {
+html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	display: none;
 }
 
@@ -2709,7 +3587,7 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 }
 
 .gif-picker-tile.favorites {
-	background: hsl(235 86% 65% / 75%);
+	background: color-mix(in srgb, var(--dc-brand) 75%, transparent);
 }
 
 .gif-picker-item {
@@ -2738,7 +3616,7 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 #chat .profile-banner {
 	height: 106px;
 	margin: 0 -16px;
-	background: linear-gradient(135deg, hsl(235 86% 65% / 55%), hsl(235 50% 35% / 55%));
+	background: linear-gradient(135deg, color-mix(in srgb, var(--dc-brand) 55%, transparent), color-mix(in srgb, color-mix(in srgb, var(--dc-brand) 55%, #000) 55%, transparent));
 }
 
 #chat .profile-avatar {
@@ -3522,7 +4400,7 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 
 @keyframes dc-join-pending {
 	to {
-		background: hsl(235 86% 65% / 35%);
+		background: color-mix(in srgb, var(--dc-brand) 35%, transparent);
 	}
 }
 
@@ -3854,6 +4732,21 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, currentcolor;
 	}
 
+	/* Replies: the quoted line above the name, the avatar moved down under it */
+	#chat .msg > .content > .reply-context {
+		left: 64px;
+		max-width: calc(100% - 76px);
+	}
+
+	#chat .msg > .content > .reply-context .reply-context-icon {
+		left: -32px;
+		width: 26px;
+	}
+
+	#chat .msg:has(> .content > .reply-context) .from .user::before {
+		top: 24px;
+	}
+
 	/* Follow-on lines from the same person: text only, aligned under the text above */
 	#chat .msg.previous-source .from,
 	#chat .msg.previous-source .time {
@@ -3936,6 +4829,25 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 
 	#form #input {
 		margin: 15px 0;
+	}
+
+	#form:has(.reply-bar) {
+		border-radius: 20px;
+	}
+
+	/* The search box drops below the taller phone header */
+	#chat form.message-search .input-wrapper {
+		top: 56px;
+	}
+
+	#form .reply-bar {
+		border: 0;
+		border-radius: 20px 20px 0 0;
+		background: var(--dc-m-selected);
+	}
+
+	#form .reply-bar-close {
+		color: var(--dc-m-selected);
 	}
 
 	/* --- Drawer: black rail,

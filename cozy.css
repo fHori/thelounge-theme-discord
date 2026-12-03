@@ -81,6 +81,15 @@
 		cursor: pointer;
 	}
 
+	/* Replies: the quoted line above the name, the avatar moved down under it */
+	#chat .msg > .content > .reply-context {
+		left: 72px;
+	}
+
+	#chat .msg:has(> .content > .reply-context) .from .user::before {
+		top: 24px;
+	}
+
 	/* Follow-on lines: text only; their time appears in the gutter on hover */
 	#chat .msg.previous-source .from {
 		display: none;
