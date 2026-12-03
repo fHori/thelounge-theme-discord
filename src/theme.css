@@ -500,6 +500,21 @@ a,
 	pointer-events: none;
 }
 
+/* The channel column's left edge, the full height: drawn over the channel
+   list and Home's list, whose backgrounds would hide the one above. The
+   header's own border draws the rounded corner. */
+#sidebar::after {
+	content: "";
+	position: absolute;
+	left: var(--dc-rail);
+	top: 8px;
+	bottom: 0;
+	width: 1px;
+	background: var(--dc-border-subtle);
+	z-index: 2;
+	pointer-events: none;
+}
+
 #sidebar .channels .channel-list-item {
 	height: 32px;
 	margin: 0 0 2px;
@@ -4991,6 +5006,11 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		border-left: 1px solid var(--dc-m-hairline);
 		border-top: 1px solid var(--dc-m-hairline);
 		border-top-left-radius: 24px;
+	}
+
+	#sidebar::after {
+		top: 24px;
+		background: var(--dc-m-hairline);
 	}
 
 	#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
