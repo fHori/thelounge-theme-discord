@@ -1545,9 +1545,9 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 /* ---------- Messages (Discord compact display) ---------- */
 
-/* Discord's chat scrollbar: a rounded thumb inset in a dark track, no arrows
+/* Discord's chat scrollbar: only a rounded thumb, no track or arrows
    (Chrome draws arrows on standard coloured scrollbars, so it gets the
-   -webkit- ones; Firefox keeps the standard colours) */
+   -webkit- ones; Firefox keeps the standard colours, thumb on transparent) */
 #chat .chat {
 	scrollbar-width: auto;
 }
@@ -1562,9 +1562,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#chat .chat::-webkit-scrollbar-track {
-		border: 4px solid transparent;
-		border-radius: 8px;
-		background: var(--dc-bg-panel) padding-box;
+		background: transparent;
 	}
 
 	#chat .chat::-webkit-scrollbar-thumb {
@@ -3344,6 +3342,18 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#chat form.message-search button.search {
 		display: none;
 	}
+
+	/* With the member list (or a DM's profile) open, the box spans its column,
+	   starting just past its edge, so the icons end at the line, as in Discord.
+	   26px: the header's right padding and the box's margin, and 8px past the line. */
+	#viewport.userlist-open #chat .chat-view[data-type="channel"] form.message-search .input-wrapper .search-box,
+	#chat .chat-view[data-type="channel"]:has(.userlist) form.message-search .input-wrapper .search-box:focus-within {
+		width: calc(var(--dc-members) - 26px);
+	}
+
+	#chat .chat-view[data-type="query"]:has(.profile-panel) form.message-search .input-wrapper .search-box {
+		width: calc(340px - 26px);
+	}
 }
 
 /* --- Header search on the far right, after the icons, like Discord --- */
@@ -3459,6 +3469,8 @@ form.message-search .search-suggestion-hint {
 		right: 0;
 		bottom: 0;
 		z-index: 2;
+		box-sizing: border-box;
+		border-left: 1px solid var(--dc-border-subtle);
 	}
 
 	#viewport.userlist-open #chat .chat-view[data-type="channel"] .chat-content {
@@ -3879,7 +3891,9 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		bottom: 0;
 		z-index: 2;
 		display: block;
+		box-sizing: border-box;
 		width: 340px;
+		border-left: 1px solid var(--dc-border-subtle);
 		overflow-y: auto;
 		background: var(--dc-bg-panel);
 		scrollbar-width: thin;
