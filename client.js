@@ -15,7 +15,8 @@ export default function setup(api) {
 	}
 
 	const {h, computed, defineComponent, onMounted, onBeforeUnmount, reactive, ref, watch} = api.vue;
-	const {store, actions} = api;
+	const {store, actions, view} = api;
+	const networks = () => view?.networks ?? store.state.networks;
 
 	const iconButton = (className, label, onClick, extra = {}) =>
 		h("button", {
@@ -28,10 +29,16 @@ export default function setup(api) {
 		});
 
 	// The network being looked at, or the one looked at last
-	const currentNetwork = () =>
-		store.state.activeChannel?.network ||
-		store.state.lastActiveChannel?.network ||
-		store.state.networks[0];
+	const currentNetwork = () => {
+		if (view) {
+			const id = view.active?.networkId ?? view.lastNetworkId;
+			return view.networks.find((network) => network.uuid === id) ?? view.networks[0];
+		}
+
+		return (
+			store.state.activeChannel?.network ?? store.state.lastActiveChannel?.network ?? networks()[0]
+		);
+	};
 
 	// The channel list's width, dragged from its right edge (desktop); kept in
 	// this browser. Double-click puts it back.
@@ -165,7 +172,11 @@ export default function setup(api) {
 						{
 							class: [
 								"network-lobby-open",
-								{active: store.state.activeChannel?.channel === lobby.value},
+								{
+									active:
+										(view ? view.active?.channel.id : store.state.activeChannel?.channel.id) ===
+										lobby.value?.id,
+								},
 							],
 						}
 					),
@@ -190,7 +201,7 @@ export default function setup(api) {
 						return null;
 					}
 
-					const connected = network.status.connected;
+					const connected = network.connected ?? network.status.connected;
 
 					return h(
 						"div",
@@ -467,8 +478,8 @@ export default function setup(api) {
 
 	// Server icons: an image per network on the rail. Uploaded ones are kept in
 	// the theme's storage ("icon:<uuid>"); with the Site icons option, networks
-	// without one show their website's icon ("siteicon:<uuid>", false when it has
-	// none). Images are cropped to a 128px square here, so they stay small.
+	// without one show their website's icon ("siteicon:<uuid>") when available.
+	// Images are cropped to a 128px square here, so they stay small.
 	if (api.storage && api.networks && api.networkPages) {
 		const iconSize = 128;
 		const siteOption = "data-theme-server-site-icons";
@@ -555,17 +566,20 @@ export default function setup(api) {
 				return;
 			}
 
-			for (const network of store.state.networks) {
+			for (const network of networks()) {
 				const key = `siteicon:${network.uuid}`;
 
-				if (asked.has(network.uuid) || key in api.storage.all() || iconFor(network.uuid).own) {
+				if (asked.has(network.uuid) || api.storage.get(key) || iconFor(network.uuid).own) {
 					continue;
 				}
 
 				asked.add(network.uuid);
 				api.networks.favicon(network).then(async (dataUrl) => {
 					const square = dataUrl ? await squareImage(dataUrl, "contain") : null;
-					api.storage.set(key, square || false);
+					// A lookup can be temporarily unavailable. Retry on a later page load.
+					if (square) {
+						api.storage.set(key, square);
+					}
 				});
 			}
 		};
@@ -577,28 +591,40 @@ export default function setup(api) {
 		const cssUrl = (url) => `url("${url.replace(/["\\\n]/g, "")}")`;
 
 		watch(
-			() =>
-				store.state.networks.map((n) => {
-					const {own, site} = iconFor(n.uuid);
-					return [n.uuid, own, site];
-				}),
-			(list) => {
+			() => {
 				let css = "";
 
-				for (const [uuid, own, site] of list) {
-					const at = `#network-${CSS.escape(uuid)} .channel-list-item[data-type="lobby"]`;
-					const scope = own ? "" : `html[${siteOption}="true"] `;
+				for (const {uuid} of networks()) {
+					const {own, site} = iconFor(uuid);
 					const url = own || site;
 
 					if (url) {
-						css += `${scope}${at} .lobby-wrap{background-image:${cssUrl(url)}}${scope}${at} .name{visibility:hidden}\n`;
+						const id = CSS.escape(uuid);
+						const at = view
+							? `[data-theme-network-lobby="${id}"]`
+							: `#network-${id} .channel-list-item[data-type="lobby"]`;
+						const scope = own ? "" : `html[${siteOption}="true"] `;
+						const icon = view ? "[data-theme-lobby-icon]" : ".lobby-wrap";
+						const label = view ? "[data-theme-lobby-name]" : ".name";
+						css += `${scope}${at} ${icon}{background-image:${cssUrl(url)}}${scope}${at} ${label}{visibility:hidden}\n`;
 					}
 				}
 
+				return css;
+			},
+			(css) => {
 				style.textContent = css;
 				fetchSiteIcons();
 			},
-			{immediate: true, deep: true}
+			{immediate: true}
+		);
+
+		watch(
+			() =>
+				networks()
+					.map(({uuid}) => uuid)
+					.join(" "),
+			fetchSiteIcons
 		);
 
 		// The option is an attribute on <html>: fetch when it's turned on
@@ -621,35 +647,67 @@ export default function setup(api) {
 						() => icon.value.own || (siteIconsOn() && icon.value.site) || null
 					);
 
-					const upload = (e) => {
+					const save = async (key, value) => {
+						busy.value = true;
+						error.value = "";
+
+						try {
+							const result = await api.storage.set(key, value);
+
+							if (result?.ok === false) {
+								error.value =
+									result.error === "invalid-or-over-quota"
+										? "The icon exceeds this server’s storage limits."
+										: "The server didn’t confirm the change. Try again.";
+								return false;
+							}
+
+							return true;
+						} finally {
+							busy.value = false;
+						}
+					};
+
+					const upload = async (e) => {
 						const file = e.target.files?.[0];
+						const id = props.network?.uuid;
 						e.target.value = "";
 
-						if (!file || !props.network) {
+						if (!file || !id) {
 							return;
 						}
 
 						error.value = "";
 						busy.value = true;
-						const reader = new FileReader();
-						reader.onload = async () => {
-							const square = await squareImage(reader.result);
-							busy.value = false;
+						try {
+							const data = await new Promise((resolve, reject) => {
+								const reader = new FileReader();
+								reader.onload = () => resolve(reader.result);
+								reader.onerror = reject;
+								reader.readAsDataURL(file);
+							});
+							const square = await squareImage(data);
 
 							if (square) {
-								api.storage.set(`icon:${props.network.uuid}`, square);
+								await save(`icon:${id}`, square);
 							} else {
 								error.value = "That file isn't an image this browser can read.";
 							}
-						};
-						reader.readAsDataURL(file);
+						} catch {
+							error.value = "The image couldn't be read or saved.";
+						} finally {
+							busy.value = false;
+						}
 					};
 
-					const remove = () => api.storage.set(`icon:${props.network.uuid}`, null);
+					const remove = () => save(`icon:${props.network.uuid}`, null);
 
-					const refetch = () => {
-						asked.delete(props.network.uuid);
-						api.storage.set(`siteicon:${props.network.uuid}`, null);
+					const refetch = async () => {
+						const id = props.network.uuid;
+						if (await save(`siteicon:${id}`, null)) {
+							asked.delete(id);
+							fetchSiteIcons();
+						}
 					};
 
 					return () =>
