@@ -2376,6 +2376,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	margin: 17px 0;
 	padding: 0;
 	border: 0;
+	border-radius: 0; /* core's 8px clipped the caret at the start into a sliver */
 	box-shadow: none;
 	outline: 0;
 	resize: none;
@@ -3445,6 +3446,41 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#chat form.message-search .input-wrapper .search-box input {
 		height: 30px;
 		line-height: 30px;
+	}
+
+	/* Chips and text scroll as one line in the narrow box: the input grows with
+	   its text, and typing keeps the caret, at the end, in view */
+	#chat form.message-search .input-wrapper .search-box {
+		overflow: auto hidden;
+		scrollbar-width: none;
+		/* The magnifier's room is a border, outside the scrolling area, so text
+		   stops before it; the outline draws the box's edge instead */
+		padding-right: 0;
+		border: 0;
+		border-right: 32px solid transparent;
+		outline: 1px solid var(--dc-border-subtle);
+		outline-offset: -1px;
+		background-origin: border-box;
+		background-clip: border-box;
+	}
+
+	#chat form.message-search .input-wrapper .search-box:focus-within {
+		border-color: transparent;
+		outline-color: var(--dc-brand);
+	}
+
+	#chat form.message-search .input-wrapper .search-box::-webkit-scrollbar {
+		display: none;
+	}
+
+	#chat form.message-search .input-wrapper .search-box input {
+		flex: 1 0 auto;
+		field-sizing: content;
+		min-width: 60px;
+	}
+
+	#chat form.message-search .input-wrapper .search-chip {
+		max-width: none;
 	}
 
 	#chat form.message-search .input-wrapper input::-webkit-search-cancel-button {
