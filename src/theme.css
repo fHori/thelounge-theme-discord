@@ -2455,11 +2455,52 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	line-height: 18px;
 }
 
+#chat .user-mode.owner::before {
+	content: "Owners — " attr(data-count);
+}
+
+#chat .user-mode.admin::before {
+	content: "Administrators — " attr(data-count);
+}
+
+#chat .user-mode.op::before {
+	content: "Operators — " attr(data-count);
+}
+
+#chat .user-mode.half-op::before {
+	content: "Half-Operators — " attr(data-count);
+}
+
 #chat .user-mode.voice::before {
-	content: "Voiced";
+	content: "Voiced — " attr(data-count);
 }
 
 #chat .user-mode.normal::before {
+	content: "Members — " attr(data-count);
+}
+
+/* A Lounge that doesn't give the count: just the name */
+#chat .user-mode.owner:not([data-count])::before {
+	content: "Owners";
+}
+
+#chat .user-mode.admin:not([data-count])::before {
+	content: "Administrators";
+}
+
+#chat .user-mode.op:not([data-count])::before {
+	content: "Operators";
+}
+
+#chat .user-mode.half-op:not([data-count])::before {
+	content: "Half-Operators";
+}
+
+#chat .user-mode.voice:not([data-count])::before {
+	content: "Voiced";
+}
+
+#chat .user-mode.normal:not([data-count])::before {
 	content: "Members";
 }
 
