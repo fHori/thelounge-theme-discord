@@ -427,24 +427,60 @@ a,
 #sidebar .channel-list-item[data-type="lobby"] .add-channel-tooltip,
 #sidebar .channel-list-item[data-type="lobby"] .add-channel,
 #sidebar .channel-list-item[data-type="lobby"] .not-secure-tooltip,
-#sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip,
 #sidebar .channel-list-item[data-type="lobby"] .badge {
 	display: none;
 }
 
-/* Not connected: the icon greyed out and faded instead of core's broken link */
+/* Not connected: the icon greyed out and dimmed (an inset shadow, which paints
+   under the content, so the badge below keeps full strength), and core's
+   broken link in a grey badge where the mention count goes. Mentions win the spot. */
 #sidebar .channel-list-item[data-type="lobby"].not-connected {
 	color: inherit;
 }
 
 #sidebar .channel-list-item[data-type="lobby"].not-connected .lobby-wrap {
 	filter: grayscale(1);
-	opacity: 0.45;
-	transition: opacity 0.15s ease-out;
+	box-shadow: inset 0 0 0 20px color-mix(in srgb, var(--dc-bg-lowest) 55%, transparent);
+	transition: box-shadow 0.15s ease-out;
 }
 
 #sidebar .channel-list-item[data-type="lobby"].not-connected:hover .lobby-wrap {
-	opacity: 0.75;
+	box-shadow: inset 0 0 0 20px color-mix(in srgb, var(--dc-bg-lowest) 25%, transparent);
+}
+
+#sidebar .channel-list-item[data-type="lobby"].not-connected .name {
+	opacity: 0.5;
+}
+
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip {
+	display: none;
+}
+
+#sidebar .channel-list-item[data-type="lobby"].not-connected:not([data-mentions]) .not-connected-tooltip {
+	display: flex;
+	position: absolute;
+	/* Where the mention count goes; the icon's filter makes it the containing block */
+	top: 26px;
+	left: 26px;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	border-radius: 50%;
+	background: #80848e;
+	box-shadow: 0 0 0 3px var(--dc-bg-lowest);
+	color: #fff;
+}
+
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-icon::before {
+	font-size: 9px;
+}
+
+/* Its "Disconnected" tooltip would open off the left edge */
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip::before,
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip::after {
+	display: none;
 }
 
 /* The rail's and sidebar's pinned pieces use position: fixed against #sidebar.
