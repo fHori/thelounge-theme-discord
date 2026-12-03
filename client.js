@@ -334,10 +334,11 @@ export default function setup(api) {
 								style: position.value,
 							},
 							[
-								// The member row stays lit while its popout is open
+								// The member row stays lit while its popout is open (its colour stays:
+								// fallback avatars are filled with it)
 								h(
 									"style",
-									`#chat .userlist .user[data-name="${CSS.escape(nick)}" i]{background:var(--dc-mod-selected);color:var(--dc-text-strong)}`
+									`#chat .userlist .user[data-name="${CSS.escape(nick)}" i]{background:var(--dc-mod-selected)}`
 								),
 								h(
 									api.components.ProfileCard,
