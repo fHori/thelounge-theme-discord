@@ -427,8 +427,24 @@ a,
 #sidebar .channel-list-item[data-type="lobby"] .add-channel-tooltip,
 #sidebar .channel-list-item[data-type="lobby"] .add-channel,
 #sidebar .channel-list-item[data-type="lobby"] .not-secure-tooltip,
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip,
 #sidebar .channel-list-item[data-type="lobby"] .badge {
 	display: none;
+}
+
+/* Not connected: the icon greyed out and faded instead of core's broken link */
+#sidebar .channel-list-item[data-type="lobby"].not-connected {
+	color: inherit;
+}
+
+#sidebar .channel-list-item[data-type="lobby"].not-connected .lobby-wrap {
+	filter: grayscale(1);
+	opacity: 0.45;
+	transition: opacity 0.15s ease-out;
+}
+
+#sidebar .channel-list-item[data-type="lobby"].not-connected:hover .lobby-wrap {
+	opacity: 0.75;
 }
 
 /* The rail's and sidebar's pinned pieces use position: fixed against #sidebar.
