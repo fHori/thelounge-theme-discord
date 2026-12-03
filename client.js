@@ -201,9 +201,11 @@ export default function setup(api) {
 							title: `${network.nick} on ${network.name}`,
 						},
 						[
+							// data-network: avatar packages show your own avatar on it
 							h("span", {
 								class: "user footer-avatar",
 								"data-name": network.nick,
+								"data-network": network.uuid,
 								"aria-hidden": "true",
 							}),
 							h("span", {class: "footer-names"}, [
