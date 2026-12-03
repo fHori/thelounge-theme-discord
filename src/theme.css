@@ -35,15 +35,17 @@
 	--body-color-muted: #81828a;
 	--button-color: hsl(235 86% 65%);
 	--link-color: hsl(213 83% 62%);
-	--highlight-bg-color: hsl(39 100% 49% / 8%);
-	--highlight-border-color: hsl(39 100% 49%);
+	/* Mentions follow the theme's own Mentions option (cssVar on <html>) */
+	--dc-mention: #faa200;
+	--highlight-bg-color: color-mix(in srgb, var(--dc-mention) 8%, transparent);
+	--highlight-border-color: var(--dc-mention);
 	--border-color: color-mix(in srgb, #97979f 12%, var(--window-bg-color));
 
 	/* Surfaces, darkest to lightest */
 	--dc-bg-lowest: var(--sidebar-bg-color);
 	--dc-bg-lower: var(--window-bg-color);
-	--dc-bg-panel: #202024;    /* user panel */
-	--dc-bg-input: #222327;    /* message box, inputs */
+	--dc-bg-panel: color-mix(in srgb, #fff 2.6%, var(--window-bg-color));   /* user panel */
+	--dc-bg-input: color-mix(in srgb, #fff 3.8%, var(--window-bg-color));   /* message box, inputs */
 	--dc-bg-popout: var(--surface-color);
 	--dc-bg-menu: color-mix(in srgb, #fff 2%, var(--surface-color));   /* context menus */
 
@@ -1748,7 +1750,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 #chat .msg.highlight:hover,
 #chat .chat-view[data-type="channel"] .msg.highlight:hover {
-	background: hsl(39 100% 49% / 6%);
+	background: color-mix(in srgb, var(--dc-mention) 6%, transparent);
 }
 
 /* Inline mentions of other users */
