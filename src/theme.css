@@ -3633,7 +3633,8 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 #chat .profile-banner {
 	height: 106px;
 	margin: 0 -16px;
-	background: linear-gradient(135deg, color-mix(in srgb, var(--dc-brand) 55%, transparent), color-mix(in srgb, color-mix(in srgb, var(--dc-brand) 55%, #000) 55%, transparent));
+	/* --profile-color: the avatar's main colour, set by core */
+	background: var(--profile-color, linear-gradient(135deg, color-mix(in srgb, var(--dc-brand) 55%, transparent), color-mix(in srgb, color-mix(in srgb, var(--dc-brand) 55%, #000) 55%, transparent)));
 }
 
 #chat .profile-avatar {
@@ -3656,8 +3657,9 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	font-weight: 600;
 	line-height: 1;
 	text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
-	width: 92px;
-	height: 92px;
+	/* Inside the ring, whatever the box sizing */
+	width: 100%;
+	height: 100%;
 	border-radius: 50%;
 	background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, currentcolor;
 }
@@ -5059,4 +5061,73 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		background: none;
 		border: 0;
 	}
+}
+
+/* --- Profile popout: clicking a name (client.js) --- */
+
+#chat .profile-popout {
+	position: fixed;
+	z-index: 900;
+	width: 300px;
+	max-height: calc(100vh - 16px);
+	overflow-y: auto;
+	border: 1px solid rgb(255 255 255 / 8%);
+	border-radius: 8px;
+	background: var(--dc-bg-popout);
+	box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+	scrollbar-width: none;
+}
+
+#chat .profile-popout .profile-card {
+	min-height: 100%;
+	padding: 0 16px 16px;
+}
+
+/* The whole card takes the avatar's colour, darker toward the bottom */
+#chat .profile-popout .profile-card[style*="--profile-color"] {
+	--dc-profile-bg: color-mix(in srgb, var(--profile-color) 28%, var(--dc-bg-popout));
+	background: linear-gradient(var(--dc-profile-bg), color-mix(in srgb, var(--profile-color) 12%, var(--dc-bg-lowest)));
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--profile-color) 45%, transparent);
+	border-radius: 8px;
+}
+
+#chat .profile-popout .profile-banner {
+	height: 105px;
+	margin: 0 -16px;
+	border-radius: 8px 8px 0 0;
+}
+
+#chat .profile-popout .profile-avatar {
+	margin-left: 0;
+	border-color: var(--dc-profile-bg, var(--dc-bg-popout));
+}
+
+#chat .profile-popout .profile-section {
+	margin-top: 12px;
+}
+
+#chat .profile-popout .profile-actions {
+	margin-top: 12px;
+}
+
+#chat .profile-popout .profile-refresh {
+	display: none;
+}
+
+#chat .profile-popout-message {
+	margin-top: 16px;
+}
+
+#chat .profile-popout-message .input {
+	height: 44px;
+	padding: 0 12px;
+	border: 1px solid rgb(255 255 255 / 6%);
+	border-radius: 8px;
+	background: rgb(0 0 0 / 22%);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+}
+
+#chat .profile-popout-message .input::placeholder {
+	color: var(--dc-text-muted);
 }

@@ -38,6 +38,10 @@
       "text",
       "muted"
     ],
+    "coreSettings": {
+      "compactSidebar": false,
+      "showInputNick": false
+    },
     "supports": ">=4.4.3",
     "features": {
       "quickSwitcher": true,

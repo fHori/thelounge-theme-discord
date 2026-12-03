@@ -4,7 +4,8 @@
  * The bits of Discord's layout that aren't just styling, added to core's slots:
  * the + and compass buttons on the server rail, server messages and channel
  * browser buttons by the server name, who you are in the user panel, "N online"
- * under a channel's name, and the close button of the settings modal.
+ * under a channel's name, the close button of the settings modal, and the
+ * profile popout when a name is clicked.
  */
 
 export default function setup(api) {
@@ -13,7 +14,7 @@ export default function setup(api) {
 		return;
 	}
 
-	const {h, computed, defineComponent, onMounted, onBeforeUnmount} = api.vue;
+	const {h, computed, defineComponent, onMounted, onBeforeUnmount, reactive, ref, watch} = api.vue;
 	const {store, actions} = api;
 
 	const iconButton = (className, label, onClick, extra = {}) =>
@@ -196,6 +197,167 @@ export default function setup(api) {
 							},
 							[h("span", {class: "window-close-key", "aria-hidden": "true"}, "ESC")]
 						);
+				},
+			})
+		);
+	}
+
+	// Profile popout: a left-click on a name shows who they are next to it,
+	// tinted with their avatar's colour; right-click still opens the menu
+	if (api.hooks && api.profiles && api.components?.ProfileCard) {
+		const popout = reactive({nick: null, channelId: null, anchor: null});
+		const close = () => Object.assign(popout, {nick: null, channelId: null, anchor: null});
+
+		api.hooks.register("nick.click", ({element, nick, channel}) => {
+			if (!channel) {
+				return false;
+			}
+
+			if (popout.nick?.toLowerCase() === nick.toLowerCase() && popout.channelId === channel.id) {
+				close();
+			} else {
+				const {top, left, right} = element.getBoundingClientRect();
+				Object.assign(popout, {nick, channelId: channel.id, anchor: {top, left, right}});
+			}
+
+			return true;
+		});
+
+		api.slots.register(
+			"chat.overlay",
+			defineComponent({
+				name: "DiscordProfilePopout",
+				props: {
+					network: {type: Object, required: true},
+					channel: {type: Object, required: true},
+				},
+				setup(props) {
+					const element = ref(null);
+					const text = ref("");
+					const size = ref({width: 300, height: 0});
+					const open = computed(() => !!popout.nick && popout.channelId === props.channel.id);
+
+					// Left of the name when it's on the right half (the member list),
+					// else right of it; moved up to stay on screen
+					const position = computed(() => {
+						const {anchor} = popout;
+
+						if (!anchor) {
+							return {};
+						}
+
+						const {width, height} = size.value;
+						const left =
+							anchor.left > window.innerWidth / 2 ? anchor.left - width - 16 : anchor.right + 16;
+						const top = Math.min(anchor.top, window.innerHeight - height - 8);
+						return {
+							left: `${Math.max(8, Math.min(left, window.innerWidth - width - 8))}px`,
+							top: `${Math.max(8, top)}px`,
+						};
+					});
+
+					const observer = new ResizeObserver(([entry]) => {
+						const {width, height} = entry.target.getBoundingClientRect();
+						size.value = {width, height};
+					});
+
+					// A press outside closes it; one on the name is left to its click,
+					// which toggles it
+					const onPointerDown = (e) => {
+						const target = e.target;
+
+						if (
+							element.value?.contains(target) ||
+							target?.closest?.("#context-menu-container") ||
+							(target?.closest?.(".user[data-name]")?.dataset.name || "").toLowerCase() ===
+								popout.nick?.toLowerCase()
+						) {
+							return;
+						}
+
+						close();
+					};
+
+					const onKey = (e) => {
+						if (e.key === "Escape") {
+							close();
+						}
+					};
+
+					watch(element, (el, old) => {
+						if (old) {
+							observer.unobserve(old);
+						}
+
+						if (el) {
+							observer.observe(el);
+						}
+					});
+
+					watch(open, (isOpen) => {
+						text.value = "";
+						const method = isOpen ? "addEventListener" : "removeEventListener";
+						document[method]("pointerdown", onPointerDown, true);
+						document[method]("keydown", onKey);
+						window[method]("resize", close);
+					});
+
+					watch(() => props.channel.id, close);
+
+					onBeforeUnmount(() => {
+						observer.disconnect();
+						document.removeEventListener("pointerdown", onPointerDown, true);
+						document.removeEventListener("keydown", onKey);
+						window.removeEventListener("resize", close);
+					});
+
+					const send = (e) => {
+						e.preventDefault();
+						actions.openConversation(props.network, popout.nick, text.value);
+						close();
+					};
+
+					return () => {
+						if (!open.value) {
+							return null;
+						}
+
+						const nick = popout.nick;
+
+						return h(
+							"div",
+							{
+								ref: element,
+								class: "profile-popout",
+								role: "dialog",
+								"aria-label": `Profile of ${nick}`,
+								style: position.value,
+							},
+							[
+								// The member row stays lit while its popout is open
+								h(
+									"style",
+									`#chat .userlist .user[data-name="${CSS.escape(nick)}" i]{background:var(--dc-mod-selected);color:var(--dc-text-strong)}`
+								),
+								h(
+									api.components.ProfileCard,
+									{network: props.network, channel: props.channel, nick},
+									() =>
+										h("form", {class: "profile-popout-message", onSubmit: send}, [
+											h("input", {
+												class: "input",
+												type: "text",
+												placeholder: `Message @${nick}`,
+												"aria-label": `Message ${nick}`,
+												maxlength: 2000,
+												value: text.value,
+												onInput: (e) => (text.value = e.target.value),
+											}),
+										])
+								),
+							]
+						);
+					};
 				},
 			})
 		);
