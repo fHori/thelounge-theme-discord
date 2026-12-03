@@ -82,7 +82,8 @@
 	--dc-hash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 3.5 8 20.5M16 3.5l-2 17M4.5 9h16M3.5 15h16'/%3E%3C/svg%3E");
 
 	--dc-rail: 72px;
-	--dc-sidebar: 303px;
+	/* Dragging the channel list's edge sets --dc-sidebar-user (client.js) */
+	--dc-sidebar: var(--dc-sidebar-user, 303px);
 	--dc-members: 264px;
 	--dc-header: 49px;
 
@@ -757,6 +758,17 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #sidebar .home {
 	display: block;
 	margin: 0 0 8px;
+}
+
+/* The line between Home and the servers */
+#sidebar .home::after {
+	content: "";
+	display: block;
+	width: 32px;
+	height: 2px;
+	margin: 8px auto 0;
+	border-radius: 1px;
+	background: color-mix(in srgb, var(--dc-text-muted) 22%, transparent);
 }
 
 #sidebar .home-button {
@@ -5130,4 +5142,53 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 #chat .profile-popout-message .input::placeholder {
 	color: var(--dc-text-muted);
+}
+
+/* --- Resizing the channel list: a grip on its right edge (client.js) --- */
+
+#sidebar .sidebar-resize {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	/* Inside the sidebar: the chat paints over anything past its edge */
+	left: calc(var(--dc-rail) + var(--dc-sidebar) - 6px);
+	z-index: 10;
+	width: 6px;
+	cursor: col-resize;
+	touch-action: none;
+}
+
+#sidebar .sidebar-resize::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	width: 2px;
+	background: var(--dc-brand);
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+
+#sidebar .sidebar-resize:hover::after,
+#sidebar .sidebar-resize:focus-visible::after,
+#sidebar .sidebar-resize.dragging::after {
+	opacity: 1;
+}
+
+#sidebar .sidebar-resize:focus-visible {
+	outline: none;
+}
+
+/* While dragging, the page doesn't select text or show other cursors */
+html.sidebar-resizing,
+html.sidebar-resizing * {
+	cursor: col-resize !important;
+	user-select: none !important;
+}
+
+@media (width <= 768px) {
+	#sidebar .sidebar-resize {
+		display: none;
+	}
 }

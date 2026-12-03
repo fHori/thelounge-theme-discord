@@ -33,6 +33,100 @@ export default function setup(api) {
 		store.state.lastActiveChannel?.network ||
 		store.state.networks[0];
 
+	// The channel list's width, dragged from its right edge (desktop); kept in
+	// this browser. Double-click puts it back.
+	const widthKey = "thelounge.discord.sidebarWidth";
+	const minWidth = 240;
+	const maxWidth = 440;
+	const defaultWidth = 303;
+	const sidebarWidth = ref(defaultWidth);
+
+	const setSidebarWidth = (width, save) => {
+		sidebarWidth.value = Math.round(Math.min(maxWidth, Math.max(minWidth, width)));
+		document.documentElement.style.setProperty("--dc-sidebar-user", `${sidebarWidth.value}px`);
+
+		if (save) {
+			try {
+				localStorage.setItem(widthKey, String(sidebarWidth.value));
+			} catch {
+				// Private mode: it lasts for this page
+			}
+		}
+	};
+
+	try {
+		const saved = Number(localStorage.getItem(widthKey));
+
+		if (saved) {
+			setSidebarWidth(saved, false);
+		}
+	} catch {
+		// No storage: the default width
+	}
+
+	const SidebarResize = defineComponent({
+		name: "DiscordSidebarResize",
+		setup() {
+			const dragging = ref(false);
+			let startX = 0;
+			let startWidth = 0;
+
+			const onMove = (e) => setSidebarWidth(startWidth + e.clientX - startX, false);
+
+			const onUp = (e) => {
+				dragging.value = false;
+				document.documentElement.classList.remove("sidebar-resizing");
+				e.target.releasePointerCapture?.(e.pointerId);
+				e.target.removeEventListener("pointermove", onMove);
+				setSidebarWidth(sidebarWidth.value, true);
+			};
+
+			const onDown = (e) => {
+				if (e.button !== 0) {
+					return;
+				}
+
+				e.preventDefault();
+				dragging.value = true;
+				startX = e.clientX;
+				startWidth = sidebarWidth.value;
+				document.documentElement.classList.add("sidebar-resizing");
+				e.target.setPointerCapture(e.pointerId);
+				e.target.addEventListener("pointermove", onMove);
+				e.target.addEventListener("pointerup", onUp, {once: true});
+				e.target.addEventListener("pointercancel", onUp, {once: true});
+			};
+
+			const onKey = (e) => {
+				const step = e.shiftKey ? 40 : 10;
+
+				if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+					e.preventDefault();
+					setSidebarWidth(sidebarWidth.value + (e.key === "ArrowLeft" ? -step : step), true);
+				} else if (e.key === "Home" || e.key === "End") {
+					e.preventDefault();
+					setSidebarWidth(e.key === "Home" ? minWidth : maxWidth, true);
+				}
+			};
+
+			return () =>
+				h("div", {
+					class: ["sidebar-resize", {dragging: dragging.value}],
+					role: "separator",
+					tabindex: 0,
+					"aria-orientation": "vertical",
+					"aria-label": "Resize channel list",
+					"aria-valuemin": minWidth,
+					"aria-valuemax": maxWidth,
+					"aria-valuenow": sidebarWidth.value,
+					title: "Drag to resize, double-click to reset",
+					onPointerdown: onDown,
+					onKeydown: onKey,
+					onDblclick: () => setSidebarWidth(defaultWidth, true),
+				});
+		},
+	});
+
 	// Server rail: add a network, discover channels
 	api.slots.register(
 		"sidebar.rail.end",
@@ -49,6 +143,7 @@ export default function setup(api) {
 									actions.navigate("Discover")
 								)
 							: null,
+						h(SidebarResize),
 					]);
 			},
 		})
