@@ -82,7 +82,8 @@
 	--dc-hash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 3.5 8 20.5M16 3.5l-2 17M4.5 9h16M3.5 15h16'/%3E%3C/svg%3E");
 
 	--dc-rail: 72px;
-	--dc-sidebar: 303px;
+	/* Dragging the channel list's edge sets --dc-sidebar-user (client.js) */
+	--dc-sidebar: var(--dc-sidebar-user, 303px);
 	--dc-members: 264px;
 	--dc-header: 49px;
 
@@ -355,7 +356,7 @@ a,
 	height: 40px;
 	overflow: visible;
 	border-radius: 50%;
-	background: var(--dc-bg-lower);
+	background: var(--dc-bg-lower) center / cover no-repeat;
 	color: var(--dc-text-strong);
 	text-align: center;
 	transition: border-radius 0.15s ease-out, background-color 0.15s ease-out;
@@ -370,19 +371,29 @@ a,
 	color: #fff;
 }
 
-/* Mention dot, on the bottom-right edge of the icon (outside it, so nothing clips it) */
-#sidebar .network:has(.channels .badge.highlight) .channel-list-item[data-type="lobby"]::before {
-	content: "";
+/* Mentions: a red count on the icon's bottom-right corner, in a ring of the rail's
+   colour, from core's data-mentions (the network's total) */
+#sidebar .channel-list-item[data-type="lobby"][data-mentions]::before {
+	content: attr(data-mentions);
 	display: block;
 	position: absolute;
-	left: 46px;
-	top: 26px;
-	width: 10px;
-	height: 10px;
-	border-radius: 50%;
+	top: 26px; /* bottom-right corner of the 40px icon, 2px past it */
+	left: 58px;
+	transform: translateX(-100%);
+	z-index: 1;
+	width: auto; /* core's ::before is a fixed-width icon in the icon font */
+	min-width: 16px;
+	height: 16px;
+	margin: 0;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 8px;
 	background: var(--dc-red);
 	box-shadow: 0 0 0 3px var(--dc-bg-lowest);
-	z-index: 1;
+	color: #fff;
+	font: 700 12px / 16px var(--dc-font);
+	font-variant-numeric: tabular-nums;
+	text-align: center;
 }
 
 /* Initial: the first letter of the network name, redrawn from its title attribute */
@@ -417,6 +428,67 @@ a,
 #sidebar .channel-list-item[data-type="lobby"] .add-channel,
 #sidebar .channel-list-item[data-type="lobby"] .not-secure-tooltip,
 #sidebar .channel-list-item[data-type="lobby"] .badge {
+	display: none;
+}
+
+/* Not connected: the icon greyed out and dimmed (an inset shadow, which paints
+   under the content, so the badge below keeps full strength), and core's
+   broken link in a grey badge where the mention count goes. Mentions win the spot. */
+#sidebar .channel-list-item[data-type="lobby"].not-connected {
+	color: inherit;
+}
+
+#sidebar .channel-list-item[data-type="lobby"].not-connected .lobby-wrap {
+	filter: grayscale(1);
+	box-shadow: inset 0 0 0 20px color-mix(in srgb, var(--dc-bg-lowest) 55%, transparent);
+	transition: box-shadow 0.15s ease-out;
+}
+
+#sidebar .channel-list-item[data-type="lobby"].not-connected:hover .lobby-wrap {
+	box-shadow: inset 0 0 0 20px color-mix(in srgb, var(--dc-bg-lowest) 25%, transparent);
+}
+
+#sidebar .channel-list-item[data-type="lobby"].not-connected .name {
+	opacity: 0.5;
+}
+
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip {
+	display: none;
+}
+
+#sidebar .channel-list-item[data-type="lobby"].not-connected:not([data-mentions]) .not-connected-tooltip {
+	display: flex;
+	position: absolute;
+	/* Where the mention count goes; the icon's filter makes it the containing block */
+	top: 26px;
+	left: 26px;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	border-radius: 50%;
+	background: #80848e;
+	box-shadow: 0 0 0 3px var(--dc-bg-lowest);
+	color: #fff;
+}
+
+/* A box the glyph's size, so it centres on the glyph and not on a text line */
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-icon {
+	display: block;
+	line-height: 0;
+}
+
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-icon::before {
+	display: block;
+	font-size: 9px;
+	line-height: 1;
+	transform: translateY(-0.5px); /* the glyph's ink sits low in its box */
+}
+
+/* Its "Disconnected" tooltip would open off the left edge */
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip::before,
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip::after {
 	display: none;
 }
 
@@ -496,6 +568,21 @@ a,
 	background: var(--dc-bg-lowest);
 	border-left: 1px solid var(--dc-border-subtle);
 	border-top-left-radius: 8px;
+	pointer-events: none;
+}
+
+/* The channel column's left edge, the full height: drawn over the channel
+   list and Home's list, whose backgrounds would hide the one above. The
+   header's own border draws the rounded corner. */
+#sidebar::after {
+	content: "";
+	position: absolute;
+	left: var(--dc-rail);
+	top: 8px;
+	bottom: 66px; /* stops at the user panel */
+	width: 1px;
+	background: var(--dc-border-subtle);
+	z-index: 2;
 	pointer-events: none;
 }
 
@@ -757,6 +844,17 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #sidebar .home {
 	display: block;
 	margin: 0 0 8px;
+}
+
+/* The line between Home and the servers */
+#sidebar .home::after {
+	content: "";
+	display: block;
+	width: 32px;
+	height: 2px;
+	margin: 8px auto 0;
+	border-radius: 1px;
+	background: color-mix(in srgb, var(--dc-text-muted) 22%, transparent);
 }
 
 #sidebar .home-button {
@@ -1234,21 +1332,21 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #sidebar .network-browse::before {
 	content: "";
 	display: block;
-	width: 20px;
-	height: 20px;
+	width: 18px;
+	height: 18px;
 	margin: auto;
 	background: currentcolor;
 	mask: var(--dc-icon) center / contain no-repeat;
 }
 
-/* Server messages: a terminal window */
+/* Server messages: a terminal (outline) */
 #sidebar .network-lobby-open::before {
-	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6Zm4.3 3.3a1 1 0 0 1 1.4 0l2 2a1 1 0 0 1 0 1.4l-2 2a1 1 0 1 1-1.4-1.4L7.6 12l-1.3-1.3a1 1 0 0 1 0-1.4ZM12 14a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2h-5Z'/%3E%3C/svg%3E");
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='3'/%3E%3Cpath d='m7.5 9.5 2.5 2.5-2.5 2.5M12.5 15h4'/%3E%3C/svg%3E");
 }
 
-/* Browse channels: a list with a hash */
+/* Browse channels: a hash and a magnifier (outline) */
 #sidebar .network-browse::before {
-	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 3.1a1 1 0 0 1 .8 1.2L9.9 6.5h3.5l.5-2.6a1 1 0 0 1 2 .4l-.5 2.2H17a1 1 0 1 1 0 2h-2l-.6 3H16a1 1 0 1 1 0 2h-2l-.5 2.6a1 1 0 0 1-2-.4l.5-2.2H8.6l-.5 2.6a1 1 0 0 1-2-.4l.5-2.2H5a1 1 0 1 1 0-2h2l.6-3H6a1 1 0 0 1 0-2h2l.5-2.6a1 1 0 0 1 1-.8Zm-.3 5.4-.6 3h3.4l.6-3H9.2ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z'/%3E%3C/svg%3E");
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 3.5 8 15.5M14.5 3.5 13 15.5M4.5 7.5h12M3.5 11.5h12'/%3E%3Ccircle cx='17.5' cy='17.5' r='3'/%3E%3Cpath d='m19.7 19.7 1.8 1.8'/%3E%3C/svg%3E");
 }
 
 #sidebar .network-lobby-open:hover,
@@ -1300,6 +1398,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	height: 58px;
 	padding: 0 8px;
 	box-sizing: border-box;
+	border: 1px solid var(--dc-border-subtle);
 	border-radius: 8px;
 	background: var(--dc-bg-panel);
 	display: flex;
@@ -1323,7 +1422,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	min-width: 0;
 	order: -1;
 	height: 42px;
-	margin-left: -4px;
+	margin-left: -1px; /* 12px from the panel's edge to the avatar, as in Discord */
 	padding: 0 8px 0 4px;
 	border-radius: 8px;
 	cursor: default;
@@ -1360,10 +1459,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #footer .footer-avatar::after {
 	content: "";
 	position: absolute;
-	right: -2px;
-	bottom: -2px;
-	width: 10px;
-	height: 10px;
+	right: -3px;
+	bottom: -3px;
+	width: 16px; /* a 10px dot in a 3px ring */
+	height: 16px;
+	box-sizing: border-box;
 	border: 3px solid var(--dc-bg-panel);
 	border-radius: 50%;
 	background: var(--dc-online);
@@ -1517,9 +1617,9 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 /* ---------- Messages (Discord compact display) ---------- */
 
-/* Discord's chat scrollbar: a rounded thumb inset in a dark track, no arrows
+/* Discord's chat scrollbar: only a rounded thumb, no track or arrows
    (Chrome draws arrows on standard coloured scrollbars, so it gets the
-   -webkit- ones; Firefox keeps the standard colours) */
+   -webkit- ones; Firefox keeps the standard colours, thumb on transparent) */
 #chat .chat {
 	scrollbar-width: auto;
 }
@@ -1534,9 +1634,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#chat .chat::-webkit-scrollbar-track {
-		border: 4px solid transparent;
-		border-radius: 8px;
-		background: var(--dc-bg-panel) padding-box;
+		background: transparent;
 	}
 
 	#chat .chat::-webkit-scrollbar-thumb {
@@ -2278,6 +2376,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	margin: 17px 0;
 	padding: 0;
 	border: 0;
+	border-radius: 0; /* core's 8px clipped the caret at the start into a sliver */
 	box-shadow: none;
 	outline: 0;
 	resize: none;
@@ -2443,11 +2542,52 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	line-height: 18px;
 }
 
+#chat .user-mode.owner::before {
+	content: "Owners — " attr(data-count);
+}
+
+#chat .user-mode.admin::before {
+	content: "Administrators — " attr(data-count);
+}
+
+#chat .user-mode.op::before {
+	content: "Operators — " attr(data-count);
+}
+
+#chat .user-mode.half-op::before {
+	content: "Half-Operators — " attr(data-count);
+}
+
 #chat .user-mode.voice::before {
-	content: "Voiced";
+	content: "Voiced — " attr(data-count);
 }
 
 #chat .user-mode.normal::before {
+	content: "Members — " attr(data-count);
+}
+
+/* A Lounge that doesn't give the count: just the name */
+#chat .user-mode.owner:not([data-count])::before {
+	content: "Owners";
+}
+
+#chat .user-mode.admin:not([data-count])::before {
+	content: "Administrators";
+}
+
+#chat .user-mode.op:not([data-count])::before {
+	content: "Operators";
+}
+
+#chat .user-mode.half-op:not([data-count])::before {
+	content: "Half-Operators";
+}
+
+#chat .user-mode.voice:not([data-count])::before {
+	content: "Voiced";
+}
+
+#chat .user-mode.normal:not([data-count])::before {
 	content: "Members";
 }
 
@@ -2724,7 +2864,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 @media (width > 768px) {
 	#settings,
-	#help {
+	#help,
+	#connect {
 		position: fixed;
 		inset: 0;
 		z-index: 100;
@@ -2765,12 +2906,14 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 	/* Menu and page become the modal's two columns */
 	#settings > .settings-shell,
-	#help > .settings-shell {
+	#help > .settings-shell,
+	#connect > .settings-shell {
 		display: contents;
 	}
 
 	#settings .settings-shell > .settings-nav,
-	#help .settings-shell > .settings-nav {
+	#help .settings-shell > .settings-nav,
+	#connect .settings-shell > .settings-nav {
 		grid-column: 1;
 		grid-row: 2;
 		width: auto;
@@ -2781,7 +2924,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .settings-shell > .settings-page,
-	#help .settings-shell > .settings-page {
+	#help .settings-shell > .settings-page,
+	#connect .settings-shell > .settings-page {
 		grid-column: 2;
 		grid-row: 1 / -1;
 		padding: 60px 72px 80px 40px;
@@ -2789,16 +2933,18 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .settings-page-inner,
-	#help .settings-page-inner {
+	#help .settings-page-inner,
+	#connect .settings-page-inner {
 		max-width: 700px;
 		margin: 0 auto;
 	}
 
 	#settings .window-close,
-	#help .window-close {
+	#help .window-close,
+	#connect .window-close {
 		position: absolute;
-		top: 16px;
-		right: 16px;
+		top: 24px;
+		right: 32px;
 		z-index: 1;
 		display: flex;
 		flex-direction: column;
@@ -2813,7 +2959,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .window-close::before,
-	#help .window-close::before {
+	#help .window-close::before,
+	#connect .window-close::before {
 		content: "";
 		width: 36px;
 		height: 36px;
@@ -2825,17 +2972,20 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .window-close:hover,
-	#help .window-close:hover {
+	#help .window-close:hover,
+	#connect .window-close:hover {
 		color: var(--dc-text-normal);
 	}
 
 	#settings .window-close:hover::before,
-	#help .window-close:hover::before {
+	#help .window-close:hover::before,
+	#connect .window-close:hover::before {
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efeff1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
 	}
 
 	#settings .window-close-key,
-	#help .window-close-key {
+	#help .window-close-key,
+	#connect .window-close-key {
 		font-size: 13px;
 		font-weight: 600;
 		line-height: 1;
@@ -2844,7 +2994,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 @media (width > 1100px) {
 	#settings,
-	#help {
+	#help,
+	#connect {
 		padding: 40px;
 		background: rgb(0 0 0 / 70%);
 	}
@@ -2855,27 +3006,86 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .settings-shell > .settings-nav,
-	#help .settings-shell > .settings-nav {
+	#help .settings-shell > .settings-nav,
+	#connect .settings-shell > .settings-nav {
 		border-bottom-left-radius: 8px;
 	}
 
 	#settings .settings-shell > .settings-page,
-	#help .settings-shell > .settings-page {
+	#help .settings-shell > .settings-page,
+	#connect .settings-shell > .settings-page {
 		border-radius: 0 8px 8px 0;
 	}
 
 	#settings .window-close,
-	#help .window-close {
-		top: 56px;
-		right: 56px;
+	#help .window-close,
+	#connect .window-close {
+		top: 64px;
+		right: 72px;
 	}
 }
 
 /* Phones: core's header has a back arrow; the sidebar button leaves settings */
 @media (width <= 768px) {
 	#settings .window-close,
-	#help .window-close {
+	#help .window-close,
+	#connect .window-close {
 		display: none;
+	}
+}
+
+/* Connect and Edit network take the place of the channel list, the chat and the
+   member list: the rail and user panel stay. The menu is the channel column, the
+   form the rest. No search, so the menu starts at the top; with no menu (public
+   mode) the form takes it all. */
+@media (width > 768px) {
+	#connect {
+		inset: 0 0 0 var(--dc-rail);
+		z-index: 2; /* under the user panel */
+		grid-template-columns: var(--dc-sidebar) minmax(0, 1fr);
+		padding: 0;
+		background: var(--dc-bg-lower);
+	}
+
+	/* Core's layout containment would keep the user panel under it */
+	#viewport:has(> #connect) #sidebar {
+		contain: none;
+	}
+
+	/* …and these sit above it too */
+	#viewport:has(> #connect) #sidebar :is(.network-lobby-open, .network-browse, .sidebar-resize) {
+		visibility: hidden;
+	}
+
+	#connect > .settings-header {
+		display: none;
+	}
+
+	#connect .settings-shell > .settings-nav {
+		grid-row: 1 / -1;
+		padding: 24px 8px 82px 16px; /* room above the user panel */
+		border-radius: 0;
+		background: var(--dc-bg-lowest);
+	}
+
+	#connect .settings-shell > .settings-page {
+		border-left: 1px solid var(--dc-border-subtle);
+		border-radius: 0;
+		padding: 48px 80px 80px 40px;
+	}
+
+	#connect .window-close {
+		top: 24px;
+		right: 32px;
+	}
+
+	#connect:not(:has(> .settings-shell > .settings-nav)) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#connect:not(:has(> .settings-shell > .settings-nav)) .settings-shell > .settings-page {
+		grid-column: 1;
+		border-left: 0;
 	}
 }
 
@@ -3181,23 +3391,6 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	font-weight: 600;
 }
 
-@media (width > 768px) {
-	#connect .settings-shell > .settings-nav {
-		width: 232px;
-		padding: 16px 8px 20px 16px;
-		border-right: 0;
-		background: var(--dc-bg-panel);
-	}
-
-	#connect .settings-shell > .settings-page {
-		padding: 40px 40px 80px;
-	}
-
-	#connect .settings-page-inner {
-		max-width: 700px;
-	}
-}
-
 #connect .network-form .connect-row {
 	border-color: var(--dc-border-subtle);
 	background: var(--dc-bg-panel);
@@ -3255,6 +3448,41 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		line-height: 30px;
 	}
 
+	/* Chips and text scroll as one line in the narrow box: the input grows with
+	   its text, and typing keeps the caret, at the end, in view */
+	#chat form.message-search .input-wrapper .search-box {
+		overflow: auto hidden;
+		scrollbar-width: none;
+		/* The magnifier's room is a border, outside the scrolling area, so text
+		   stops before it; the outline draws the box's edge instead */
+		padding-right: 0;
+		border: 0;
+		border-right: 32px solid transparent;
+		outline: 1px solid var(--dc-border-subtle);
+		outline-offset: -1px;
+		background-origin: border-box;
+		background-clip: border-box;
+	}
+
+	#chat form.message-search .input-wrapper .search-box:focus-within {
+		border-color: transparent;
+		outline-color: var(--dc-brand);
+	}
+
+	#chat form.message-search .input-wrapper .search-box::-webkit-scrollbar {
+		display: none;
+	}
+
+	#chat form.message-search .input-wrapper .search-box input {
+		flex: 1 0 auto;
+		field-sizing: content;
+		min-width: 60px;
+	}
+
+	#chat form.message-search .input-wrapper .search-chip {
+		max-width: none;
+	}
+
 	#chat form.message-search .input-wrapper input::-webkit-search-cancel-button {
 		display: none;
 	}
@@ -3274,6 +3502,18 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 	#chat form.message-search button.search {
 		display: none;
+	}
+
+	/* With the member list (or a DM's profile) open, the box spans its column,
+	   starting just past its edge, so the icons end at the line, as in Discord.
+	   26px: the header's right padding and the box's margin, and 8px past the line. */
+	#viewport.userlist-open #chat .chat-view[data-type="channel"] form.message-search .input-wrapper .search-box,
+	#chat .chat-view[data-type="channel"]:has(.userlist) form.message-search .input-wrapper .search-box:focus-within {
+		width: calc(var(--dc-members) - 26px);
+	}
+
+	#chat .chat-view[data-type="query"]:has(.profile-panel) form.message-search .input-wrapper .search-box {
+		width: calc(340px - 26px);
 	}
 }
 
@@ -3390,6 +3630,8 @@ form.message-search .search-suggestion-hint {
 		right: 0;
 		bottom: 0;
 		z-index: 2;
+		box-sizing: border-box;
+		border-left: 1px solid var(--dc-border-subtle);
 	}
 
 	#viewport.userlist-open #chat .chat-view[data-type="channel"] .chat-content {
@@ -3810,7 +4052,9 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		bottom: 0;
 		z-index: 2;
 		display: block;
+		box-sizing: border-box;
 		width: 340px;
+		border-left: 1px solid var(--dc-border-subtle);
 		overflow-y: auto;
 		background: var(--dc-bg-panel);
 		scrollbar-width: thin;
@@ -4940,6 +5184,12 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		border-top-left-radius: 24px;
 	}
 
+	#sidebar::after {
+		top: 24px;
+		bottom: 72px;
+		background: var(--dc-m-hairline);
+	}
+
 	#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
 	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
 	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
@@ -4983,6 +5233,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		right: 12px;
 		bottom: 12px;
 		height: 60px;
+		border: 0;
 		border-radius: 30px;
 		background: var(--dc-m-panel);
 		box-shadow: inset 0 0 0 1px var(--dc-m-hairline);
@@ -5130,4 +5381,117 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 #chat .profile-popout-message .input::placeholder {
 	color: var(--dc-text-muted);
+}
+
+/* --- Resizing the channel list: a grip on its right edge (client.js) --- */
+
+#sidebar .sidebar-resize {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	/* Inside the sidebar: the chat paints over anything past its edge */
+	left: calc(var(--dc-rail) + var(--dc-sidebar) - 6px);
+	z-index: 10;
+	width: 6px;
+	cursor: col-resize;
+	touch-action: none;
+}
+
+#sidebar .sidebar-resize::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	width: 2px;
+	background: var(--dc-brand);
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+
+#sidebar .sidebar-resize:hover::after,
+#sidebar .sidebar-resize:focus-visible::after,
+#sidebar .sidebar-resize.dragging::after {
+	opacity: 1;
+}
+
+#sidebar .sidebar-resize:focus-visible {
+	outline: none;
+}
+
+/* While dragging, the page doesn't select text or show other cursors */
+html.sidebar-resizing,
+html.sidebar-resizing * {
+	cursor: col-resize !important;
+	user-select: none !important;
+}
+
+@media (width <= 768px) {
+	#sidebar .sidebar-resize {
+		display: none;
+	}
+}
+
+/* --- Server icon page: a network's settings → Extensions → Discord (client.js) --- */
+
+#connect .dc-server-icon-row {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px;
+}
+
+#connect .dc-server-icon-preview {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 16px;
+	background: var(--dc-bg-lower) center / cover no-repeat;
+	color: var(--dc-text-strong);
+	font-size: 26px;
+	font-weight: 600;
+}
+
+#connect .dc-server-icon-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+#connect .dc-server-icon-label {
+	color: var(--dc-text-strong);
+	font-weight: 600;
+}
+
+#connect .dc-server-icon-hint {
+	color: var(--dc-text-muted);
+	font-size: 14px;
+}
+
+#connect .dc-server-icon-error {
+	margin-top: 4px;
+	color: var(--dc-danger);
+	font-size: 14px;
+}
+
+#connect .dc-server-icon-actions {
+	display: flex;
+	gap: 8px;
+}
+
+#connect .dc-server-icon-actions .btn {
+	margin: 0;
+	padding: 6px 14px;
+	font-size: 14px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+/* Remove and Fetch again are secondary */
+#connect .dc-server-icon-actions button.btn {
+	background: rgb(255 255 255 / 8%);
+	border-color: transparent;
+	color: var(--dc-text-strong);
 }
