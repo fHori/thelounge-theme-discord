@@ -30,6 +30,18 @@
       "line": "#2a2a2f",
       "accent": "#5966f3"
     },
+    "customColors": [
+      "accent",
+      "window",
+      "sidebar",
+      "surface",
+      "text",
+      "muted"
+    ],
+    "coreSettings": {
+      "compactSidebar": false,
+      "showInputNick": false
+    },
     "supports": ">=4.4.3",
     "features": {
       "quickSwitcher": true,
@@ -57,13 +69,34 @@
         },
         "css": {
           "cozy": "cozy.css"
-        }
+        },
+        "group": "Messages"
+      },
+      "unreadCounts": {
+        "type": "select",
+        "label": "Unread counts",
+        "description": "Mentions only shows a red count for mentions, like Discord. All messages also shows a grey count of every unread message.",
+        "default": "mentions",
+        "choices": {
+          "mentions": "Mentions only",
+          "all": "All messages"
+        },
+        "group": "Messages"
       },
       "composerUpload": {
         "type": "boolean",
         "label": "Upload button in the message box",
         "description": "The + on the left of the message box, for sending files. Only shows when this Lounge allows uploads.",
-        "default": true
+        "default": true,
+        "group": "Messages"
+      },
+      "mentionColor": {
+        "type": "color",
+        "label": "Mentions",
+        "description": "The bar and tint on messages that mention you.",
+        "default": "#faa200",
+        "cssVar": "--dc-mention",
+        "group": "Colours"
       }
     },
     "files": [

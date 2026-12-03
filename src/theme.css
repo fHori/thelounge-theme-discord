@@ -35,15 +35,17 @@
 	--body-color-muted: #81828a;
 	--button-color: hsl(235 86% 65%);
 	--link-color: hsl(213 83% 62%);
-	--highlight-bg-color: hsl(39 100% 49% / 8%);
-	--highlight-border-color: hsl(39 100% 49%);
+	/* Mentions follow the theme's own Mentions option (cssVar on <html>) */
+	--dc-mention: #faa200;
+	--highlight-bg-color: color-mix(in srgb, var(--dc-mention) 8%, transparent);
+	--highlight-border-color: var(--dc-mention);
 	--border-color: color-mix(in srgb, #97979f 12%, var(--window-bg-color));
 
 	/* Surfaces, darkest to lightest */
 	--dc-bg-lowest: var(--sidebar-bg-color);
 	--dc-bg-lower: var(--window-bg-color);
-	--dc-bg-panel: #202024;    /* user panel */
-	--dc-bg-input: #222327;    /* message box, inputs */
+	--dc-bg-panel: color-mix(in srgb, #fff 2.6%, var(--window-bg-color));   /* user panel */
+	--dc-bg-input: color-mix(in srgb, #fff 3.8%, var(--window-bg-color));   /* message box, inputs */
 	--dc-bg-popout: var(--surface-color);
 	--dc-bg-menu: color-mix(in srgb, #fff 2%, var(--surface-color));   /* context menus */
 
@@ -75,6 +77,9 @@
 
 	--dc-font: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	--dc-font-code: "gg mono", "Source Code Pro", Consolas, "Andale Mono WT", "Andale Mono", "Lucida Console", "DejaVu Sans Mono", "Liberation Mono", Monaco, "Courier New", monospace;
+
+	/* Channel hash, drawn as a mask so it takes the text colour */
+	--dc-hash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 3.5 8 20.5M16 3.5l-2 17M4.5 9h16M3.5 15h16'/%3E%3C/svg%3E");
 
 	--dc-rail: 72px;
 	--dc-sidebar: 303px;
@@ -519,6 +524,7 @@ a,
 
 #sidebar .channels .channel-list-item.has-unread:not(.active, .is-muted) {
 	color: var(--dc-text-strong);
+	font-weight: 600;
 }
 
 /* Unread pill on the far left edge of the channel column */
@@ -571,43 +577,54 @@ a,
 	white-space: nowrap;
 }
 
+/* Badges as in Discord: plain unreads get no number (the pill on the left and
+   the bright name say it), mentions a red pill with their count. Core's badge
+   text is the unread count; its data-highlight is the mention count. The
+   "Unread counts" option can bring the plain counts back. */
 #sidebar .channels .channel-list-item .badge {
+	display: none;
+}
+
+#sidebar .channels .channel-list-item .badge.highlight {
+	display: block;
 	min-width: 16px;
 	height: 16px;
 	margin-left: 8px;
-	padding: 0 5px;
+	padding: 0 4px;
 	box-sizing: border-box;
 	border-radius: 8px;
-	background: transparent;
+	background: var(--dc-red);
+	color: transparent;
+	font-size: 0;
+	text-align: center;
+}
+
+#sidebar .channels .channel-list-item .badge.highlight[data-highlight]::after {
+	content: attr(data-highlight);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 16px;
+}
+
+/* Unread counts > All messages: every unread count too, in grey */
+html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badge:not(.highlight) {
+	display: block;
+	min-width: 16px;
+	margin-left: 8px;
 	color: var(--dc-text-muted);
 	font-size: 12px;
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 16px;
 	text-align: center;
 }
 
-/* IRC counts every unread message, so the count stays neutral. A mention adds a red dot;
-   the exact mention count isn't available to CSS (a client module can show it later). */
-/* Plain unread counts stay muted: on IRC they count all chat traffic, not mentions */
-#sidebar .channels .channel-list-item .badge:not(.highlight) {
-	color: var(--dc-text-muted);
-	font-weight: 500;
-}
-
-#sidebar .channels .channel-list-item .badge.highlight {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	background: transparent;
-	color: var(--dc-text-strong);
-}
-
-#sidebar .channels .channel-list-item .badge.highlight::after {
-	content: "";
+/* A core without data-highlight: a red dot instead of a pill */
+#sidebar .channels .channel-list-item .badge.highlight:not([data-highlight]) {
+	min-width: 8px;
 	width: 8px;
 	height: 8px;
-	border-radius: 50%;
-	background: var(--dc-red);
+	padding: 0;
 }
 
 #sidebar .channels .channel-list-item .close {
@@ -1733,7 +1750,7 @@ a,
 
 #chat .msg.highlight:hover,
 #chat .chat-view[data-type="channel"] .msg.highlight:hover {
-	background: hsl(39 100% 49% / 6%);
+	background: color-mix(in srgb, var(--dc-mention) 6%, transparent);
 }
 
 /* Inline mentions of other users */
@@ -3616,7 +3633,8 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 #chat .profile-banner {
 	height: 106px;
 	margin: 0 -16px;
-	background: linear-gradient(135deg, color-mix(in srgb, var(--dc-brand) 55%, transparent), color-mix(in srgb, color-mix(in srgb, var(--dc-brand) 55%, #000) 55%, transparent));
+	/* --profile-color: the avatar's main colour, set by core */
+	background: var(--profile-color, linear-gradient(135deg, color-mix(in srgb, var(--dc-brand) 55%, transparent), color-mix(in srgb, color-mix(in srgb, var(--dc-brand) 55%, #000) 55%, transparent)));
 }
 
 #chat .profile-avatar {
@@ -3639,8 +3657,9 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	font-weight: 600;
 	line-height: 1;
 	text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
-	width: 92px;
-	height: 92px;
+	/* Inside the ring, whatever the box sizing */
+	width: 100%;
+	height: 100%;
 	border-radius: 50%;
 	background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, currentcolor;
 }
@@ -4205,25 +4224,43 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 #chat .channel-browser {
 	max-width: none;
-	padding: 16px 16px 32px;
+	padding: 0 16px 32px;
 }
 
+/* The window header already says what this is: count and Refresh only */
 #chat .channel-browser-header {
 	gap: 12px;
 	margin-bottom: 16px;
 }
 
 #chat .channel-browser-title {
-	padding: 0;
-	border: 0;
-	color: var(--dc-text-strong);
-	font-size: 16px;
-	font-weight: 600;
+	display: none;
 }
 
 #chat .channel-browser-count {
 	color: var(--dc-text-muted);
 	font-size: 14px;
+}
+
+#chat .channel-browser-refresh,
+#chat .channel-browser-refresh:hover:not(:disabled) {
+	height: 32px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+#chat .channel-browser-refresh:hover:not(:disabled) {
+	background: var(--dc-mod-selected);
+}
+
+/* No sending from here, as in Discord */
+#chat-container:has(.channel-browser) #form {
+	display: none;
 }
 
 #chat .channel-browser-tools {
@@ -4239,7 +4276,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	background:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381828a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E")
 			12px center / 18px no-repeat,
-		var(--dc-bg-lowest);
+		var(--dc-bg-lower);
 	color: var(--dc-text-normal);
 	font-size: 16px;
 	box-shadow: none;
@@ -4257,7 +4294,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	height: 40px;
 	border: 1px solid var(--dc-border-subtle);
 	border-radius: 8px;
-	background-color: var(--dc-bg-lowest);
+	background-color: var(--dc-bg-lower);
 	color: var(--dc-text-normal);
 	box-shadow: none;
 }
@@ -4268,7 +4305,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 }
 
 #chat .channel-browser-group {
-	margin: 20px 0 8px;
+	margin: 24px 0 8px;
 	color: var(--dc-text-strong);
 	font-size: 20px;
 	font-weight: 600;
@@ -4287,9 +4324,10 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 #chat .channel-browser-item {
 	column-gap: 16px;
 	row-gap: 2px;
-	min-height: 56px;
-	padding: 8px 16px 8px 12px;
+	min-height: 57px;
+	padding: 8px 20px 8px 12px;
 	border-bottom: 1px solid var(--dc-border-subtle);
+	box-sizing: border-box;
 }
 
 #chat .channel-browser-item:last-child {
@@ -4302,18 +4340,20 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 #chat .channel-browser-name {
 	gap: 8px;
-	color: var(--dc-text-strong);
+	color: var(--dc-text-normal);
 	font-size: 16px;
 	font-weight: 500;
 	line-height: 20px;
 }
 
-#chat .channel-browser-item:not(.joined) .channel-browser-name {
-	color: var(--dc-text-normal);
+#chat .channel-browser-name:hover .channel-browser-label {
+	color: var(--dc-text-strong);
+	text-decoration: none;
 }
 
-#chat .channel-browser-name:hover .channel-browser-label {
-	text-decoration: none;
+/* Channel names include the "#"; the icon stands in for it (0.646em: "#" in Noto Sans) */
+#chat .channel-browser-label {
+	text-indent: -0.646em;
 }
 
 #chat .channel-browser-network {
@@ -4328,46 +4368,50 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 }
 
 #chat .channel-browser-icon::before {
-	content: "#";
+	content: "";
 	display: block;
 	width: 20px;
-	color: var(--dc-text-muted);
-	font-size: 22px;
-	font-weight: 400;
-	line-height: 20px;
-	text-align: center;
+	height: 20px;
+	background: var(--dc-text-muted);
+	mask: var(--dc-hash) center / 20px no-repeat;
 }
 
+/* One quiet line under the name, starting under the icon */
 #chat .channel-browser-meta {
 	gap: 0;
-	padding-left: 28px;
+	color: var(--dc-text-muted);
 	font-size: 12px;
+	font-weight: 500;
 	line-height: 16px;
 }
 
 #chat .channel-browser-users {
-	color: var(--dc-text-muted);
+	color: inherit;
 }
 
 #chat .channel-browser-topic {
-	color: var(--dc-text-normal);
+	color: inherit;
+}
+
+#chat .channel-browser-topic a {
+	color: inherit;
+	text-decoration: none;
 }
 
 #chat .channel-browser-topic::before {
-	content: "•";
-	margin: 0 8px;
-	color: var(--dc-text-muted);
+	content: "·";
+	margin: 0 6px;
 }
 
 /* The join button is Discord's checkbox: filled and ticked once joined */
 #chat .channel-browser-join {
 	position: relative;
-	width: 24px;
+	width: 20px;
 	min-width: 0;
-	height: 24px;
+	height: 20px;
 	padding: 0;
 	border: 1px solid rgb(151 151 159 / 40%);
-	border-radius: 6px;
+	border-radius: 4px;
 	background: transparent;
 	color: transparent;
 	font-size: 0;
@@ -4389,7 +4433,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	position: absolute;
 	inset: 0;
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E")
-		center / 18px no-repeat;
+		center / 16px no-repeat;
 }
 
 #chat .channel-browser-join.pending:disabled {
@@ -5017,4 +5061,73 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		background: none;
 		border: 0;
 	}
+}
+
+/* --- Profile popout: clicking a name (client.js) --- */
+
+#chat .profile-popout {
+	position: fixed;
+	z-index: 900;
+	width: 300px;
+	max-height: calc(100vh - 16px);
+	overflow-y: auto;
+	border: 1px solid rgb(255 255 255 / 8%);
+	border-radius: 8px;
+	background: var(--dc-bg-popout);
+	box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+	scrollbar-width: none;
+}
+
+#chat .profile-popout .profile-card {
+	min-height: 100%;
+	padding: 0 16px 16px;
+}
+
+/* The whole card takes the avatar's colour, darker toward the bottom */
+#chat .profile-popout .profile-card[style*="--profile-color"] {
+	--dc-profile-bg: color-mix(in srgb, var(--profile-color) 28%, var(--dc-bg-popout));
+	background: linear-gradient(var(--dc-profile-bg), color-mix(in srgb, var(--profile-color) 12%, var(--dc-bg-lowest)));
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--profile-color) 45%, transparent);
+	border-radius: 8px;
+}
+
+#chat .profile-popout .profile-banner {
+	height: 105px;
+	margin: 0 -16px;
+	border-radius: 8px 8px 0 0;
+}
+
+#chat .profile-popout .profile-avatar {
+	margin-left: 0;
+	border-color: var(--dc-profile-bg, var(--dc-bg-popout));
+}
+
+#chat .profile-popout .profile-section {
+	margin-top: 12px;
+}
+
+#chat .profile-popout .profile-actions {
+	margin-top: 12px;
+}
+
+#chat .profile-popout .profile-refresh {
+	display: none;
+}
+
+#chat .profile-popout-message {
+	margin-top: 16px;
+}
+
+#chat .profile-popout-message .input {
+	height: 44px;
+	padding: 0 12px;
+	border: 1px solid rgb(255 255 255 / 6%);
+	border-radius: 8px;
+	background: rgb(0 0 0 / 22%);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+}
+
+#chat .profile-popout-message .input::placeholder {
+	color: var(--dc-text-muted);
 }
