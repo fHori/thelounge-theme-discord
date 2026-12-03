@@ -473,8 +473,17 @@ a,
 	color: #fff;
 }
 
+/* A box the glyph's size, so it centres on the glyph and not on a text line */
+#sidebar .channel-list-item[data-type="lobby"] .not-connected-icon {
+	display: block;
+	line-height: 0;
+}
+
 #sidebar .channel-list-item[data-type="lobby"] .not-connected-icon::before {
+	display: block;
 	font-size: 9px;
+	line-height: 1;
+	transform: translateY(-0.5px); /* the glyph's ink sits low in its box */
 }
 
 /* Its "Disconnected" tooltip would open off the left edge */
