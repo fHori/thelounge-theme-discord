@@ -371,19 +371,31 @@ a,
 	color: #fff;
 }
 
-/* Mention dot, on the bottom-right edge of the icon (outside it, so nothing clips it) */
-#sidebar .network:has(.channels .badge.highlight) .channel-list-item[data-type="lobby"]::before {
-	content: "";
+/* Mentions: a red count on the icon's bottom-right corner, in a ring of the rail's
+   colour, from core's data-mentions (the network's total) */
+#sidebar .channel-list-item[data-type="lobby"][data-mentions]::before {
+	content: attr(data-mentions);
 	display: block;
 	position: absolute;
-	left: 46px;
-	top: 26px;
-	width: 10px;
-	height: 10px;
-	border-radius: 50%;
+	top: 26px; /* 4px past the 40px icon's corner */
+	left: 60px;
+	transform: translateX(-100%);
+	z-index: 1;
+	width: auto; /* core's ::before is a fixed-width icon in the icon font */
+	min-width: 16px;
+	height: 16px;
+	margin: 0;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 8px;
 	background: var(--dc-red);
 	box-shadow: 0 0 0 3px var(--dc-bg-lowest);
-	z-index: 1;
+	color: #fff;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 16px;
+	text-align: center;
 }
 
 /* Initial: the first letter of the network name, redrawn from its title attribute */
@@ -2792,7 +2804,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 @media (width > 768px) {
 	#settings,
-	#help {
+	#help,
+	#connect {
 		position: fixed;
 		inset: 0;
 		z-index: 100;
@@ -2833,12 +2846,14 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 	/* Menu and page become the modal's two columns */
 	#settings > .settings-shell,
-	#help > .settings-shell {
+	#help > .settings-shell,
+	#connect > .settings-shell {
 		display: contents;
 	}
 
 	#settings .settings-shell > .settings-nav,
-	#help .settings-shell > .settings-nav {
+	#help .settings-shell > .settings-nav,
+	#connect .settings-shell > .settings-nav {
 		grid-column: 1;
 		grid-row: 2;
 		width: auto;
@@ -2849,7 +2864,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .settings-shell > .settings-page,
-	#help .settings-shell > .settings-page {
+	#help .settings-shell > .settings-page,
+	#connect .settings-shell > .settings-page {
 		grid-column: 2;
 		grid-row: 1 / -1;
 		padding: 60px 72px 80px 40px;
@@ -2857,16 +2873,18 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .settings-page-inner,
-	#help .settings-page-inner {
+	#help .settings-page-inner,
+	#connect .settings-page-inner {
 		max-width: 700px;
 		margin: 0 auto;
 	}
 
 	#settings .window-close,
-	#help .window-close {
+	#help .window-close,
+	#connect .window-close {
 		position: absolute;
-		top: 16px;
-		right: 16px;
+		top: 24px;
+		right: 32px;
 		z-index: 1;
 		display: flex;
 		flex-direction: column;
@@ -2881,7 +2899,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .window-close::before,
-	#help .window-close::before {
+	#help .window-close::before,
+	#connect .window-close::before {
 		content: "";
 		width: 36px;
 		height: 36px;
@@ -2893,17 +2912,20 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .window-close:hover,
-	#help .window-close:hover {
+	#help .window-close:hover,
+	#connect .window-close:hover {
 		color: var(--dc-text-normal);
 	}
 
 	#settings .window-close:hover::before,
-	#help .window-close:hover::before {
+	#help .window-close:hover::before,
+	#connect .window-close:hover::before {
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efeff1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
 	}
 
 	#settings .window-close-key,
-	#help .window-close-key {
+	#help .window-close-key,
+	#connect .window-close-key {
 		font-size: 13px;
 		font-weight: 600;
 		line-height: 1;
@@ -2912,7 +2934,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 @media (width > 1100px) {
 	#settings,
-	#help {
+	#help,
+	#connect {
 		padding: 40px;
 		background: rgb(0 0 0 / 70%);
 	}
@@ -2923,27 +2946,86 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#settings .settings-shell > .settings-nav,
-	#help .settings-shell > .settings-nav {
+	#help .settings-shell > .settings-nav,
+	#connect .settings-shell > .settings-nav {
 		border-bottom-left-radius: 8px;
 	}
 
 	#settings .settings-shell > .settings-page,
-	#help .settings-shell > .settings-page {
+	#help .settings-shell > .settings-page,
+	#connect .settings-shell > .settings-page {
 		border-radius: 0 8px 8px 0;
 	}
 
 	#settings .window-close,
-	#help .window-close {
-		top: 56px;
-		right: 56px;
+	#help .window-close,
+	#connect .window-close {
+		top: 64px;
+		right: 72px;
 	}
 }
 
 /* Phones: core's header has a back arrow; the sidebar button leaves settings */
 @media (width <= 768px) {
 	#settings .window-close,
-	#help .window-close {
+	#help .window-close,
+	#connect .window-close {
 		display: none;
+	}
+}
+
+/* Connect and Edit network take the place of the channel list, the chat and the
+   member list: the rail and user panel stay. The menu is the channel column, the
+   form the rest. No search, so the menu starts at the top; with no menu (public
+   mode) the form takes it all. */
+@media (width > 768px) {
+	#connect {
+		inset: 0 0 0 var(--dc-rail);
+		z-index: 2; /* under the user panel */
+		grid-template-columns: var(--dc-sidebar) minmax(0, 1fr);
+		padding: 0;
+		background: var(--dc-bg-lower);
+	}
+
+	/* Core's layout containment would keep the user panel under it */
+	#viewport:has(> #connect) #sidebar {
+		contain: none;
+	}
+
+	/* …and these sit above it too */
+	#viewport:has(> #connect) #sidebar :is(.network-lobby-open, .network-browse, .sidebar-resize) {
+		visibility: hidden;
+	}
+
+	#connect > .settings-header {
+		display: none;
+	}
+
+	#connect .settings-shell > .settings-nav {
+		grid-row: 1 / -1;
+		padding: 24px 8px 82px 16px; /* room above the user panel */
+		border-radius: 0;
+		background: var(--dc-bg-lowest);
+	}
+
+	#connect .settings-shell > .settings-page {
+		border-left: 1px solid var(--dc-border-subtle);
+		border-radius: 0;
+		padding: 48px 80px 80px 40px;
+	}
+
+	#connect .window-close {
+		top: 24px;
+		right: 32px;
+	}
+
+	#connect:not(:has(> .settings-shell > .settings-nav)) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#connect:not(:has(> .settings-shell > .settings-nav)) .settings-shell > .settings-page {
+		grid-column: 1;
+		border-left: 0;
 	}
 }
 
@@ -3247,23 +3329,6 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	color: var(--dc-text-strong);
 	font-size: 16px;
 	font-weight: 600;
-}
-
-@media (width > 768px) {
-	#connect .settings-shell > .settings-nav {
-		width: 232px;
-		padding: 16px 8px 20px 16px;
-		border-right: 0;
-		background: var(--dc-bg-panel);
-	}
-
-	#connect .settings-shell > .settings-page {
-		padding: 40px 40px 80px;
-	}
-
-	#connect .settings-page-inner {
-		max-width: 700px;
-	}
 }
 
 #connect .network-form .connect-row {

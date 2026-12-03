@@ -157,7 +157,6 @@ export default function setup(api) {
 			props: {network: {type: Object, required: true}},
 			setup(props) {
 				const lobby = computed(() => props.network.channels[0]);
-
 				return () => [
 					iconButton(
 						"network-lobby-open",
@@ -252,10 +251,11 @@ export default function setup(api) {
 		})
 	);
 
-	// Settings and Help are modals over the app: × / Esc back to the conversation
+	// Settings, Help and Connect / Edit network are modals over the app: × / Esc back to the conversation
 	for (const [slot, label] of [
 		["settings.top", "Close settings"],
 		["help.top", "Close help"],
+		["connect.top", "Close"],
 	]) {
 		api.slots.register(
 			slot,
@@ -314,7 +314,11 @@ export default function setup(api) {
 				close();
 			} else {
 				const {top, left, right} = element.getBoundingClientRect();
-				Object.assign(popout, {nick, channelId: channel.id, anchor: {top, left, right}});
+				Object.assign(popout, {
+					nick,
+					channelId: channel.id,
+					anchor: {top, left, right},
+				});
 			}
 
 			return true;
@@ -463,34 +467,71 @@ export default function setup(api) {
 
 	// Server icons: an image per network on the rail. Uploaded ones are kept in
 	// the theme's storage ("icon:<uuid>"); with the Site icons option, networks
-	// without one show their website's icon ("site:<uuid>", false when it has
+	// without one show their website's icon ("siteicon:<uuid>", false when it has
 	// none). Images are cropped to a 128px square here, so they stay small.
 	if (api.storage && api.networks && api.networkPages) {
 		const iconSize = 128;
 		const siteOption = "data-theme-server-site-icons";
 		const siteIconsOn = () => document.documentElement.getAttribute(siteOption) === "true";
 
-		const squareImage = (src) =>
+		const hasOpaqueCorners = (image, w, h) => {
+			try {
+				const probe = document.createElement("canvas");
+				probe.width = w;
+				probe.height = h;
+				const ctx = probe.getContext("2d");
+				ctx.drawImage(image, 0, 0, w, h);
+				const corners = [
+					[0, 0],
+					[w - 1, 0],
+					[0, h - 1],
+					[w - 1, h - 1],
+				];
+				return corners.every(([x, y]) => ctx.getImageData(x, y, 1, 1).data[3] > 200);
+			} catch {
+				return false;
+			}
+		};
+
+		// Square icon: uploads are cropped to fill it; site icons (logos, often not
+		// square) are fitted whole and centred with some room around them
+		const squareImage = (src, fit = "cover") =>
 			new Promise((resolve) => {
 				const image = new Image();
 				image.onload = () => {
-					const side = Math.min(image.naturalWidth, image.naturalHeight) || iconSize;
+					const w = image.naturalWidth || iconSize;
+					const h = image.naturalHeight || iconSize;
 					const canvas = document.createElement("canvas");
 					canvas.width = iconSize;
 					canvas.height = iconSize;
 					const ctx = canvas.getContext("2d");
 					ctx.imageSmoothingQuality = "high";
-					ctx.drawImage(
-						image,
-						(image.naturalWidth - side) / 2,
-						(image.naturalHeight - side) / 2,
-						side,
-						side,
-						0,
-						0,
-						iconSize,
-						iconSize
-					);
+
+					// A logo with its own background fills the square like an upload
+					if (fit === "contain" && hasOpaqueCorners(image, w, h)) {
+						fit = "cover";
+					}
+
+					if (fit === "contain") {
+						const scale = (iconSize * 0.7) / Math.max(w, h);
+						const dw = w * scale;
+						const dh = h * scale;
+						ctx.drawImage(image, (iconSize - dw) / 2, (iconSize - dh) / 2, dw, dh);
+					} else {
+						const side = Math.min(w, h);
+						ctx.drawImage(
+							image,
+							(w - side) / 2,
+							(h - side) / 2,
+							side,
+							side,
+							0,
+							0,
+							iconSize,
+							iconSize
+						);
+					}
+
 					const webp = canvas.toDataURL("image/webp", 0.9);
 					resolve(webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/png"));
 				};
@@ -500,7 +541,10 @@ export default function setup(api) {
 
 		const iconFor = (uuid) => {
 			const all = api.storage.all();
-			return {own: all[`icon:${uuid}`] || null, site: all[`site:${uuid}`] || null};
+			return {
+				own: all[`icon:${uuid}`] || null,
+				site: all[`siteicon:${uuid}`] || null,
+			};
 		};
 
 		// Site icons not fetched yet, for networks without their own
@@ -512,7 +556,7 @@ export default function setup(api) {
 			}
 
 			for (const network of store.state.networks) {
-				const key = `site:${network.uuid}`;
+				const key = `siteicon:${network.uuid}`;
 
 				if (asked.has(network.uuid) || key in api.storage.all() || iconFor(network.uuid).own) {
 					continue;
@@ -520,7 +564,7 @@ export default function setup(api) {
 
 				asked.add(network.uuid);
 				api.networks.favicon(network).then(async (dataUrl) => {
-					const square = dataUrl ? await squareImage(dataUrl) : null;
+					const square = dataUrl ? await squareImage(dataUrl, "contain") : null;
 					api.storage.set(key, square || false);
 				});
 			}
@@ -573,7 +617,9 @@ export default function setup(api) {
 					const busy = ref(false);
 					const error = ref("");
 					const icon = computed(() => (props.network ? iconFor(props.network.uuid) : {}));
-					const shown = computed(() => icon.value.own || (siteIconsOn() && icon.value.site) || null);
+					const shown = computed(
+						() => icon.value.own || (siteIconsOn() && icon.value.site) || null
+					);
 
 					const upload = (e) => {
 						const file = e.target.files?.[0];
@@ -603,7 +649,7 @@ export default function setup(api) {
 
 					const refetch = () => {
 						asked.delete(props.network.uuid);
-						api.storage.set(`site:${props.network.uuid}`, null);
+						api.storage.set(`siteicon:${props.network.uuid}`, null);
 					};
 
 					return () =>
@@ -644,11 +690,23 @@ export default function setup(api) {
 												}),
 											]),
 											icon.value.own
-												? h("button", {type: "button", class: "btn btn-small", onClick: remove}, "Remove")
+												? h(
+														"button",
+														{
+															type: "button",
+															class: "btn btn-small",
+															onClick: remove,
+														},
+														"Remove"
+													)
 												: siteIconsOn()
 													? h(
 															"button",
-															{type: "button", class: "btn btn-small", onClick: refetch},
+															{
+																type: "button",
+																class: "btn btn-small",
+																onClick: refetch,
+															},
 															"Fetch again"
 														)
 													: null,
