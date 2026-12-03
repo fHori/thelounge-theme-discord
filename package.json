@@ -59,6 +59,16 @@
           "cozy": "cozy.css"
         }
       },
+      "unreadCounts": {
+        "type": "select",
+        "label": "Unread counts",
+        "description": "Mentions only shows a red count for mentions, like Discord. All messages also shows a grey count of every unread message.",
+        "default": "mentions",
+        "choices": {
+          "mentions": "Mentions only",
+          "all": "All messages"
+        }
+      },
       "composerUpload": {
         "type": "boolean",
         "label": "Upload button in the message box",
