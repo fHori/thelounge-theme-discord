@@ -23,13 +23,29 @@
 /* ---------- Tokens ---------- */
 
 :root {
-	/* Surfaces, darkest to lightest (measured) */
-	--dc-bg-lowest: #121214;   /* server rail, channel sidebar, window chrome */
-	--dc-bg-lower: #1a1a1e;    /* chat, header, member list */
+	color-scheme: dark;
+
+	/* Discord's colours (measured), in The Lounge's theme variables. Core's own
+	   UI reads these, and Settings > Appearance > Accent / Custom colours
+	   override them, so the --dc-* tokens below are built from them. */
+	--window-bg-color: #1a1a1e;    /* chat, header, member list */
+	--sidebar-bg-color: #121214;   /* server rail, channel sidebar, window chrome */
+	--surface-color: #242429;      /* popouts, tooltips, menus */
+	--body-color: #efeff1;
+	--body-color-muted: #81828a;
+	--button-color: hsl(235 86% 65%);
+	--link-color: hsl(213 83% 62%);
+	--highlight-bg-color: hsl(39 100% 49% / 8%);
+	--highlight-border-color: hsl(39 100% 49%);
+	--border-color: color-mix(in srgb, #97979f 12%, var(--window-bg-color));
+
+	/* Surfaces, darkest to lightest */
+	--dc-bg-lowest: var(--sidebar-bg-color);
+	--dc-bg-lower: var(--window-bg-color);
 	--dc-bg-panel: #202024;    /* user panel */
 	--dc-bg-input: #222327;    /* message box, inputs */
-	--dc-bg-popout: #242429;   /* profile popout, tooltips */
-	--dc-bg-menu: #28282d;     /* context menus */
+	--dc-bg-popout: var(--surface-color);
+	--dc-bg-menu: color-mix(in srgb, #fff 2%, var(--surface-color));   /* context menus */
 
 	/* Neutral overlays: #97979f at various alphas */
 	--dc-mod-hover: rgb(151 151 159 / 12%);
@@ -38,17 +54,17 @@
 
 	/* Text */
 	--dc-text-strong: #fbfbfb;
-	--dc-text-normal: #efeff1;
-	--dc-text-muted: #81828a;
-	--dc-text-link: hsl(213 83% 62%);
+	--dc-text-normal: var(--body-color);
+	--dc-text-muted: var(--body-color-muted);
+	--dc-text-link: var(--link-color);
 
 	/* Accent and states */
-	--dc-brand: hsl(235 86% 65%);
-	--dc-brand-hover: hsl(233 47% 50%);
-	--dc-mention-bg: hsl(235 86% 65% / 24%);
-	--dc-mention-fg: hsl(227 100% 83%);
-	--dc-mentioned-row: hsl(39 100% 49% / 8%);
-	--dc-mentioned-bar: hsl(39 100% 49%);
+	--dc-brand: var(--button-color);
+	--dc-brand-hover: color-mix(in srgb, var(--button-color) 80%, #000);
+	--dc-mention-bg: color-mix(in srgb, var(--button-color) 24%, transparent);
+	--dc-mention-fg: color-mix(in srgb, var(--button-color) 45%, #fff);
+	--dc-mentioned-row: var(--highlight-bg-color);
+	--dc-mentioned-bar: var(--highlight-border-color);
 	--dc-red: #d22d39;
 	--dc-danger: hsl(358 68% 55%);
 	--dc-online: hsl(142 44% 43%);
@@ -65,22 +81,70 @@
 	--dc-members: 264px;
 	--dc-header: 49px;
 
-	/* The Lounge's own theme variables */
-	--body-color: var(--dc-text-normal);
-	--body-color-muted: var(--dc-text-muted);
-	--body-bg-color: var(--dc-bg-lowest);
-	--button-color: var(--dc-brand);
+	/* The rest of The Lounge's theme variables */
+	--body-bg-color: var(--sidebar-bg-color);
 	--button-text-color-hover: #fff;
+	--accent-color: var(--button-color);
+	--focus-ring-color: color-mix(in srgb, var(--button-color) 50%, transparent);
+	--logo-accent-color: var(--button-color);
+	--logo-color: var(--dc-text-strong);
+	--upload-progressbar-color: var(--button-color);
 	--overlay-bg-color: rgb(0 0 0 / 70%);
-	--link-color: var(--dc-text-link);
-	--window-bg-color: var(--dc-bg-lower);
+	--form-bg-color: var(--dc-bg-input);
 	--window-heading-color: var(--dc-text-strong);
 	--date-marker-color: var(--dc-text-muted);
 	--unread-marker-color: var(--dc-danger);
-	--highlight-bg-color: var(--dc-mentioned-row);
-	--highlight-border-color: var(--dc-mentioned-bar);
-	--upload-progressbar-color: var(--dc-brand);
-	--form-bg-color: var(--dc-bg-input);
+	--font-family: var(--dc-font);
+	--font-family-mono: var(--dc-font-code);
+	--border-radius: 4px;
+	--border-subtle-color: var(--dc-border-subtle);
+
+	--sidebar-text-color: var(--dc-text-muted);
+	--sidebar-text-strong-color: var(--dc-text-strong);
+	--sidebar-heading-color: var(--dc-text-muted);
+	--sidebar-heading-strong-color: var(--dc-text-strong);
+	--sidebar-hover-bg-color: var(--dc-mod-hover);
+	--sidebar-active-bg-color: var(--dc-mod-selected);
+	--sidebar-input-bg-color: var(--dc-bg-input);
+	--sidebar-warning-strong-color: var(--dc-idle);
+	--sidebar-error-strong-color: var(--dc-danger);
+	--badge-bg-color: transparent;
+	--badge-text-color: var(--dc-text-muted);
+	--badge-highlight-bg-color: var(--dc-red);
+	--badge-highlight-text-color: #fff;
+
+	--input-bg-color: var(--dc-bg-input);
+	--input-text-color: var(--dc-text-normal);
+	--input-border-color: var(--dc-border-subtle);
+	--input-disabled-bg-color: var(--dc-bg-panel);
+	--placeholder-color: var(--dc-text-muted);
+	--toggle-thumb-color: #fff;
+
+	--surface-text-color: var(--dc-text-normal);
+	--surface-hover-color: var(--dc-mod-hover);
+	--popup-border-color: var(--dc-border-subtle);
+	--popup-divider-color: var(--dc-border-subtle);
+	--shadow-color: #000;
+
+	--subtle-bg-color: color-mix(in srgb, #fff 3%, var(--window-bg-color));
+	--hover-bg-color: var(--dc-mod-hover);
+	--msg-hover-bg-color: rgb(151 151 159 / 4%);
+	--icon-color: var(--dc-text-muted);
+	--userlist-header-bg-color: var(--window-bg-color);
+
+	--code-color: hsl(240 4% 90%);
+	--code-bg-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+	--code-block-color: hsl(240 4% 90%);
+	--code-block-bg-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+
+	--success-color: var(--dc-online);
+	--error-color: var(--dc-danger);
+	--warning-color: var(--dc-idle);
+	--action-color: var(--dc-text-normal);
+	--notice-color: var(--dc-text-link);
+	--note-color: var(--dc-text-link);
+	--highlight-time-color: var(--dc-text-muted);
+	--scrollbar-color: var(--dc-scroll-thumb) transparent;
 }
 
 /* ---------- Base ---------- */
@@ -118,7 +182,7 @@ a,
 }
 
 ::selection {
-	background: hsl(235 86% 65% / 40%);
+	background: color-mix(in srgb, var(--dc-brand) 40%, transparent);
 }
 
 ::placeholder {
@@ -351,13 +415,20 @@ a,
 	display: none;
 }
 
+/* The rail's and sidebar's pinned pieces use position: fixed against #sidebar.
+   Core no longer gives it a transform when closed (that GPU layer blanked rows
+   on iOS); layout containment makes it their containing block without one,
+   so on phones they slide away with the closed drawer. */
+#sidebar {
+	contain: layout;
+}
+
 #sidebar .network {
 	margin-bottom: 8px;
 }
 
 /* Server-name header above the channel list (::after of the active network's icon).
-   position: fixed resolves against #sidebar,
-   which core gives will-change: transform. */
+   position: fixed resolves against #sidebar (see its contain: layout below). */
 #sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
 #sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
 #sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
@@ -1429,8 +1500,38 @@ a,
 
 /* ---------- Messages (Discord compact display) ---------- */
 
+/* Discord's chat scrollbar: a rounded thumb inset in a dark track, no arrows
+   (Chrome draws arrows on standard coloured scrollbars, so it gets the
+   -webkit- ones; Firefox keeps the standard colours) */
 #chat .chat {
 	scrollbar-width: auto;
+}
+
+@supports selector(::-webkit-scrollbar) {
+	#chat .chat {
+		scrollbar-color: auto;
+	}
+
+	#chat .chat::-webkit-scrollbar {
+		width: 16px;
+	}
+
+	#chat .chat::-webkit-scrollbar-track {
+		border: 4px solid transparent;
+		border-radius: 8px;
+		background: var(--dc-bg-panel) padding-box;
+	}
+
+	#chat .chat::-webkit-scrollbar-thumb {
+		min-height: 40px;
+		border: 4px solid transparent;
+		border-radius: 8px;
+		background: var(--dc-scroll-thumb) padding-box;
+	}
+
+	#chat .chat::-webkit-scrollbar-button {
+		display: none;
+	}
 }
 
 #chat .messages {
@@ -1452,8 +1553,22 @@ a,
 }
 
 #chat .msg:hover {
-	background: var(--dc-mod-hover);
-	background: rgb(151 151 159 / 4%);
+	background: var(--msg-hover-bg-color);
+}
+
+/* Discord tints the hovered row only; the bar on the left marks the message
+   being replied to, flat */
+#chat .msg:hover:not(.is-reply-target)::after {
+	content: none;
+}
+
+#chat .msg.is-reply-target {
+	background: var(--dc-mention-bg);
+}
+
+#chat .msg.is-reply-target::after {
+	background: var(--dc-brand);
+	box-shadow: none;
 }
 
 #chat .time,
@@ -1632,7 +1747,7 @@ a,
 #chat .msg .content code {
 	padding: 0 3px;
 	border-radius: 4px;
-	background: hsl(235 86% 65% / 8%);
+	background: color-mix(in srgb, var(--dc-brand) 8%, transparent);
 	color: hsl(240 4% 90%);
 	font-size: 0.85em;
 }
@@ -1640,7 +1755,7 @@ a,
 /* Code blocks (```): Discord's soft box with a hairline edge */
 #chat pre.irc-code-block,
 #chat .blend-code-line {
-	background: hsl(235 86% 65% / 8%);
+	background: color-mix(in srgb, var(--dc-brand) 8%, transparent);
 	color: hsl(240 4% 90%);
 	font-family: var(--dc-font-code);
 	font-size: 14px;
@@ -1833,7 +1948,7 @@ a,
 /* The message being replied to, while the reply is written */
 #chat .msg.is-reply-target,
 #chat .msg.is-reply-target:hover {
-	background: hsl(235 86% 65% / 10%);
+	background: color-mix(in srgb, var(--dc-brand) 10%, transparent);
 	box-shadow: inset 2px 0 0 var(--dc-brand);
 }
 
@@ -2464,9 +2579,8 @@ a,
 	border-bottom: 0;
 }
 
-/* Help and changelog: Discord's wider content column */
+/* Changelog: Discord's wider content column */
 @media (width > 768px) {
-	#help .container,
 	#changelog .container {
 		box-sizing: border-box;
 		width: 100%;
@@ -2575,7 +2689,7 @@ a,
 	border-radius: 6px;
 }
 
-/* --- Settings: Discord's user settings ---
+/* --- Settings (and Help, laid out the same): Discord's user settings ---
    Desktop: a modal over the whole app. The menu column has core's "Find a setting" box on
    top, like Discord's sidebar search; the page is centred on the right; × / Esc (the theme's
    .window-close) goes back to the channel. Full screen on smaller windows, inset 40px with a
@@ -2583,6 +2697,7 @@ a,
 
 /* Core's settings and network pages mix their lines and fills from these */
 #settings,
+#help,
 #connect {
 	--settings-line: var(--dc-border-subtle);
 	--settings-soft: var(--dc-mod-hover);
@@ -2591,7 +2706,8 @@ a,
 }
 
 @media (width > 768px) {
-	#settings {
+	#settings,
+	#help {
 		position: fixed;
 		inset: 0;
 		z-index: 100;
@@ -2604,7 +2720,8 @@ a,
 	}
 
 	/* The header keeps only the search box, at the top of the menu column */
-	#settings > .settings-header {
+	#settings > .settings-header,
+	#help > .settings-header {
 		grid-column: 1;
 		grid-row: 1;
 		height: auto;
@@ -2615,8 +2732,11 @@ a,
 	}
 
 	#viewport #settings > .settings-header .lt,
+	#viewport #help > .settings-header .lt,
 	#settings > .settings-header .title,
-	#settings > .settings-header .settings-back {
+	#help > .settings-header .title,
+	#settings > .settings-header .settings-back,
+	#help > .settings-header .settings-back {
 		display: none;
 	}
 
@@ -2627,11 +2747,13 @@ a,
 	}
 
 	/* Menu and page become the modal's two columns */
-	#settings > .settings-shell {
+	#settings > .settings-shell,
+	#help > .settings-shell {
 		display: contents;
 	}
 
-	#settings .settings-shell > .settings-nav {
+	#settings .settings-shell > .settings-nav,
+	#help .settings-shell > .settings-nav {
 		grid-column: 1;
 		grid-row: 2;
 		width: auto;
@@ -2641,19 +2763,22 @@ a,
 		scrollbar-width: thin;
 	}
 
-	#settings .settings-shell > .settings-page {
+	#settings .settings-shell > .settings-page,
+	#help .settings-shell > .settings-page {
 		grid-column: 2;
 		grid-row: 1 / -1;
 		padding: 60px 72px 80px 40px;
 		background: var(--dc-bg-lower);
 	}
 
-	#settings .settings-page-inner {
+	#settings .settings-page-inner,
+	#help .settings-page-inner {
 		max-width: 700px;
 		margin: 0 auto;
 	}
 
-	#settings .window-close {
+	#settings .window-close,
+	#help .window-close {
 		position: absolute;
 		top: 16px;
 		right: 16px;
@@ -2670,7 +2795,8 @@ a,
 		cursor: pointer;
 	}
 
-	#settings .window-close::before {
+	#settings .window-close::before,
+	#help .window-close::before {
 		content: "";
 		width: 36px;
 		height: 36px;
@@ -2681,15 +2807,18 @@ a,
 			center / 18px no-repeat;
 	}
 
-	#settings .window-close:hover {
+	#settings .window-close:hover,
+	#help .window-close:hover {
 		color: var(--dc-text-normal);
 	}
 
-	#settings .window-close:hover::before {
+	#settings .window-close:hover::before,
+	#help .window-close:hover::before {
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efeff1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
 	}
 
-	#settings .window-close-key {
+	#settings .window-close-key,
+	#help .window-close-key {
 		font-size: 13px;
 		font-weight: 600;
 		line-height: 1;
@@ -2697,24 +2826,29 @@ a,
 }
 
 @media (width > 1100px) {
-	#settings {
+	#settings,
+	#help {
 		padding: 40px;
 		background: rgb(0 0 0 / 70%);
 	}
 
-	#settings > .settings-header {
+	#settings > .settings-header,
+	#help > .settings-header {
 		border-top-left-radius: 8px;
 	}
 
-	#settings .settings-shell > .settings-nav {
+	#settings .settings-shell > .settings-nav,
+	#help .settings-shell > .settings-nav {
 		border-bottom-left-radius: 8px;
 	}
 
-	#settings .settings-shell > .settings-page {
+	#settings .settings-shell > .settings-page,
+	#help .settings-shell > .settings-page {
 		border-radius: 0 8px 8px 0;
 	}
 
-	#settings .window-close {
+	#settings .window-close,
+	#help .window-close {
 		top: 56px;
 		right: 56px;
 	}
@@ -2722,7 +2856,8 @@ a,
 
 /* Phones: core's header has a back arrow; the sidebar button leaves settings */
 @media (width <= 768px) {
-	#settings .window-close {
+	#settings .window-close,
+	#help .window-close {
 		display: none;
 	}
 }
@@ -2988,7 +3123,7 @@ a,
 @keyframes dc-setting-flash {
 	0%,
 	40% {
-		background: hsl(235 86% 65% / 16%);
+		background: color-mix(in srgb, var(--dc-brand) 16%, transparent);
 	}
 
 	100% {
@@ -3305,9 +3440,7 @@ form.message-search .search-suggestion-hint {
 	transform: scale(1.12);
 }
 
-html[data-theme-composer-upload="false"] #form #upload-tooltip,
-html[data-theme-composer-gif="false"] #form #gif,
-html[data-theme-composer-emoji="false"] #form #emoji {
+html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	display: none;
 }
 
@@ -3454,7 +3587,7 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 }
 
 .gif-picker-tile.favorites {
-	background: hsl(235 86% 65% / 75%);
+	background: color-mix(in srgb, var(--dc-brand) 75%, transparent);
 }
 
 .gif-picker-item {
@@ -3483,7 +3616,7 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 #chat .profile-banner {
 	height: 106px;
 	margin: 0 -16px;
-	background: linear-gradient(135deg, hsl(235 86% 65% / 55%), hsl(235 50% 35% / 55%));
+	background: linear-gradient(135deg, color-mix(in srgb, var(--dc-brand) 55%, transparent), color-mix(in srgb, color-mix(in srgb, var(--dc-brand) 55%, #000) 55%, transparent));
 }
 
 #chat .profile-avatar {
@@ -4267,7 +4400,7 @@ html[data-theme-composer-emoji="false"] #form #emoji {
 
 @keyframes dc-join-pending {
 	to {
-		background: hsl(235 86% 65% / 35%);
+		background: color-mix(in srgb, var(--dc-brand) 35%, transparent);
 	}
 }
 

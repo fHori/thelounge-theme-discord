@@ -24,6 +24,12 @@
     "css": "src/theme.css",
     "client": "client.js",
     "themeColor": "#1a1a1e",
+    "preview": {
+      "side": "#121214",
+      "window": "#1a1a1e",
+      "line": "#2a2a2f",
+      "accent": "#5966f3"
+    },
     "supports": ">=4.4.3",
     "features": {
       "quickSwitcher": true,
@@ -57,17 +63,6 @@
         "type": "boolean",
         "label": "Upload button in the message box",
         "description": "The + on the left of the message box, for sending files. Only shows when this Lounge allows uploads.",
-        "default": true
-      },
-      "composerGif": {
-        "type": "boolean",
-        "label": "GIF button in the message box",
-        "description": "Only shows when this Lounge has GIF search set up.",
-        "default": true
-      },
-      "composerEmoji": {
-        "type": "boolean",
-        "label": "Emoji button in the message box",
         "default": true
       }
     },
