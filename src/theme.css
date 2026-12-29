@@ -3714,6 +3714,38 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	display: none;
 }
 
+/* Desktop: Discord's sizes, about 17px drawn (the icons have their own margins)
+   and 40px apart. Phones keep the larger ones. */
+@media (width > 768px) {
+	#form {
+		padding-right: 12px;
+	}
+
+	#form #upload::before {
+		width: 22px;
+		height: 22px;
+	}
+
+	#form #gif::before {
+		width: 20px;
+		height: 20px;
+	}
+
+	#form #emoji::before {
+		width: 18px;
+		height: 18px;
+	}
+
+	#form #emoji,
+	#form #submit {
+		margin-left: 8px;
+	}
+
+	#footer .settings::before {
+		font-size: 18px;
+	}
+}
+
 /* The GIF / emoji picker */
 .expression-picker {
 	right: -8px;
