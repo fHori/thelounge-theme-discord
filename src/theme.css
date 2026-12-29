@@ -5703,6 +5703,83 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	}
 }
 
+/* --- Help > Plugins: cards, like Discord's list of apps --- */
+
+#help .help-packages {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 32px;
+}
+
+#help .help-package {
+	gap: 16px;
+	padding: 16px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 8px;
+	background: var(--dc-bg-panel);
+}
+
+#help .help-package-icon {
+	width: 48px;
+	height: 48px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--dc-brand);
+	color: #fff;
+}
+
+#help .help-package-icon.theme-preview {
+	background: none;
+	box-shadow: 0 0 0 1px var(--dc-border-subtle);
+}
+
+#help .help-package-name {
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+#help .help-package-tag {
+	padding: 0 6px;
+	border: 0;
+	border-radius: 4px;
+	background: var(--dc-mod-selected);
+	color: var(--dc-text-normal);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+}
+
+#help .help-package-tag.is-active {
+	background: color-mix(in srgb, var(--dc-online) 20%, transparent);
+	color: color-mix(in srgb, var(--dc-online) 60%, #fff);
+}
+
+#help .help-package-tag.is-update {
+	background: var(--dc-brand);
+	color: #fff;
+}
+
+#help .help-package p {
+	line-height: 18px;
+}
+
+#help .help-package .help-package-meta {
+	gap: 0;
+	margin-top: 8px;
+	font-size: 12px;
+	line-height: 16px;
+}
+
+#help .help-package-meta > * + *::before {
+	content: "•";
+	display: inline-block;
+	margin: 0 6px;
+	color: var(--dc-text-muted);
+}
+
 /* --- Profile popout: clicking a name (client.js) --- */
 
 #chat .profile-popout {
