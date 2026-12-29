@@ -9,16 +9,16 @@
  * text on one line. That suits IRC, which has no profile pictures.
  */
 
-/* ---------- Fonts (OFL, see FONTS-LICENSE.txt) ---------- */
+/* ---------- Fonts (OFL, see fonts/LICENSE.txt) ---------- */
 
-@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 400; font-display: swap; src: local("Noto Sans"), local("NotoSans-Regular"), url("../packages/thelounge-theme-discord/font-noto-sans-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Noto Sans"; font-style: italic; font-weight: 400; font-display: swap; src: local("Noto Sans Italic"), local("NotoSans-Italic"), url("../packages/thelounge-theme-discord/font-noto-sans-400-italic.woff2") format("woff2"); }
-@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 500; font-display: swap; src: local("Noto Sans Medium"), local("NotoSans-Medium"), url("../packages/thelounge-theme-discord/font-noto-sans-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 600; font-display: swap; src: local("Noto Sans SemiBold"), local("NotoSans-SemiBold"), url("../packages/thelounge-theme-discord/font-noto-sans-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 700; font-display: swap; src: local("Noto Sans Bold"), local("NotoSans-Bold"), url("../packages/thelounge-theme-discord/font-noto-sans-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 800; font-display: swap; src: local("Noto Sans ExtraBold"), local("NotoSans-ExtraBold"), url("../packages/thelounge-theme-discord/font-noto-sans-800-normal.woff2") format("woff2"); }
-@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 400; font-display: swap; src: local("Source Code Pro"), local("SourceCodePro-Regular"), url("../packages/thelounge-theme-discord/font-source-code-pro-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 700; font-display: swap; src: local("Source Code Pro Bold"), local("SourceCodePro-Bold"), url("../packages/thelounge-theme-discord/font-source-code-pro-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 400; font-display: swap; src: local("Noto Sans"), local("NotoSans-Regular"), url("../packages/thelounge-theme-discord/fonts/noto-sans-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-style: italic; font-weight: 400; font-display: swap; src: local("Noto Sans Italic"), local("NotoSans-Italic"), url("../packages/thelounge-theme-discord/fonts/noto-sans-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 500; font-display: swap; src: local("Noto Sans Medium"), local("NotoSans-Medium"), url("../packages/thelounge-theme-discord/fonts/noto-sans-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 600; font-display: swap; src: local("Noto Sans SemiBold"), local("NotoSans-SemiBold"), url("../packages/thelounge-theme-discord/fonts/noto-sans-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 700; font-display: swap; src: local("Noto Sans Bold"), local("NotoSans-Bold"), url("../packages/thelounge-theme-discord/fonts/noto-sans-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 800; font-display: swap; src: local("Noto Sans ExtraBold"), local("NotoSans-ExtraBold"), url("../packages/thelounge-theme-discord/fonts/noto-sans-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 400; font-display: swap; src: local("Source Code Pro"), local("SourceCodePro-Regular"), url("../packages/thelounge-theme-discord/fonts/source-code-pro-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 700; font-display: swap; src: local("Source Code Pro Bold"), local("SourceCodePro-Bold"), url("../packages/thelounge-theme-discord/fonts/source-code-pro-700-normal.woff2") format("woff2"); }
 
 /* ---------- Tokens ---------- */
 
@@ -206,7 +206,7 @@ a,
 .window .logo-inverted {
 	display: inline-block;
 	/* The Lounge logo with its orange accent recoloured to Discord blurple */
-	content: url("../packages/thelounge-theme-discord/logo-vertical.svg");
+	content: url("../packages/thelounge-theme-discord/images/logo-vertical.svg");
 }
 
 /* ---------- Sidebar: server rail + channel list ---------- */
