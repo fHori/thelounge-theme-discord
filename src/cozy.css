@@ -113,6 +113,7 @@
 		visibility: visible;
 	}
 
+	#chat .msg.highlight,
 	#chat .chat-view[data-type="channel"] .msg.highlight {
 		padding-left: 72px;
 	}

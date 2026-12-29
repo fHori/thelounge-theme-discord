@@ -5051,6 +5051,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	}
 
 	/* Mentions keep the gutter */
+	#chat .msg.highlight,
 	#chat .chat-view[data-type="channel"] .msg.highlight {
 		padding-left: 64px;
 	}
