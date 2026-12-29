@@ -4,8 +4,8 @@
  * The bits of Discord's layout that aren't just styling, added to core's slots:
  * the + and compass buttons on the server rail, server messages and channel
  * browser buttons by the server name, who you are in the user panel, "N online"
- * under a channel's name, the close button of the settings modal, and the
- * profile popout when a name is clicked.
+ * under a channel's name, the close button of the settings modal, the bar with
+ * the server's name along the top, and the profile popout when a name is clicked.
  */
 
 export default function setup(api) {
@@ -123,6 +123,31 @@ export default function setup(api) {
 				});
 		},
 	});
+
+	// Along the top on desktop: the server's icon and name, or "Direct Messages"
+	// with Home open. The stylesheet picks which, and hides it on phones.
+	const titlebar = document.createElement("div");
+	titlebar.className = "dc-titlebar";
+	titlebar.style.display = "none";
+	titlebar.setAttribute("aria-hidden", "true");
+
+	for (const name of ["home", "icon", "name"]) {
+		const part = document.createElement("span");
+		part.className = `dc-titlebar-${name}`;
+		titlebar.append(part);
+	}
+
+	titlebar.firstChild.textContent = "Direct Messages";
+	document.body.append(titlebar);
+
+	watch(
+		() => [currentNetwork()?.uuid ?? "", currentNetwork()?.name ?? ""],
+		([uuid, name]) => {
+			titlebar.dataset.network = uuid;
+			titlebar.lastChild.textContent = name;
+		},
+		{immediate: true}
+	);
 
 	// Server rail: add a network, discover channels
 	api.slots.register(
@@ -590,6 +615,7 @@ export default function setup(api) {
 						const icon = "[data-theme-lobby-icon]";
 						const label = "[data-theme-lobby-name]";
 						css += `${scope}${at} ${icon}{background-image:${cssUrl(url)}}${scope}${at} ${label}{visibility:hidden}\n`;
+						css += `${scope}.dc-titlebar[data-network="${id}"] .dc-titlebar-icon{--dc-icon:${cssUrl(url)};width:16px}\n`;
 					}
 				}
 

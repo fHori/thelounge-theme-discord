@@ -86,6 +86,7 @@
 	--dc-sidebar: var(--dc-sidebar-user, 303px);
 	--dc-members: 264px;
 	--dc-header: 49px;
+	--dc-titlebar: 0px;   /* the bar along the top, desktop only */
 
 	/* The rest of The Lounge's theme variables */
 	--body-bg-color: var(--sidebar-bg-color);
@@ -3049,7 +3050,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
    mode) the form takes it all. */
 @media (width > 768px) {
 	#connect {
-		inset: 0 0 0 var(--dc-rail);
+		inset: var(--dc-titlebar) 0 0 var(--dc-rail);
 		z-index: 2; /* under the user panel */
 		grid-template-columns: var(--dc-sidebar) minmax(0, 1fr);
 		padding: 0;
@@ -3432,7 +3433,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		width: 214px;
 		min-width: 0;
 		height: 32px !important;
-		margin: 0 8px 0 0;
+		/* Ends 7px from the window's edge, in line with the profile card */
+		margin: 0 -1px 0 0;
 		padding: 0 32px 0 8px;
 		border: 1px solid var(--dc-border-subtle);
 		border-radius: 8px;
@@ -3500,7 +3502,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#chat form.message-search .search-suggestions,
 	#chat form.message-search .search-calendar {
 		top: calc(100% + 8px);
-		right: 8px;
+		right: -1px;
 		left: auto;
 	}
 
@@ -3513,16 +3515,16 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		display: none;
 	}
 
-	/* With the member list (or a DM's profile) open, the box spans its column,
-	   starting just past its edge, so the icons end at the line, as in Discord.
-	   26px: the header's right padding and the box's margin, and 8px past the line. */
+	/* With the member list open, the box spans its column, starting just past its
+	   edge, so the icons end at the line, as in Discord. 17px: the 7px beside the
+	   box, and 10px past the line. */
 	#viewport.userlist-open #chat .chat-view[data-type="channel"] form.message-search .input-wrapper .search-box,
 	#chat .chat-view[data-type="channel"]:has(.userlist) form.message-search .input-wrapper .search-box:focus-within {
-		width: calc(var(--dc-members) - 26px);
+		width: calc(var(--dc-members) - 17px);
 	}
 
-	#chat .chat-view[data-type="query"]:has(.profile-panel) form.message-search .input-wrapper .search-box {
-		width: calc(340px - 26px);
+	#chat .chat-view[data-type="query"] form.message-search .input-wrapper .search-box:not(:focus-within) {
+		width: 244px;
 	}
 }
 
@@ -3635,7 +3637,7 @@ form.message-search .search-suggestion-hint {
 @media (width > 768px) {
 	#viewport.userlist-open #chat .chat-view[data-type="channel"] .userlist {
 		position: fixed;
-		top: var(--dc-header);
+		top: calc(var(--dc-titlebar) + var(--dc-header));
 		right: 0;
 		bottom: 0;
 		z-index: 2;
@@ -4028,6 +4030,131 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	font-size: 13px;
 }
 
+/* --- The bar along the top: the server's icon and name (client.js, desktop) --- */
+
+@media (width > 768px) {
+	body:has(> .dc-titlebar) {
+		--dc-titlebar: 32px;
+		box-sizing: border-box;
+		padding-top: var(--dc-titlebar);
+	}
+
+	/* Core places it from the top of the window */
+	body:has(> .dc-titlebar) .mentions-popup {
+		margin-top: var(--dc-titlebar);
+	}
+
+	.dc-titlebar {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 3;
+		display: flex !important;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		height: var(--dc-titlebar);
+		padding: 0 16px;
+		box-sizing: border-box;
+		background: var(--dc-bg-lowest);
+		color: var(--dc-text-strong);
+		font: 500 14px/20px var(--dc-font);
+		pointer-events: none;
+	}
+
+	/* The line under it starts after the rail, following the channel list's corner */
+	.dc-titlebar::after {
+		content: "";
+		position: absolute;
+		left: var(--dc-rail);
+		right: 0;
+		top: 100%;
+		height: 8px;
+		border-top: 1px solid var(--dc-border-subtle);
+		border-top-left-radius: 8px;
+	}
+
+	body:not(:has(#viewport.menu-open)) .dc-titlebar::after {
+		left: 0;
+		border-radius: 0;
+	}
+
+	.dc-titlebar-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* No width until its network has an icon (client.js) */
+	.dc-titlebar-icon {
+		flex: none;
+		width: 0;
+		height: 16px;
+		border-radius: 4px;
+		background: var(--dc-icon, none) center / cover no-repeat;
+	}
+
+	.dc-titlebar-home {
+		display: none;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.dc-titlebar-home::before {
+		content: "";
+		width: 16px;
+		height: 16px;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 2 18 18' fill='%23aaaab1'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+
+	body:has(#sidebar .home.open) .dc-titlebar-home {
+		display: flex;
+	}
+
+	body:has(#sidebar .home.open) :is(.dc-titlebar-icon, .dc-titlebar-name) {
+		display: none;
+	}
+}
+
+/* Desktop: the person's avatar before their name in a DM's header, and the find
+   button in the header row, as in Discord */
+@media (width > 768px) {
+	/* The channel list is open already; closed, its button has to stay */
+	#viewport.menu-open #chat .chat-view[data-type="query"] .header .lt {
+		display: none;
+	}
+
+	#chat .chat-view[data-type="query"] .header::before {
+		content: var(--tl-initials, "");
+		order: 2;
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		margin-right: 8px;
+		border-radius: 50%;
+		background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-bg-input);
+		color: var(--dc-text-strong);
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	#sidebar .home.open .home-dms:has(.quick-switcher-open) {
+		top: var(--dc-header);
+	}
+
+	#sidebar .home-dms:has(.quick-switcher-open) .home-dms-header {
+		font-size: 0;
+	}
+
+	#sidebar .home.open .quick-switcher-open {
+		top: 8px;
+		height: 32px;
+	}
+}
+
 /* Desktop: the panel on the right of a DM, opened with the profile button in the header */
 @media (width > 768px) {
 	#chat .chat-view[data-type="query"] .header .profile-toggle {
@@ -4056,7 +4183,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 	#chat .chat-view[data-type="query"] .profile-panel {
 		position: fixed;
-		top: var(--dc-header);
+		top: calc(var(--dc-titlebar) + var(--dc-header));
 		right: 0;
 		bottom: 0;
 		z-index: 2;
