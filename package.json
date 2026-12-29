@@ -11,18 +11,15 @@
   "private": true,
   "license": "MIT",
   "files": [
-    "client.js",
-    "src/theme.css",
-    "font-*.woff2",
-    "logo-*.svg",
-    "FONTS-LICENSE.txt",
-    "cozy.css"
+    "src/",
+    "fonts/",
+    "images/"
   ],
   "thelounge": {
     "name": "Discord",
     "type": "theme",
     "css": "src/theme.css",
-    "client": "client.js",
+    "client": "src/client.js",
     "themeColor": "#1a1a1e",
     "preview": {
       "side": "#121214",
@@ -69,7 +66,7 @@
           "cozy": "Cozy"
         },
         "css": {
-          "cozy": "cozy.css"
+          "cozy": "src/cozy.css"
         },
         "group": "Messages"
       },
@@ -108,18 +105,18 @@
       }
     },
     "files": [
-      "client.js",
-      "cozy.css",
-      "font-noto-sans-400-italic.woff2",
-      "font-noto-sans-400-normal.woff2",
-      "font-noto-sans-500-normal.woff2",
-      "font-noto-sans-600-normal.woff2",
-      "font-noto-sans-700-normal.woff2",
-      "font-noto-sans-800-normal.woff2",
-      "font-source-code-pro-400-normal.woff2",
-      "font-source-code-pro-700-normal.woff2",
-      "logo-horizontal.svg",
-      "logo-vertical.svg"
+      "src/client.js",
+      "src/cozy.css",
+      "fonts/noto-sans-400-italic.woff2",
+      "fonts/noto-sans-400-normal.woff2",
+      "fonts/noto-sans-500-normal.woff2",
+      "fonts/noto-sans-600-normal.woff2",
+      "fonts/noto-sans-700-normal.woff2",
+      "fonts/noto-sans-800-normal.woff2",
+      "fonts/source-code-pro-400-normal.woff2",
+      "fonts/source-code-pro-700-normal.woff2",
+      "images/logo-horizontal.svg",
+      "images/logo-vertical.svg"
     ]
   },
   "main": "package.json",

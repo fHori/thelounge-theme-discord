@@ -6,9 +6,9 @@
  *
  * Turn it on: Settings → Appearance → Theme options → Message display → Cozy (The Lounge
  * builds with theme options). Elsewhere, put this as the first line of the custom stylesheet:
- *   @import url("packages/thelounge-theme-discord/cozy.css");
+ *   @import url("packages/thelounge-theme-discord/src/cozy.css");
  *
- * IRC has no profile pictures, so the avatar is a circle in the nick's colour.
+ * Without a picture, the avatar is a circle in the nick's colour.
  */
 
 @media (width > 768px) {
