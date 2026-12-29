@@ -1752,14 +1752,19 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	display: inline;
 	padding: 0;
 	font-size: 0; /* drop the "@"/"+" prefix; redraw the bare nick */
-	line-height: 22px;
+	line-height: 0; /* or the empty text makes the line 6px taller */
 	vertical-align: baseline;
+}
+
+#chat .msg .from .only-copy {
+	line-height: 0;
 }
 
 #chat .msg .from .user::after {
 	content: attr(data-name);
 	font-size: 16px;
 	font-weight: 500;
+	line-height: 22px;
 }
 
 #chat .msg .content {
@@ -1784,6 +1789,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #chat .msg[data-type="part"],
 #chat .msg[data-type="quit"],
 #chat .msg[data-type="mode"],
+#chat .msg[data-type="mode_channel"],
 #chat .msg[data-type="nick"],
 #chat .msg[data-type="kick"],
 #chat .msg[data-type="away"],
@@ -1800,6 +1806,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #chat .msg[data-type="part"] .content,
 #chat .msg[data-type="quit"] .content,
 #chat .msg[data-type="mode"] .content,
+#chat .msg[data-type="mode_channel"] .content,
 #chat .msg[data-type="nick"] .content,
 #chat .msg[data-type="condensed"] .content,
 #chat .msg[data-type="topic"] .content,
@@ -2008,11 +2015,12 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 /* Replies: the quoted line sits above the message, joined to it by Discord's curved line */
 #chat .msg:has(> .content > .reply-context) {
-	padding-top: 22px;
+	--reply-context-height: 0px; /* core's own room for it */
+	padding-top: 25px;
 }
 
 #chat .msg:has(> .content > .reply-context) > .time {
-	top: 24px;
+	top: 25px;
 }
 
 #chat .msg.previous-source:has(> .content > .reply-context) > .time {
@@ -2064,8 +2072,16 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	font-weight: 500;
 }
 
-#chat .msg .reply-context-nick::before {
-	content: "@";
+/* Their picture, from a Lounge that gives it */
+#chat .msg .reply-context-nick[style*="--tl-avatar"]::before {
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-right: 4px;
+	border-radius: 50%;
+	background: var(--tl-avatar) center / cover no-repeat;
+	vertical-align: -3px;
 }
 
 #chat .msg .reply-context:not(.disabled):hover .reply-context-nick {
@@ -5342,7 +5358,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		text-align: left;
 		font-size: 12px;
 		font-weight: 500;
-		line-height: 22px;
+		line-height: 16px;
 		visibility: visible;
 	}
 
@@ -5394,7 +5410,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	}
 
 	#chat .msg:has(> .content > .reply-context) .from .user::before {
-		top: 24px;
+		top: 27px;
 	}
 
 	/* Follow-on lines from the same person: text only, aligned under the text above */
@@ -5418,6 +5434,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	#chat .msg[data-type="part"],
 	#chat .msg[data-type="quit"],
 	#chat .msg[data-type="mode"],
+	#chat .msg[data-type="mode_channel"],
 	#chat .msg[data-type="nick"],
 	#chat .msg[data-type="kick"],
 	#chat .msg[data-type="topic"],
@@ -5431,6 +5448,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	#chat .msg[data-type="part"] .time,
 	#chat .msg[data-type="quit"] .time,
 	#chat .msg[data-type="mode"] .time,
+	#chat .msg[data-type="mode_channel"] .time,
 	#chat .msg[data-type="nick"] .time,
 	#chat .msg[data-type="kick"] .time,
 	#chat .msg[data-type="topic"] .time,
@@ -5443,6 +5461,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	#chat .msg[data-type="part"] .content,
 	#chat .msg[data-type="quit"] .content,
 	#chat .msg[data-type="mode"] .content,
+	#chat .msg[data-type="mode_channel"] .content,
 	#chat .msg[data-type="nick"] .content,
 	#chat .msg[data-type="kick"] .content,
 	#chat .msg[data-type="topic"] .content,

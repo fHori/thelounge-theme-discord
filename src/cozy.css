@@ -47,7 +47,7 @@
 		text-align: left;
 		font-size: 12px;
 		font-weight: 500;
-		line-height: 22px;
+		line-height: 16px;
 		visibility: visible;
 	}
 
@@ -87,7 +87,7 @@
 	}
 
 	#chat .msg:has(> .content > .reply-context) .from .user::before {
-		top: 24px;
+		top: 27px;
 	}
 
 	/* Follow-on lines: text only; their time appears in the gutter on hover */
@@ -106,6 +106,7 @@
 		width: 64px;
 		text-align: right;
 		font-size: 11px;
+		line-height: 22px;
 		visibility: hidden;
 	}
 
@@ -123,6 +124,7 @@
 	#chat .msg[data-type="part"],
 	#chat .msg[data-type="quit"],
 	#chat .msg[data-type="mode"],
+	#chat .msg[data-type="mode_channel"],
 	#chat .msg[data-type="nick"],
 	#chat .msg[data-type="kick"],
 	#chat .msg[data-type="topic"],
@@ -136,6 +138,7 @@
 	#chat .msg[data-type="part"] .time,
 	#chat .msg[data-type="quit"] .time,
 	#chat .msg[data-type="mode"] .time,
+	#chat .msg[data-type="mode_channel"] .time,
 	#chat .msg[data-type="nick"] .time,
 	#chat .msg[data-type="kick"] .time,
 	#chat .msg[data-type="topic"] .time,
@@ -147,6 +150,7 @@
 		width: 64px;
 		text-align: right;
 		font-size: 11px;
+		line-height: 22px;
 		visibility: hidden;
 	}
 
@@ -154,6 +158,7 @@
 	#chat .msg[data-type="part"]:hover .time,
 	#chat .msg[data-type="quit"]:hover .time,
 	#chat .msg[data-type="mode"]:hover .time,
+	#chat .msg[data-type="mode_channel"]:hover .time,
 	#chat .msg[data-type="nick"]:hover .time,
 	#chat .msg[data-type="kick"]:hover .time,
 	#chat .msg[data-type="topic"]:hover .time,
@@ -166,6 +171,7 @@
 	#chat .msg[data-type="part"] .content,
 	#chat .msg[data-type="quit"] .content,
 	#chat .msg[data-type="mode"] .content,
+	#chat .msg[data-type="mode_channel"] .content,
 	#chat .msg[data-type="nick"] .content,
 	#chat .msg[data-type="kick"] .content,
 	#chat .msg[data-type="topic"] .content,
@@ -184,6 +190,7 @@
 	#chat .msg[data-type="part"],
 	#chat .msg[data-type="quit"],
 	#chat .msg[data-type="mode"],
+	#chat .msg[data-type="mode_channel"],
 	#chat .msg[data-type="nick"],
 	#chat .msg[data-type="kick"],
 	#chat .msg[data-type="topic"],
@@ -200,6 +207,7 @@
 	#chat .msg[data-type="part"] .from::before,
 	#chat .msg[data-type="quit"] .from::before,
 	#chat .msg[data-type="mode"] .from::before,
+	#chat .msg[data-type="mode_channel"] .from::before,
 	#chat .msg[data-type="nick"] .from::before,
 	#chat .msg[data-type="kick"] .from::before,
 	#chat .msg[data-type="topic"] .from::before,
@@ -217,6 +225,7 @@
 	#chat .msg[data-type="part"] .content,
 	#chat .msg[data-type="quit"] .content,
 	#chat .msg[data-type="mode"] .content,
+	#chat .msg[data-type="mode_channel"] .content,
 	#chat .msg[data-type="nick"] .content,
 	#chat .msg[data-type="kick"] .content,
 	#chat .msg[data-type="topic"] .content,
@@ -230,6 +239,7 @@
 	#chat .msg[data-type="part"] .time,
 	#chat .msg[data-type="quit"] .time,
 	#chat .msg[data-type="mode"] .time,
+	#chat .msg[data-type="mode_channel"] .time,
 	#chat .msg[data-type="nick"] .time,
 	#chat .msg[data-type="kick"] .time,
 	#chat .msg[data-type="topic"] .time,
