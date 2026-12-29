@@ -2,7 +2,7 @@
 
 A Discord-inspired theme for [The Lounge](https://thelounge.chat). It copies the layout and feel only: no Discord logos, artwork or branding.
 
-Needs [Horizon Lounge](https://github.com/fHori/thelounge) with the theme API (version 1).
+Needs [Horizon Lounge](https://github.com/fHori/thelounge) 2027.1.0 or newer.
 
 ## Message display
 
@@ -10,9 +10,11 @@ Desktop uses Discord's **compact** display by default (time in the gutter, name 
 
 To use cozy on desktop too, open Settings → Appearance → Theme options and set **Message display** to **Cozy**. The choice is saved with your other settings and follows you to your other devices when settings sync is on.
 
-## Tracker avatars
+## Avatars
 
-IRC has no profile pictures; without anything else, avatars are circles in each nick's colour with their initials. The theme recommends (but doesn't require) the [thelounge-tracker-avatars](https://github.com/fHori/thelounge-tracker-avatars) package: `thelounge install` mentions it, and Settings shows a note while it isn't installed. With it installed (and allowed to run server code), tracker profile pictures (Seedpool out of the box) show in the member list, cozy messages, DMs and profiles. The package serves its own userscript, made for your Lounge; see its README.
+Avatars people set on IRC show when **Profile metadata** is on under Settings → Experimental. Anyone without a picture gets a circle in their nick's colour with their initials.
+
+The theme recommends (but doesn't require) the [thelounge-tracker-avatars](https://github.com/fHori/thelounge-tracker-avatars) package: `thelounge install` mentions it, and Settings shows a note while it isn't installed. With it installed (and allowed to run server code), tracker profile pictures (Seedpool out of the box) show too, and are used first when someone has both. The package serves its own userscript, made for your Lounge; see its README.
 
 ## Install
 
