@@ -4065,8 +4065,24 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		width: 340px;
 		border-left: 1px solid var(--dc-border-subtle);
 		overflow-y: auto;
-		background: var(--dc-bg-panel);
+		background: var(--dc-bg-lower);
 		scrollbar-width: thin;
+	}
+
+	/* A rounded card inside the panel, as in Discord */
+	#chat .profile-panel .profile-card {
+		box-sizing: border-box;
+		min-height: calc(100% - 14px);
+		margin: 7px;
+		padding-top: 2px;
+		border: 1px solid var(--dc-border-subtle);
+		border-radius: 8px;
+		background: var(--dc-bg-panel);
+	}
+
+	#chat .profile-panel .profile-banner {
+		margin: 0 -14px;
+		border-radius: 5px 5px 0 0;
 	}
 
 	#chat .chat-view[data-type="query"] .chat-content:has(.profile-panel) {
