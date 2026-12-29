@@ -4063,7 +4063,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		display: block;
 		box-sizing: border-box;
 		width: 340px;
-		border-left: 1px solid var(--dc-border-subtle);
+		border-left: 0;
 		overflow-y: auto;
 		background: var(--dc-bg-lower);
 		scrollbar-width: thin;
