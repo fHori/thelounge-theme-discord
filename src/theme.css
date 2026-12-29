@@ -4783,17 +4783,22 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	}
 
 	#viewport .lt::after {
-		top: 22px;
-		right: -2px;
+		content: attr(data-mentions);
+		top: -5px;
+		right: 0;
 		width: auto;
-		min-width: 18px;
-		height: 14px;
-		padding: 0 3px;
+		min-width: 16px;
+		height: 16px;
+		padding: 0 4px;
 		box-sizing: border-box;
 		border: 0;
-		border-radius: 7px;
+		border-radius: 8px;
 		background: var(--dc-m-badge);
 		box-shadow: 0 0 0 2px var(--dc-m-bg);
+		color: #fff;
+		font: 700 12px / 16px var(--dc-font);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
 	}
 
 	#chat .header .title {
