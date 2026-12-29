@@ -3935,9 +3935,34 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	width: 92px;
 	height: 92px;
 	margin: -46px 0 12px -6px;
-	border: 6px solid var(--dc-bg-panel);
+	--dc-ring: var(--dc-bg-panel);
+	border: 6px solid var(--dc-ring);
 	border-radius: 50%;
 	font-size: 0;
+	position: relative;
+}
+
+/* Status on the picture: green here, a yellow moon away, a grey ring offline.
+   data-status is set by core once the profile has loaded */
+#chat .profile-card[data-status] .profile-avatar::after {
+	content: "";
+	position: absolute;
+	left: 54px;
+	top: 54px;
+	width: 28px;
+	height: 28px;
+	box-sizing: border-box;
+	border: 6px solid var(--dc-ring);
+	border-radius: 50%;
+	background: var(--dc-online);
+}
+
+#chat .profile-card[data-status="away"] .profile-avatar::after {
+	background: radial-gradient(circle at 4px 4px, var(--dc-ring) 5.75px, var(--dc-idle) 6.25px);
+}
+
+#chat .profile-card[data-status="offline"] .profile-avatar::after {
+	background: radial-gradient(circle at 8px 8px, var(--dc-ring) 3.75px, var(--dc-offline) 4.25px);
 }
 
 #chat .profile-avatar::before {
@@ -3955,6 +3980,31 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	height: 100%;
 	border-radius: 50%;
 	background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, currentcolor;
+}
+
+/* Their picture is being looked up or loads: a glimmer on it and the banner */
+#chat .profile-card[data-picture="loading"] .profile-banner,
+#chat .profile-card[data-picture="loading"] .profile-avatar::before {
+	content: "";
+	background: linear-gradient(90deg, transparent, rgb(255 255 255 / 14%), transparent) 0 0 / 200% 100% no-repeat, color-mix(in srgb, #fff 7%, var(--dc-bg-popout));
+	animation: dc-glimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes dc-glimmer {
+	from {
+		background-position: 200% 0, 0 0;
+	}
+
+	to {
+		background-position: -100% 0, 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#chat .profile-card[data-picture="loading"] .profile-banner,
+	#chat .profile-card[data-picture="loading"] .profile-avatar::before {
+		animation: none;
+	}
 }
 
 #chat .profile-names {
@@ -4063,11 +4113,52 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	background: var(--dc-mod-hover);
 }
 
+/* An icon at the card's top right, over the banner, like Discord's buttons there */
 #chat .profile-refresh {
-	height: 30px;
-	background: transparent;
-	color: var(--dc-text-muted);
-	font-size: 13px;
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	border-radius: 50%;
+	background: rgb(0 0 0 / 60%);
+	color: #fff;
+	font-size: 0; /* its text stays for screen readers */
+}
+
+#chat .profile-refresh::before {
+	content: "\f2f9";
+	font: normal normal 900 14px/1 "Font Awesome 7 Pro";
+}
+
+#chat .profile-refresh:hover,
+#chat .profile-refresh:focus-visible {
+	background: rgb(0 0 0 / 80%);
+}
+
+#chat .profile-refresh:disabled {
+	opacity: 1;
+}
+
+#chat .profile-refresh:disabled::before {
+	animation: dc-turn 1s linear infinite;
+}
+
+@keyframes dc-turn {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#chat .profile-refresh:disabled::before {
+		animation: none;
+	}
 }
 
 /* --- The bar along the top: the server's icon and name (client.js, desktop) --- */
@@ -5216,7 +5307,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 	#chat .conversation-details .profile-avatar {
 		margin: 8px 0 12px -6px;
-		border-color: var(--dc-m-bg, var(--dc-bg-lower));
+		--dc-ring: var(--dc-m-bg, var(--dc-bg-lower));
 	}
 
 	/* --- Cozy messages: avatar, "name  time" line, text below --- */
@@ -5612,14 +5703,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	padding: 0 16px 16px;
 }
 
-/* The whole card takes the avatar's colour, darker toward the bottom */
-#chat .profile-popout .profile-card[style*="--profile-color"] {
-	--dc-profile-bg: color-mix(in srgb, var(--profile-color) 28%, var(--dc-bg-popout));
-	background: linear-gradient(var(--dc-profile-bg), color-mix(in srgb, var(--profile-color) 12%, var(--dc-bg-lowest)));
-	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--profile-color) 45%, transparent);
-	border-radius: 8px;
-}
-
 #chat .profile-popout .profile-banner {
 	height: 105px;
 	margin: 0 -16px;
@@ -5628,7 +5711,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 #chat .profile-popout .profile-avatar {
 	margin-left: 0;
-	border-color: var(--dc-profile-bg, var(--dc-bg-popout));
+	--dc-ring: var(--dc-bg-popout);
 }
 
 #chat .profile-popout .profile-section {
@@ -5637,10 +5720,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 #chat .profile-popout .profile-actions {
 	margin-top: 12px;
-}
-
-#chat .profile-popout .profile-refresh {
-	display: none;
 }
 
 #chat .profile-popout-message {
