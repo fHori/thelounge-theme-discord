@@ -1653,6 +1653,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	padding: 16px 0 24px;
 }
 
+/* Core shrinks it to make room for its typing strip; here the indicator sits in it */
+#chat-container:has(> .typing-indicator) #chat .messages {
+	padding-bottom: 24px;
+}
+
 #chat .msg {
 	display: block;
 	position: relative;
@@ -5108,6 +5113,12 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	#chat .toggle-content img,
 	#chat .toggle-content video {
 		border-radius: 12px;
+	}
+
+	/* Space between the last message and the message box */
+	#chat .messages,
+	#chat-container:has(> .typing-indicator) #chat .messages {
+		padding-bottom: 30px;
 	}
 
 	/* --- Message box: a pill --- */
