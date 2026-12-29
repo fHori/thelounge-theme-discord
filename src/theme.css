@@ -4147,8 +4147,26 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		--dc-button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Zm-.3-17.2c-2.3 0-4 1.3-4.3 3.3l2.300.5c.2-1 .9-1.6 1.9-1.6s1.700.6 1.7 1.5c0 .8-.4 1.2-1.3 1.8-1.100.7-1.5 1.4-1.5 2.7v.5h2.3v-.3c0-.8.3-1.1 1.2-1.7 1.2-.8 1.8-1.7 1.8-3.1 0-2.2-1.7-3.6-4.1-3.6ZM11.7 15.7a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z'/%3E%3C/svg%3E");
 	}
 
-	/* The bar has them; the user panel's help stays to tell of an update */
+	/* A Lounge update is out */
+	.dc-titlebar-help.notified {
+		position: relative;
+	}
+
+	.dc-titlebar-help.notified::after {
+		content: "";
+		position: absolute;
+		right: 4px;
+		bottom: 4px;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--dc-red);
+		box-shadow: 0 0 0 3px var(--dc-bg-lowest);
+	}
+
+	/* The bar has them. Where it can't tell of an update, the user panel's help does. */
 	body:has(> .dc-titlebar .dc-titlebar-inbox) #chat button.mentions,
+	body:has(> .dc-tells-updates) #footer .tooltipped:has(.help),
 	body:has(> .dc-titlebar) #footer .tooltipped:has(.help:not(.notified)) {
 		display: none;
 	}
@@ -4194,11 +4212,11 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 2 18 18' fill='%23aaaab1'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z'/%3E%3C/svg%3E") center / contain no-repeat;
 	}
 
-	body:has(#sidebar .home.open) .dc-titlebar-home {
+	.dc-titlebar.dc-home-open .dc-titlebar-home {
 		display: flex;
 	}
 
-	body:has(#sidebar .home.open) :is(.dc-titlebar-icon, .dc-titlebar-name) {
+	.dc-titlebar.dc-home-open :is(.dc-titlebar-icon, .dc-titlebar-name) {
 		display: none;
 	}
 }
