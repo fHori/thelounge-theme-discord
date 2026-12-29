@@ -182,9 +182,10 @@ textarea.input {
 	font-family: var(--dc-font-code);
 }
 
-a,
-#chat a,
-.window a {
+/* Links drawn as buttons keep the button's colour; :where() adds no specificity */
+a:where(:not(.btn)),
+#chat a:where(:not(.btn)),
+.window a:where(:not(.btn)) {
 	color: var(--dc-text-link);
 }
 
