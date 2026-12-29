@@ -125,8 +125,8 @@ export default function setup(api) {
 	});
 
 	// Along the top on desktop: the server's icon and name, or "Direct Messages"
-	// with Home open, and on the right the mentions (Discord's inbox) and help. The
-	// stylesheet picks which name, and hides the bar on phones.
+	// with Home open, and on the right the mentions (Discord's inbox) and help.
+	// The stylesheet hides it on phones.
 	const titlebar = document.createElement("div");
 	titlebar.className = "dc-titlebar";
 	titlebar.style.display = "none";
@@ -160,6 +160,34 @@ export default function setup(api) {
 
 	titlebar.append(titlebarButtons);
 	document.body.append(titlebar);
+
+	// 2027.1.0-rc.1 has no homeOpen: a direct message being open is close to it
+	const homeOpen = () => view.homeOpen ?? view.last?.channel.type === "query";
+
+	watch(
+		homeOpen,
+		(open) => {
+			titlebar.classList.toggle("dc-home-open", open);
+		},
+		{immediate: true}
+	);
+
+	// Without updateAvailable (rc.1), the user panel's help button tells of updates
+	if ("updateAvailable" in view) {
+		const help = titlebarButtons.querySelector(".dc-titlebar-help");
+		titlebar.classList.add("dc-tells-updates");
+
+		watch(
+			() => view.updateAvailable,
+			(available) => {
+				const label = available ? "Help (update available)" : "Help";
+				help.classList.toggle("notified", available);
+				help.title = label;
+				help.setAttribute("aria-label", label);
+			},
+			{immediate: true}
+		);
+	}
 
 	watch(
 		() => [currentNetwork()?.uuid ?? "", currentNetwork()?.name ?? ""],
