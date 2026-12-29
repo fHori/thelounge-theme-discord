@@ -2603,7 +2603,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	white-space: nowrap;
 }
 
-/* Avatar: a 32px circle in the nick's colour, with the status dot cut into its corner */
+/* Avatar: a 32px circle in the nick's colour, with the status dot in a notch at its corner.
+   The mask makes the shape (the dot, plus the circle without the notch): a border-radius would clip the dot. */
 #chat .userlist .user::before {
 	/* initials when there's no picture (--tl-initials, from core); an avatar clears them */
 	content: var(--tl-initials, "");
@@ -2620,9 +2621,12 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	width: 32px;
 	height: 32px;
 	margin-right: 12px;
-	border-radius: 50%;
+	mask:
+		radial-gradient(circle at 27px 27px, #000 4.5px, transparent 5px) add,
+		radial-gradient(circle at 27px 27px, transparent 7.75px, #000 8.25px) intersect,
+		radial-gradient(circle at 16px 16px, #000 15.5px, transparent 16px);
 	background:
-		radial-gradient(circle at 25px 25px, var(--dc-online) 0 4.5px, var(--dc-bg-lower) 5px 7px, transparent 7.5px),
+		radial-gradient(circle at 27px 27px, var(--dc-online) 6px, transparent 6.5px),
 		var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat,
 		currentcolor;
 }
@@ -2637,13 +2641,9 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	line-height: 20px;
 }
 
-#chat .userlist .user.away {
-	opacity: 0.45;
-}
-
 #chat .userlist .user.away::before {
 	background:
-		radial-gradient(circle at 25px 25px, var(--dc-idle) 0 4.5px, var(--dc-bg-lower) 5px 7px, transparent 7.5px),
+		radial-gradient(circle at 27px 27px, var(--dc-idle) 6px, transparent 6.5px),
 		var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat,
 		currentcolor;
 }
@@ -4783,17 +4783,22 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	}
 
 	#viewport .lt::after {
-		top: 22px;
-		right: -2px;
+		content: attr(data-mentions);
+		top: -5px;
+		right: 0;
 		width: auto;
-		min-width: 18px;
-		height: 14px;
-		padding: 0 3px;
+		min-width: 16px;
+		height: 16px;
+		padding: 0 4px;
 		box-sizing: border-box;
 		border: 0;
-		border-radius: 7px;
+		border-radius: 8px;
 		background: var(--dc-m-badge);
 		box-shadow: 0 0 0 2px var(--dc-m-bg);
+		color: #fff;
+		font: 700 12px / 16px var(--dc-font);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
 	}
 
 	#chat .header .title {

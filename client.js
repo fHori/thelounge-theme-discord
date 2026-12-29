@@ -10,13 +10,12 @@
 
 export default function setup(api) {
 	if (api.version !== 1) {
-		console.warn("Discord theme: unsupported theme API version", api.version);
+		console.warn("Discord theme: needs theme API version 1, this is", api.version);
 		return;
 	}
 
 	const {h, computed, defineComponent, onMounted, onBeforeUnmount, reactive, ref, watch} = api.vue;
-	const {store, actions, view} = api;
-	const networks = () => view?.networks ?? store.state.networks;
+	const {actions, view} = api;
 
 	const iconButton = (className, label, onClick, extra = {}) =>
 		h("button", {
@@ -29,16 +28,7 @@ export default function setup(api) {
 		});
 
 	// The network being looked at, or the one looked at last
-	const currentNetwork = () => {
-		if (view) {
-			const id = view.active?.networkId ?? view.lastNetworkId;
-			return view.networks.find((network) => network.uuid === id) ?? view.networks[0];
-		}
-
-		return (
-			store.state.activeChannel?.network ?? store.state.lastActiveChannel?.network ?? networks()[0]
-		);
-	};
+	const currentNetwork = () => view.last?.network ?? view.networks[0];
 
 	// The channel list's width, dragged from its right edge (desktop); kept in
 	// this browser. Double-click puts it back.
@@ -163,25 +153,23 @@ export default function setup(api) {
 			name: "DiscordServerHeaderButtons",
 			props: {network: {type: Object, required: true}},
 			setup(props) {
-				const lobby = computed(() => props.network.channels[0]);
 				return () => [
 					iconButton(
 						"network-lobby-open",
 						`Server messages of ${props.network.name}`,
-						() => actions.switchToChannel(lobby.value),
+						() => actions.openChannel(props.network.lobby.id),
 						{
 							class: [
 								"network-lobby-open",
 								{
 									active:
-										(view ? view.active?.channel.id : store.state.activeChannel?.channel.id) ===
-										lobby.value?.id,
+										view.active?.channel.id === props.network.lobby.id,
 								},
 							],
 						}
 					),
 					iconButton("network-browse", `Browse channels on ${props.network.name}`, () =>
-						actions.browseChannels(props.network)
+						actions.browseChannels(props.network.uuid)
 					),
 				];
 			},
@@ -201,7 +189,7 @@ export default function setup(api) {
 						return null;
 					}
 
-					const connected = network.connected ?? network.status.connected;
+					const connected = network.connected;
 
 					return h(
 						"div",
@@ -211,11 +199,10 @@ export default function setup(api) {
 							title: `${network.nick} on ${network.name}`,
 						},
 						[
-							// data-network: avatar packages show your own avatar on it
 							h("span", {
 								class: "user footer-avatar",
 								"data-name": network.nick,
-								"data-network": network.uuid,
+								style: api.avatars.style(network.uuid, network.nick),
 								"aria-hidden": "true",
 							}),
 							h("span", {class: "footer-names"}, [
@@ -243,8 +230,6 @@ export default function setup(api) {
 				channel: {type: Object, required: true},
 			},
 			setup(props) {
-				const online = computed(() => props.channel.users.filter((u) => !u.away).length);
-
 				return () =>
 					props.channel.type === "channel"
 						? h(
@@ -252,10 +237,10 @@ export default function setup(api) {
 								{
 									type: "button",
 									class: "title-online",
-									"aria-label": `${online.value} online, show the member list`,
+									"aria-label": `${props.channel.onlineCount} online, show the member list`,
 									onClick: actions.toggleUserlist,
 								},
-								`${online.value} online`
+								`${props.channel.onlineCount} online`
 							)
 						: null;
 			},
@@ -312,7 +297,7 @@ export default function setup(api) {
 
 	// Profile popout: a left-click on a name shows who they are next to it,
 	// tinted with their avatar's colour; right-click still opens the menu
-	if (api.hooks && api.profiles && api.components?.ProfileCard) {
+	{
 		const popout = reactive({nick: null, channelId: null, anchor: null});
 		const close = () => Object.assign(popout, {nick: null, channelId: null, anchor: null});
 
@@ -425,7 +410,7 @@ export default function setup(api) {
 
 					const send = (e) => {
 						e.preventDefault();
-						actions.openConversation(props.network, popout.nick, text.value);
+						actions.openConversation(props.network.uuid, popout.nick, text.value);
 						close();
 					};
 
@@ -454,7 +439,7 @@ export default function setup(api) {
 								),
 								h(
 									api.components.ProfileCard,
-									{network: props.network, channel: props.channel, nick},
+									{channel: props.channel, nick},
 									() =>
 										h("form", {class: "profile-popout-message", onSubmit: send}, [
 											h("input", {
@@ -480,7 +465,7 @@ export default function setup(api) {
 	// the theme's storage ("icon:<uuid>"); with the Site icons option, networks
 	// without one show their website's icon ("siteicon:<uuid>") when available.
 	// Images are cropped to a 128px square here, so they stay small.
-	if (api.storage && api.networks && api.networkPages) {
+	{
 		const iconSize = 128;
 		const siteOption = "data-theme-server-site-icons";
 		const siteIconsOn = () => document.documentElement.getAttribute(siteOption) === "true";
@@ -566,7 +551,7 @@ export default function setup(api) {
 				return;
 			}
 
-			for (const network of networks()) {
+			for (const network of view.networks) {
 				const key = `siteicon:${network.uuid}`;
 
 				if (asked.has(network.uuid) || api.storage.get(key) || iconFor(network.uuid).own) {
@@ -574,7 +559,7 @@ export default function setup(api) {
 				}
 
 				asked.add(network.uuid);
-				api.networks.favicon(network).then(async (dataUrl) => {
+				api.networks.favicon(network.uuid).then(async (dataUrl) => {
 					const square = dataUrl ? await squareImage(dataUrl, "contain") : null;
 					// A lookup can be temporarily unavailable. Retry on a later page load.
 					if (square) {
@@ -594,18 +579,16 @@ export default function setup(api) {
 			() => {
 				let css = "";
 
-				for (const {uuid} of networks()) {
+				for (const {uuid} of view.networks) {
 					const {own, site} = iconFor(uuid);
 					const url = own || site;
 
 					if (url) {
 						const id = CSS.escape(uuid);
-						const at = view
-							? `[data-theme-network-lobby="${id}"]`
-							: `#network-${id} .channel-list-item[data-type="lobby"]`;
+						const at = `[data-theme-network-lobby="${id}"]`;
 						const scope = own ? "" : `html[${siteOption}="true"] `;
-						const icon = view ? "[data-theme-lobby-icon]" : ".lobby-wrap";
-						const label = view ? "[data-theme-lobby-name]" : ".name";
+						const icon = "[data-theme-lobby-icon]";
+						const label = "[data-theme-lobby-name]";
 						css += `${scope}${at} ${icon}{background-image:${cssUrl(url)}}${scope}${at} ${label}{visibility:hidden}\n`;
 					}
 				}
@@ -621,7 +604,7 @@ export default function setup(api) {
 
 		watch(
 			() =>
-				networks()
+				view.networks
 					.map(({uuid}) => uuid)
 					.join(" "),
 			fetchSiteIcons

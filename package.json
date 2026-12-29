@@ -30,6 +30,7 @@
       "line": "#2a2a2f",
       "accent": "#5966f3"
     },
+    "drawsAvatars": true,
     "customColors": [
       "accent",
       "window",
