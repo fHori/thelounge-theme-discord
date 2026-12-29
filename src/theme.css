@@ -86,6 +86,7 @@
 	--dc-sidebar: var(--dc-sidebar-user, 303px);
 	--dc-members: 264px;
 	--dc-header: 49px;
+	--dc-titlebar: 0px;   /* the bar along the top, desktop only */
 
 	/* The rest of The Lounge's theme variables */
 	--body-bg-color: var(--sidebar-bg-color);
@@ -3049,7 +3050,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
    mode) the form takes it all. */
 @media (width > 768px) {
 	#connect {
-		inset: 0 0 0 var(--dc-rail);
+		inset: var(--dc-titlebar) 0 0 var(--dc-rail);
 		z-index: 2; /* under the user panel */
 		grid-template-columns: var(--dc-sidebar) minmax(0, 1fr);
 		padding: 0;
@@ -3432,7 +3433,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		width: 214px;
 		min-width: 0;
 		height: 32px !important;
-		margin: 0 8px 0 0;
+		/* Ends 7px from the window's edge, in line with the profile card */
+		margin: 0 -1px 0 0;
 		padding: 0 32px 0 8px;
 		border: 1px solid var(--dc-border-subtle);
 		border-radius: 8px;
@@ -3500,7 +3502,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#chat form.message-search .search-suggestions,
 	#chat form.message-search .search-calendar {
 		top: calc(100% + 8px);
-		right: 8px;
+		right: -1px;
 		left: auto;
 	}
 
@@ -3513,16 +3515,16 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		display: none;
 	}
 
-	/* With the member list (or a DM's profile) open, the box spans its column,
-	   starting just past its edge, so the icons end at the line, as in Discord.
-	   26px: the header's right padding and the box's margin, and 8px past the line. */
+	/* With the member list open, the box spans its column, starting just past its
+	   edge, so the icons end at the line, as in Discord. 17px: the 7px beside the
+	   box, and 10px past the line. */
 	#viewport.userlist-open #chat .chat-view[data-type="channel"] form.message-search .input-wrapper .search-box,
 	#chat .chat-view[data-type="channel"]:has(.userlist) form.message-search .input-wrapper .search-box:focus-within {
-		width: calc(var(--dc-members) - 26px);
+		width: calc(var(--dc-members) - 17px);
 	}
 
-	#chat .chat-view[data-type="query"]:has(.profile-panel) form.message-search .input-wrapper .search-box {
-		width: calc(340px - 26px);
+	#chat .chat-view[data-type="query"] form.message-search .input-wrapper .search-box:not(:focus-within) {
+		width: 244px;
 	}
 }
 
@@ -3635,7 +3637,7 @@ form.message-search .search-suggestion-hint {
 @media (width > 768px) {
 	#viewport.userlist-open #chat .chat-view[data-type="channel"] .userlist {
 		position: fixed;
-		top: var(--dc-header);
+		top: calc(var(--dc-titlebar) + var(--dc-header));
 		right: 0;
 		bottom: 0;
 		z-index: 2;
@@ -3710,6 +3712,38 @@ form.message-search .search-suggestion-hint {
 
 html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	display: none;
+}
+
+/* Desktop: Discord's sizes, about 17px drawn (the icons have their own margins)
+   and 40px apart. Phones keep the larger ones. */
+@media (width > 768px) {
+	#form {
+		padding-right: 12px;
+	}
+
+	#form #upload::before {
+		width: 22px;
+		height: 22px;
+	}
+
+	#form #gif::before {
+		width: 20px;
+		height: 20px;
+	}
+
+	#form #emoji::before {
+		width: 18px;
+		height: 18px;
+	}
+
+	#form #emoji,
+	#form #submit {
+		margin-left: 8px;
+	}
+
+	#footer .settings::before {
+		font-size: 18px;
+	}
 }
 
 /* The GIF / emoji picker */
@@ -4028,6 +4062,187 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	font-size: 13px;
 }
 
+/* --- The bar along the top: the server's icon and name (client.js, desktop) --- */
+
+@media (width > 768px) {
+	body:has(> .dc-titlebar) {
+		--dc-titlebar: 32px;
+		box-sizing: border-box;
+		padding-top: var(--dc-titlebar);
+	}
+
+	/* Core places it from the top of the window */
+	body:has(> .dc-titlebar) .mentions-popup {
+		margin-top: var(--dc-titlebar);
+	}
+
+	.dc-titlebar {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 3;
+		display: flex !important;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		height: var(--dc-titlebar);
+		padding: 0 16px;
+		box-sizing: border-box;
+		background: var(--dc-bg-lowest);
+		color: var(--dc-text-strong);
+		font: 500 14px/20px var(--dc-font);
+		pointer-events: none;
+	}
+
+	/* The line under it starts after the rail, following the channel list's corner */
+	.dc-titlebar::after {
+		content: "";
+		position: absolute;
+		left: var(--dc-rail);
+		right: 0;
+		top: 100%;
+		height: 8px;
+		border-top: 1px solid var(--dc-border-subtle);
+		border-top-left-radius: 8px;
+	}
+
+	body:not(:has(#viewport.menu-open)) .dc-titlebar::after {
+		left: 0;
+		border-radius: 0;
+	}
+
+	.dc-titlebar-buttons {
+		position: absolute;
+		top: 0;
+		right: 6px;
+		display: flex;
+		gap: 4px;
+		pointer-events: auto;
+	}
+
+	.dc-titlebar-buttons button {
+		width: 32px;
+		height: 32px;
+		color: var(--dc-text-muted);
+	}
+
+	.dc-titlebar-buttons button:hover {
+		color: var(--dc-text-strong);
+	}
+
+	.dc-titlebar-buttons button::before {
+		content: "";
+		display: block;
+		width: 18px;
+		height: 18px;
+		margin: auto;
+		background: currentcolor;
+		mask: var(--dc-button-icon) center / contain no-repeat;
+	}
+
+	.dc-titlebar-inbox {
+		--dc-button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M5 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3H5Zm-.5 3.5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1V14h-3.6a1 1 0 0 0-.9.6 2.8 2.8 0 0 1-5.9 0 1 1 0 0 0-1-.6H4.5V5.5Z'/%3E%3C/svg%3E");
+	}
+
+	.dc-titlebar-help {
+		--dc-button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Zm-.3-17.2c-2.3 0-4 1.3-4.3 3.3l2.300.5c.2-1 .9-1.6 1.9-1.6s1.700.6 1.7 1.5c0 .8-.4 1.2-1.3 1.8-1.100.7-1.5 1.4-1.5 2.7v.5h2.3v-.3c0-.8.3-1.1 1.2-1.7 1.2-.8 1.8-1.7 1.8-3.1 0-2.2-1.7-3.6-4.1-3.6ZM11.7 15.7a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z'/%3E%3C/svg%3E");
+	}
+
+	/* The bar has them; the user panel's help stays to tell of an update */
+	body:has(> .dc-titlebar .dc-titlebar-inbox) #chat button.mentions,
+	body:has(> .dc-titlebar) #footer .tooltipped:has(.help:not(.notified)) {
+		display: none;
+	}
+
+	body:has(> .dc-titlebar .dc-titlebar-inbox) .mentions-popup {
+		top: 4px;
+		right: 7px;
+	}
+
+	.dc-titlebar-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* The initial, until its network has an icon (client.js) */
+	.dc-titlebar-icon {
+		flex: none;
+		width: 16px;
+		height: 16px;
+		border-radius: 4px;
+		background: var(--dc-bg-lower) center / cover no-repeat;
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 16px;
+		text-align: center;
+	}
+
+	.dc-titlebar-icon:empty {
+		display: none;
+	}
+
+	.dc-titlebar-home {
+		display: none;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.dc-titlebar-home::before {
+		content: "";
+		width: 16px;
+		height: 16px;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 2 18 18' fill='%23aaaab1'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+
+	body:has(#sidebar .home.open) .dc-titlebar-home {
+		display: flex;
+	}
+
+	body:has(#sidebar .home.open) :is(.dc-titlebar-icon, .dc-titlebar-name) {
+		display: none;
+	}
+}
+
+/* Desktop: the person's avatar before their name in a DM's header, and the find
+   button in the header row, as in Discord */
+@media (width > 768px) {
+	/* The channel list is open already; closed, its button has to stay */
+	#viewport.menu-open #chat .chat-view[data-type="query"] .header .lt {
+		display: none;
+	}
+
+	#chat .chat-view[data-type="query"] .header::before {
+		content: var(--tl-initials, "");
+		order: 2;
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		margin-right: 8px;
+		border-radius: 50%;
+		background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-bg-input);
+		color: var(--dc-text-strong);
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	#sidebar .home.open .home-dms:has(.quick-switcher-open) {
+		top: var(--dc-header);
+	}
+
+	#sidebar .home-dms:has(.quick-switcher-open) .home-dms-header {
+		font-size: 0;
+	}
+
+	#sidebar .home.open .quick-switcher-open {
+		top: 8px;
+		height: 32px;
+	}
+}
+
 /* Desktop: the panel on the right of a DM, opened with the profile button in the header */
 @media (width > 768px) {
 	#chat .chat-view[data-type="query"] .header .profile-toggle {
@@ -4056,17 +4271,33 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 	#chat .chat-view[data-type="query"] .profile-panel {
 		position: fixed;
-		top: var(--dc-header);
+		top: calc(var(--dc-titlebar) + var(--dc-header));
 		right: 0;
 		bottom: 0;
 		z-index: 2;
 		display: block;
 		box-sizing: border-box;
 		width: 340px;
-		border-left: 1px solid var(--dc-border-subtle);
+		border-left: 0;
 		overflow-y: auto;
-		background: var(--dc-bg-panel);
+		background: var(--dc-bg-lower);
 		scrollbar-width: thin;
+	}
+
+	/* A rounded card inside the panel, as in Discord */
+	#chat .profile-panel .profile-card {
+		box-sizing: border-box;
+		min-height: calc(100% - 14px);
+		margin: 7px;
+		padding-top: 2px;
+		border: 1px solid var(--dc-border-subtle);
+		border-radius: 8px;
+		background: var(--dc-bg-panel);
+	}
+
+	#chat .profile-panel .profile-banner {
+		margin: 0 -14px;
+		border-radius: 5px 5px 0 0;
 	}
 
 	#chat .chat-view[data-type="query"] .chat-content:has(.profile-panel) {

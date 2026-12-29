@@ -4,8 +4,8 @@
  * The bits of Discord's layout that aren't just styling, added to core's slots:
  * the + and compass buttons on the server rail, server messages and channel
  * browser buttons by the server name, who you are in the user panel, "N online"
- * under a channel's name, the close button of the settings modal, and the
- * profile popout when a name is clicked.
+ * under a channel's name, the close button of the settings modal, the bar with
+ * the server's name along the top, and the profile popout when a name is clicked.
  */
 
 export default function setup(api) {
@@ -123,6 +123,54 @@ export default function setup(api) {
 				});
 		},
 	});
+
+	// Along the top on desktop: the server's icon and name, or "Direct Messages"
+	// with Home open, and on the right the mentions (Discord's inbox) and help. The
+	// stylesheet picks which name, and hides the bar on phones.
+	const titlebar = document.createElement("div");
+	titlebar.className = "dc-titlebar";
+	titlebar.style.display = "none";
+
+	for (const name of ["home", "icon", "name"]) {
+		const part = document.createElement("span");
+		part.className = `dc-titlebar-${name}`;
+		part.setAttribute("aria-hidden", "true");
+		titlebar.append(part);
+	}
+
+	const [homeLabel, networkIcon, networkName] = titlebar.children;
+	homeLabel.textContent = "Direct Messages";
+
+	const titlebarButtons = document.createElement("div");
+	titlebarButtons.className = "dc-titlebar-buttons";
+
+	for (const [name, label, onClick] of [
+		// Newer than the first theme API release: without it, @ stays in the header
+		actions.toggleMentions && ["inbox", "Recent mentions", () => actions.toggleMentions()],
+		["help", "Help", () => actions.navigate("Help")],
+	].filter(Boolean)) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = `dc-titlebar-${name}`;
+		button.title = label;
+		button.setAttribute("aria-label", label);
+		button.addEventListener("click", onClick);
+		titlebarButtons.append(button);
+	}
+
+	titlebar.append(titlebarButtons);
+	document.body.append(titlebar);
+
+	watch(
+		() => [currentNetwork()?.uuid ?? "", currentNetwork()?.name ?? ""],
+		([uuid, name]) => {
+			titlebar.dataset.network = uuid;
+			// The initial, as on the rail, for a network without an icon
+			networkIcon.textContent = ([...name.trim()][0] ?? "").toUpperCase();
+			networkName.textContent = name;
+		},
+		{immediate: true}
+	);
 
 	// Server rail: add a network, discover channels
 	api.slots.register(
@@ -590,6 +638,7 @@ export default function setup(api) {
 						const icon = "[data-theme-lobby-icon]";
 						const label = "[data-theme-lobby-name]";
 						css += `${scope}${at} ${icon}{background-image:${cssUrl(url)}}${scope}${at} ${label}{visibility:hidden}\n`;
+						css += `${scope}.dc-titlebar[data-network="${id}"] .dc-titlebar-icon{background-image:${cssUrl(url)};font-size:0}\n`;
 					}
 				}
 
