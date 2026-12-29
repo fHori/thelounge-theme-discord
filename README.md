@@ -2,26 +2,13 @@
 
 A Discord-inspired theme for [The Lounge](https://thelounge.chat). It copies the layout and feel only: no Discord logos, artwork or branding.
 
-**Status:** early work in progress.
-
-## Plan
-
-- `src/theme.css`: a CSS-only theme (colours, layout, spacing) that works by itself.
-- `client.js`: the theme's client module (see "Client module and features" below).
+Needs [Horizon Lounge](https://github.com/fHori/thelounge) with the theme API (version 1).
 
 ## Message display
 
 Desktop uses Discord's **compact** display by default (time in the gutter, name and text on one line), which suits IRC. Phones always use the **cozy** display, like Discord's app.
 
 To use cozy on desktop too, open Settings → Appearance → Theme options and set **Message display** to **Cozy**. The choice is saved with your other settings and follows you to your other devices when settings sync is on.
-
-On a Lounge without theme options, put this as the first line of Settings → Appearance → Custom stylesheet instead:
-
-```css
-@import url("packages/thelounge-theme-discord/cozy.css");
-```
-
-IRC has no profile pictures, so avatars are circles in each nick's colour.
 
 ## Tracker avatars
 
@@ -30,10 +17,14 @@ IRC has no profile pictures; without anything else, avatars are circles in each 
 ## Install
 
 ```bash
-thelounge install file:/path/to/thelounge-theme-discord
+thelounge install github:fHori/thelounge-theme-discord
 ```
 
-GitHub installs (`github:fHori/thelounge-theme-discord#vX.Y.Z`) will work once the fork's installer supports them.
+From a folder:
+
+```bash
+thelounge install file:/path/to/thelounge-theme-discord
+```
 
 ## Client module and features
 
