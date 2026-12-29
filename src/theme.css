@@ -4084,13 +4084,21 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		white-space: nowrap;
 	}
 
-	/* No width until its network has an icon (client.js) */
+	/* The initial, until its network has an icon (client.js) */
 	.dc-titlebar-icon {
 		flex: none;
-		width: 0;
+		width: 16px;
 		height: 16px;
 		border-radius: 4px;
-		background: var(--dc-icon, none) center / cover no-repeat;
+		background: var(--dc-bg-lower) center / cover no-repeat;
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 16px;
+		text-align: center;
+	}
+
+	.dc-titlebar-icon:empty {
+		display: none;
 	}
 
 	.dc-titlebar-home {

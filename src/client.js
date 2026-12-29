@@ -144,6 +144,8 @@ export default function setup(api) {
 		() => [currentNetwork()?.uuid ?? "", currentNetwork()?.name ?? ""],
 		([uuid, name]) => {
 			titlebar.dataset.network = uuid;
+			// The initial, as on the rail, for a network without an icon
+			titlebar.children[1].textContent = ([...name.trim()][0] ?? "").toUpperCase();
 			titlebar.lastChild.textContent = name;
 		},
 		{immediate: true}
@@ -615,7 +617,7 @@ export default function setup(api) {
 						const icon = "[data-theme-lobby-icon]";
 						const label = "[data-theme-lobby-name]";
 						css += `${scope}${at} ${icon}{background-image:${cssUrl(url)}}${scope}${at} ${label}{visibility:hidden}\n`;
-						css += `${scope}.dc-titlebar[data-network="${id}"] .dc-titlebar-icon{--dc-icon:${cssUrl(url)};width:16px}\n`;
+						css += `${scope}.dc-titlebar[data-network="${id}"] .dc-titlebar-icon{background-image:${cssUrl(url)};font-size:0}\n`;
 					}
 				}
 
