@@ -70,7 +70,7 @@
 	--dc-red: #d22d39;
 	--dc-danger: hsl(358 68% 55%);
 	--dc-online: hsl(142 44% 43%);
-	--dc-idle: hsl(38 100% 72%);
+	--dc-idle: hsl(39 100% 65%);
 	--dc-dnd: hsl(358 69% 56%);
 	--dc-offline: hsl(232 4% 63%);
 	--dc-scroll-thumb: hsl(234 5% 39%);
@@ -804,8 +804,9 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	background-color: var(--dc-online);
 }
 
+/* Away: Discord's moon, the dot with a bite out of its top left */
 #sidebar .channel-list-item[data-type="query"] > .status-icon > .status-away::after {
-	background-color: var(--dc-idle);
+	background: radial-gradient(circle at 2.5px 2.5px, var(--body-bg-color) 3.5px, var(--dc-idle) 4px);
 }
 
 /* Offline: Discord's hollow grey ring */
@@ -2652,7 +2653,13 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	line-height: 20px;
 }
 
+/* Away: the dot is a moon, with a bite out of its top left */
 #chat .userlist .user.away::before {
+	mask:
+		radial-gradient(circle at 24.5px 24.5px, transparent 3.25px, #000 3.75px) intersect,
+		radial-gradient(circle at 27px 27px, #000 4.5px, transparent 5px) add,
+		radial-gradient(circle at 27px 27px, transparent 7.75px, #000 8.25px) intersect,
+		radial-gradient(circle at 16px 16px, #000 15.5px, transparent 16px);
 	background:
 		radial-gradient(circle at 27px 27px, var(--dc-idle) 6px, transparent 6.5px),
 		var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat,
@@ -4539,7 +4546,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	position: relative;
 }
 
-/* Status dot over the avatar's edge: green here, yellow away */
+/* Status dot over the avatar's edge: green here, a yellow moon away */
 #chat .details-member-avatar::after {
 	content: "";
 	position: absolute;
@@ -4554,7 +4561,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 }
 
 #chat .details-member.away .details-member-avatar::after {
-	background: var(--dc-idle);
+	background: radial-gradient(circle at 3px 3px, var(--dc-bg-panel) 4.25px, var(--dc-idle) 4.75px);
 }
 
 #chat .details-member-names {
