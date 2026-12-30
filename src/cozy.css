@@ -101,9 +101,10 @@
 
 	#chat .msg.previous-source .time {
 		position: absolute;
+		grid-area: auto; /* or left and top count from the second column */
 		left: 0;
 		top: 2px;
-		width: 64px;
+		width: 56px;
 		text-align: right;
 		font-size: 11px;
 		line-height: 22px;
