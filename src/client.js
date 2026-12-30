@@ -231,12 +231,26 @@ export default function setup(api) {
 			name: "DiscordServerHeaderButtons",
 			props: {network: {type: Object, required: true}},
 			setup(props) {
+				const lobbyButton = ref(null);
+
+				// Core hides a collapsed network's channels, and the rail has no arrow to show
+				// them again. Its button is there once the network has channels.
+				const expand = () =>
+					lobbyButton.value
+						?.closest(".network.collapsed")
+						?.querySelector("button.collapse-network")
+						?.click();
+
+				onMounted(expand);
+				watch(() => props.network.channels.length, expand, {flush: "post"});
+
 				return () => [
 					iconButton(
 						"network-lobby-open",
 						`Server messages of ${props.network.name}`,
 						() => actions.openChannel(props.network.lobby.id),
 						{
+							ref: lobbyButton,
 							class: [
 								"network-lobby-open",
 								{
