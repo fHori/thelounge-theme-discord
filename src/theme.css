@@ -3007,8 +3007,9 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		scrollbar-color: var(--dc-scroll-thumb) transparent;
 	}
 
-	/* Discord's scrollbars: an 8px thumb, 4px from the edge (as in the chat). The menu's
-	   takes the place of its padding, so nothing moves when it shows. */
+	/* Discord's scrollbars: 8px wide and 4px from the edge on the page, 4px wide and 6px from
+	   the edge in the menu. The menu's takes the place of its padding, so nothing moves when
+	   it shows. */
 	@supports selector(::-webkit-scrollbar) {
 		.settings-shell > .settings-nav:is(#settings *, #help *, #connect *),
 		.settings-shell > .settings-nav:is(#settings *, #help *, #connect *):hover {
@@ -3035,10 +3036,19 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 			display: none;
 		}
 
-		.settings-shell > :is(.settings-nav, .settings-page)::-webkit-scrollbar-thumb {
+		.settings-shell > .settings-page::-webkit-scrollbar-thumb {
 			min-height: 40px;
-			border: 4px solid transparent;
-			border-radius: 8px;
+			border: solid transparent;
+			border-width: 4px 5px 4px 3px; /* the window's edge line covers the last pixel */
+			border-radius: 7px 9px 9px 7px / 8px;
+			background: hsl(234 5% 42%) padding-box;
+		}
+
+		.settings-shell > .settings-nav::-webkit-scrollbar-thumb {
+			min-height: 40px;
+			border: solid transparent;
+			border-width: 4px 6px;
+			border-radius: 8px / 6px;
 			background: var(--dc-scroll-thumb) padding-box;
 		}
 
