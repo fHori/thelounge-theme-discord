@@ -29,12 +29,7 @@
     },
     "drawsAvatars": true,
     "customColors": [
-      "accent",
-      "window",
-      "sidebar",
-      "surface",
-      "text",
-      "muted"
+      "accent"
     ],
     "coreSettings": {
       "compactSidebar": false,
@@ -55,6 +50,7 @@
         "install": "thelounge install github:fHori/thelounge-tracker-avatars"
       }
     ],
+    "settingsPage": true,
     "options": {
       "look": {
         "type": "select",
