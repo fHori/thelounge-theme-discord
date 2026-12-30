@@ -121,64 +121,37 @@
 	}
 
 	/* Status lines and /me stay single compact lines */
-	#chat .msg[data-type="join"],
-	#chat .msg[data-type="part"],
-	#chat .msg[data-type="quit"],
-	#chat .msg[data-type="mode"],
-	#chat .msg[data-type="mode_channel"],
-	#chat .msg[data-type="nick"],
-	#chat .msg[data-type="kick"],
-	#chat .msg[data-type="topic"],
-	#chat .msg[data-type="condensed"],
-	#chat .msg[data-type="action"] {
-		display: block;
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) {
+		display: flex;
 		margin-top: 4px;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0;
+		position: relative;
 	}
 
-	#chat .msg[data-type="join"] .time,
-	#chat .msg[data-type="part"] .time,
-	#chat .msg[data-type="quit"] .time,
-	#chat .msg[data-type="mode"] .time,
-	#chat .msg[data-type="mode_channel"] .time,
-	#chat .msg[data-type="nick"] .time,
-	#chat .msg[data-type="kick"] .time,
-	#chat .msg[data-type="topic"] .time,
-	#chat .msg[data-type="condensed"] .time,
-	#chat .msg[data-type="action"] .time {
-		position: absolute;
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .time {
+		position: static;
 		left: 0;
 		top: 2px;
-		width: 64px;
-		text-align: right;
-		font-size: 11px;
+		width: auto;
+		text-align: left;
+		font-size: 12px;
 		line-height: 22px;
 		visibility: hidden;
+		order: 2;
+		margin-left: 8px;
+		color: var(--dc-text-muted);
 	}
 
-	#chat .msg[data-type="join"]:hover .time,
-	#chat .msg[data-type="part"]:hover .time,
-	#chat .msg[data-type="quit"]:hover .time,
-	#chat .msg[data-type="mode"]:hover .time,
-	#chat .msg[data-type="mode_channel"]:hover .time,
-	#chat .msg[data-type="nick"]:hover .time,
-	#chat .msg[data-type="kick"]:hover .time,
-	#chat .msg[data-type="topic"]:hover .time,
-	#chat .msg[data-type="condensed"]:hover .time,
-	#chat .msg[data-type="action"]:hover .time {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]):hover .time {
 		visibility: visible;
 	}
 
-	#chat .msg[data-type="join"] .content,
-	#chat .msg[data-type="part"] .content,
-	#chat .msg[data-type="quit"] .content,
-	#chat .msg[data-type="mode"] .content,
-	#chat .msg[data-type="mode_channel"] .content,
-	#chat .msg[data-type="nick"] .content,
-	#chat .msg[data-type="kick"] .content,
-	#chat .msg[data-type="topic"] .content,
-	#chat .msg[data-type="condensed"] .content,
-	#chat .msg[data-type="action"] .content {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .content {
 		display: inline;
+		order: 1;
+		min-width: 0;
 	}
 
 	#chat .msg[data-type="action"] .from .user::before {
@@ -187,71 +160,13 @@
 
 	/* Status lines and /me like Discord's system messages: the icon sits in the avatar column,
 	   the time shows after the text on hover */
-	#chat .msg[data-type="join"],
-	#chat .msg[data-type="part"],
-	#chat .msg[data-type="quit"],
-	#chat .msg[data-type="mode"],
-	#chat .msg[data-type="mode_channel"],
-	#chat .msg[data-type="nick"],
-	#chat .msg[data-type="kick"],
-	#chat .msg[data-type="topic"],
-	#chat .msg[data-type="condensed"],
-	#chat .msg[data-type="action"] {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		column-gap: 0;
-		position: relative;
-	}
 
-	#chat .msg[data-type="join"] .from::before,
-	#chat .msg[data-type="part"] .from::before,
-	#chat .msg[data-type="quit"] .from::before,
-	#chat .msg[data-type="mode"] .from::before,
-	#chat .msg[data-type="mode_channel"] .from::before,
-	#chat .msg[data-type="nick"] .from::before,
-	#chat .msg[data-type="kick"] .from::before,
-	#chat .msg[data-type="topic"] .from::before,
-	#chat .msg[data-type="condensed"] .from::before,
-	#chat .msg[data-type="action"] .from::before {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .from::before {
 		position: absolute;
 		left: 16px;
 		top: 4px;
 		width: 40px;
 		margin: 0;
 		text-align: center;
-	}
-
-	#chat .msg[data-type="join"] .content,
-	#chat .msg[data-type="part"] .content,
-	#chat .msg[data-type="quit"] .content,
-	#chat .msg[data-type="mode"] .content,
-	#chat .msg[data-type="mode_channel"] .content,
-	#chat .msg[data-type="nick"] .content,
-	#chat .msg[data-type="kick"] .content,
-	#chat .msg[data-type="topic"] .content,
-	#chat .msg[data-type="condensed"] .content,
-	#chat .msg[data-type="action"] .content {
-		order: 1;
-		min-width: 0;
-	}
-
-	#chat .msg[data-type="join"] .time,
-	#chat .msg[data-type="part"] .time,
-	#chat .msg[data-type="quit"] .time,
-	#chat .msg[data-type="mode"] .time,
-	#chat .msg[data-type="mode_channel"] .time,
-	#chat .msg[data-type="nick"] .time,
-	#chat .msg[data-type="kick"] .time,
-	#chat .msg[data-type="topic"] .time,
-	#chat .msg[data-type="condensed"] .time,
-	#chat .msg[data-type="action"] .time {
-		position: static;
-		order: 2;
-		width: auto;
-		margin-left: 8px;
-		color: var(--dc-text-muted);
-		font-size: 12px;
-		text-align: left;
 	}
 }
