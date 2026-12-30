@@ -1,6 +1,6 @@
 {
   "name": "thelounge-theme-discord",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "A Discord-inspired theme for The Lounge",
   "author": "fHori",
   "repository": {
@@ -35,7 +35,7 @@
       "compactSidebar": false,
       "showInputNick": false
     },
-    "supports": ">=4.4.3",
+    "supports": ">=2027.1.0-rc.2",
     "features": {
       "quickSwitcher": true,
       "discover": true,

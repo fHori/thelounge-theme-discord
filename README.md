@@ -2,7 +2,7 @@
 
 A Discord-inspired theme for [The Lounge](https://thelounge.chat). It copies the layout and feel only: no Discord logos, artwork or branding.
 
-Needs [Horizon Lounge](https://github.com/fHori/thelounge) 2027.1.0 or newer.
+Needs [Horizon Lounge](https://github.com/fHori/thelounge) 2027.1.0-rc.2 or newer.
 
 ## Look and density
 
