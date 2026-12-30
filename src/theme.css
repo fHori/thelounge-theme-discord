@@ -64,6 +64,7 @@
 	--dc-text-muted: var(--body-color-muted);   /* channels, times, categories */
 	--dc-text-soft: color-mix(in srgb, #fff 17%, var(--body-color-muted));   /* menus, topics, descriptions */
 	--dc-text-danger: #f87e7a;
+	--dc-placeholder: #6c6d76;                  /* in the message box */
 	--dc-text-link: var(--link-color);
 
 	/* Accent and states */
@@ -283,35 +284,6 @@ a:where(:not(.btn)),
 	display: none !important;
 }
 
-#sidebar .jump-to-input-unused {
-	position: absolute;
-	left: var(--dc-rail);
-	top: var(--dc-header);
-	width: var(--dc-sidebar);
-	height: 44px;
-	padding: 8px 8px 0;
-	box-sizing: border-box;
-	margin: 0;
-	z-index: 2;
-	background: var(--dc-bg-lowest);
-}
-
-#sidebar .jump-to-input .input {
-	height: 28px;
-	padding: 0 8px;
-	border: 0;
-	border-radius: 8px;
-	background: var(--dc-bg-input);
-	color: var(--dc-text-normal);
-	font-size: 14px;
-	font-weight: 500;
-	text-align: center;
-}
-
-#sidebar .jump-to-input .input:focus {
-	text-align: left;
-}
-
 /* When the jump-to box is in use, the core shows a results list instead of networks */
 #sidebar .jump-to-input ~ .networks:has(.channel-list-item) {
 	display: block;
@@ -325,7 +297,6 @@ a:where(:not(.btn)),
 	position: static;
 	margin: 0 0 8px;
 	padding: 0;
-	margin-bottom: 8px;
 }
 
 /* Rail divider under the Home button, like Discord's */
@@ -334,10 +305,9 @@ a:where(:not(.btn)),
 	content: "";
 	display: block;
 	width: 32px;
-	height: 2px;
+	height: 1px;
 	margin: 8px auto 0;
-	border-radius: 1px;
-	background: color-mix(in srgb, var(--dc-text-muted) 22%, transparent);
+	background: var(--dc-border-subtle);
 }
 
 /* --- Network "server" icons ---
@@ -656,7 +626,7 @@ a:where(:not(.btn)),
 /* "#" and "@" glyphs in front of names */
 #sidebar .channels .channel-list-item::before {
 	width: 20px;
-	margin-right: 6px;
+	margin-right: 8px;
 	font-size: 15px;
 	color: var(--dc-text-muted);
 	text-align: center;
@@ -675,11 +645,11 @@ a:where(:not(.btn)),
 }
 
 /* Channel names include the "#"; we draw our own muted glyph, so shift the real one out of
-   view. 0.646em is the width of "#" in Noto Sans (::first-letter would also take the next letter). */
+   view. 0.651em is the width of "#" in Discord Sans (::first-letter would also take the next letter). */
 #sidebar .channels .channel-list-item[data-type="channel"] .name,
 #chat .chat-view[data-type="channel"] .header .title {
 	overflow: hidden;
-	text-indent: -0.646em;
+	text-indent: -0.651em;
 }
 
 #sidebar .channels .channel-list-item .name {
@@ -1557,7 +1527,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #chat .header .title {
 	color: var(--dc-text-strong);
 	font-size: 16px;
-	font-weight: 600;
+	font-weight: 500;
 	padding-left: 0;
 	order: 3;
 	flex-shrink: 0;
@@ -2363,8 +2333,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 /* ---------- Message box ---------- */
 
 #form {
-	min-height: 56px;
-	margin: 0 16px 8px;
+	min-height: 58px;
+	margin: 0 8px 8px;
 	padding: 0 8px 0 16px;
 	border: 0;
 	border-radius: 8px;
@@ -2376,7 +2346,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #form #input {
 	min-height: 22px;
 	height: 22px;
-	margin: 17px 0;
+	margin: 18px 0;
 	padding: 0;
 	border: 0;
 	border-radius: 0; /* core's 8px clipped the caret at the start into a sliver */
@@ -2723,6 +2693,48 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 .tooltipped::before {
 	display: none;
+}
+
+/* ---------- Motion: Discord's timings, off with reduced motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	#context-menu,
+	.textcomplete-menu {
+		animation: dc-appear 0.15s ease-out;
+	}
+
+	#chat .profile-popout,
+	.quick-switcher {
+		animation: dc-grow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	#settings,
+	#help,
+	#connect,
+	.quick-switcher-overlay {
+		animation: dc-appear 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.btn,
+	.settings-nav button,
+	#sidebar .channel-list-item[data-type]:not([data-type="lobby"]),
+	#sidebar .home-dm-row,
+	#chat .userlist .user {
+		transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+	}
+}
+
+@keyframes dc-appear {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes dc-grow {
+	from {
+		opacity: 0;
+		scale: 0.95;
+	}
 }
 
 /* ---------- Windows: settings, help, connect ---------- */
@@ -3872,12 +3884,12 @@ form.message-search .search-suggestion-hint {
 	}
 
 	#viewport.userlist-open #chat-container:has(.chat-view[data-type="channel"]) #form {
-		margin-right: calc(var(--dc-members) + 16px);
+		margin-right: calc(var(--dc-members) + 8px);
 	}
 }
 
 /* --- Message box buttons: + (upload) on the left, emoji on the right, like Discord ---
-   Each can be turned off in Settings → Appearance → Theme options. */
+   The first can be turned off in the theme's settings. */
 
 #form #upload-tooltip {
 	order: -1;
@@ -3941,6 +3953,15 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 @media (width > 768px) {
 	#form {
 		padding-right: 12px;
+	}
+
+	/* With the + there, text lines up with the messages above */
+	#form #upload-tooltip {
+		margin-right: 20px;
+	}
+
+	#form #input::placeholder {
+		color: var(--dc-placeholder);
 	}
 
 	#form #upload::before {
@@ -4361,8 +4382,19 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	opacity: 1;
 }
 
+/* Turns while it asks, then a tick or a cross for a moment */
 #chat .profile-refresh:disabled::before {
-	animation: dc-turn 1s linear infinite;
+	animation: dc-turn 0.8s linear infinite;
+}
+
+#chat .profile-refresh[data-refresh="done"]::before {
+	content: "\f00c";
+	color: var(--dc-online);
+}
+
+#chat .profile-refresh[data-refresh="failed"]::before {
+	content: "\f00d";
+	color: var(--dc-text-danger);
 }
 
 @keyframes dc-turn {
@@ -4373,6 +4405,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 @media (prefers-reduced-motion: reduce) {
 	#chat .profile-refresh:disabled::before {
+		opacity: 0.5;
 		animation: none;
 	}
 }
@@ -4384,6 +4417,11 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		--dc-titlebar: 32px;
 		box-sizing: border-box;
 		padding-top: var(--dc-titlebar);
+	}
+
+	/* The rail starts right under the bar */
+	body:has(> .dc-titlebar) #sidebar .scrollable-area {
+		padding-top: 0;
 	}
 
 	/* Core places it from the top of the window */
@@ -5162,9 +5200,9 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	text-decoration: none;
 }
 
-/* Channel names include the "#"; the icon stands in for it (0.646em: "#" in Noto Sans) */
+/* Channel names include the "#"; the icon stands in for it (0.651em: "#" in Discord Sans) */
 #chat .channel-browser-label {
-	text-indent: -0.646em;
+	text-indent: -0.651em;
 }
 
 #chat .channel-browser-network {
@@ -5683,7 +5721,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 	#sidebar,
 	#sidebar::before,
-	#sidebar .jump-to-input,
 	#sidebar .network:has(.channel-list-item.active) .channels,
 	#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channels,
 	#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channels,
@@ -5742,17 +5779,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	#sidebar .channel-list-item[data-type="lobby"] .lobby-wrap {
 		border-radius: 16px;
 		background-color: var(--dc-m-surface);
-	}
-
-	#sidebar .jump-to-input {
-		padding: 4px 12px 0;
-	}
-
-	#sidebar .jump-to-input .input {
-		height: 40px;
-		border-radius: 12px;
-		background: var(--dc-m-surface);
-		font-size: 15px;
 	}
 
 	#sidebar .channels .channel-list-item {

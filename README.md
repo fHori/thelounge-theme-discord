@@ -8,7 +8,7 @@ Needs [Horizon Lounge](https://github.com/fHori/thelounge) 2027.1.0 or newer.
 
 Desktop uses Discord's **compact** display by default (time in the gutter, name and text on one line), which suits IRC. Phones always use the **cozy** display, like Discord's app.
 
-To use cozy on desktop too, open Settings → Appearance → Theme options and set **Message display** to **Cozy**. The choice is saved with your other settings and follows you to your other devices when settings sync is on.
+To use cozy on desktop too, open the theme's settings and set **Message display** to **Cozy**. The choice is saved with your other settings and follows you to your other devices when settings sync is on.
 
 **Look**, in the same place, switches between Discord's Dark, Onyx, Ash and Light.
 

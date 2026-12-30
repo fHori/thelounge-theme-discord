@@ -4,7 +4,7 @@
  * The theme defaults to Discord's compact display, which suits IRC. This file switches desktop
  * to the cozy display: avatar, "name  time" line, text below. Phones always use cozy.
  *
- * Turn it on: Settings → Appearance → Theme options → Message display → Cozy (The Lounge
+ * Turn it on: the theme's settings → Message display → Cozy (The Lounge
  * builds with theme options). Elsewhere, put this as the first line of the custom stylesheet:
  *   @import url("packages/thelounge-theme-discord/src/cozy.css");
  *
@@ -120,46 +120,17 @@
 		padding-left: 72px;
 	}
 
-	/* Status lines and /me stay single compact lines */
+	/* Status lines and /me are plain lines of text, like Discord's system messages. The icon sits in
+	   the avatar column; on hover the time takes its place, as on follow-on lines */
 	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) {
-		display: flex;
-		margin-top: 4px;
-		flex-wrap: wrap;
-		align-items: baseline;
-		column-gap: 0;
+		display: block;
 		position: relative;
-	}
-
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .time {
-		position: static;
-		left: 0;
-		top: 2px;
-		width: auto;
-		text-align: left;
-		font-size: 12px;
-		line-height: 22px;
-		visibility: hidden;
-		order: 2;
-		margin-left: 8px;
-		color: var(--dc-text-muted);
-	}
-
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]):hover .time {
-		visibility: visible;
+		margin-top: 4px;
 	}
 
 	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .content {
 		display: inline;
-		order: 1;
-		min-width: 0;
 	}
-
-	#chat .msg[data-type="action"] .from .user::before {
-		display: none;
-	}
-
-	/* Status lines and /me like Discord's system messages: the icon sits in the avatar column,
-	   the time shows after the text on hover */
 
 	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .from::before {
 		position: absolute;
@@ -168,5 +139,29 @@
 		width: 40px;
 		margin: 0;
 		text-align: center;
+	}
+
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .time {
+		position: absolute;
+		left: 0;
+		top: 2px;
+		width: 56px;
+		color: var(--dc-text-muted);
+		font-size: 11px;
+		line-height: 22px;
+		text-align: right;
+		visibility: hidden;
+	}
+
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]):hover .time {
+		visibility: visible;
+	}
+
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]):hover .from::before {
+		visibility: hidden;
+	}
+
+	#chat .msg[data-type="action"] .from .user::before {
+		display: none;
 	}
 }
