@@ -1,0 +1,61 @@
+/* Discord's Light look. Its colours, in the theme's variables. */
+
+:root {
+	color-scheme: light;
+
+	--window-bg-color: #fbfbfb;
+	--sidebar-bg-color: #f3f3f4;
+	--surface-color: #fff;
+	--body-color: #2e2e34;
+	--body-color-muted: #666770;
+	--link-color: #006dd4;
+	--dc-lift-panel: 0%;
+	--dc-lift-input: 100%;
+	--dc-lift-menu: 0%;
+	--dc-input-shade: 2%;
+	--dc-border-subtle: rgb(151 151 159 / 28%);
+	--dc-text-strong: #28282d;
+	--dc-text-soft: #6c6d76;
+	--dc-text-danger: #b92733;
+	--dc-mention-fg: #2e3c88;
+	--dc-scroll-thumb: #8b8c94;
+	--dc-scroll-thumb-page: #8f9097;
+	--code-color: #36373e;
+	--code-block-color: #36373e;
+	--dc-code-keyword: #a9232e;
+	--dc-code-string: #006734;
+	--dc-code-number: #963b03;
+	--dc-code-title: #404eb1;
+	--dc-code-attr: #0158ab;
+	--dc-code-type: #9b277e;
+	--dc-code-builtin: #884800;
+	--dc-code-comment: #696a73;
+	--dc-mod-selected: rgb(151 151 159 / 24%);
+	--dc-online: #01783e;
+	--dc-idle: #faaa00;
+	--dc-offline: #5f606a;
+	--dc-nick-light: 30%;
+	--dc-home-icon-rest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2328282d'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z'/%3E%3C/svg%3E");
+	--dc-pill-8: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='8'%3E%3Crect x='-4' width='8' height='8' rx='4' fill='%2328282d'/%3E%3C/svg%3E");
+	--dc-pill-20: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='20'%3E%3Crect x='-4' width='8' height='20' rx='4' fill='%2328282d'/%3E%3C/svg%3E");
+	--dc-pill-40: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='40'%3E%3Crect x='-4' width='8' height='40' rx='4' fill='%2328282d'/%3E%3C/svg%3E");
+	--warning-color: #945300;
+	--success-color: #01713a;
+	--subtle-bg-color: rgb(151 151 159 / 8%);
+}
+
+/* Phones: the same surfaces as the app's, in these colours */
+@media (width <= 768px) {
+	:root {
+		--dc-m-bg: #fff;
+		--dc-m-surface: #f3f3f4;
+		--dc-m-input: #ebeced;
+		--dc-m-selected: #e4e4e7;
+		--dc-m-panel: #fff;
+		--dc-m-sheet: #f3f3f4;
+		--dc-m-card: #fff;
+		--dc-m-hairline: #e1e1e4;
+		--dc-m-muted: #6c6d76;
+		--window-bg-color: var(--dc-m-bg);
+	}
+}

@@ -1,0 +1,33 @@
+/* Discord's Onyx look. Its colours, in the theme's variables. */
+
+:root {
+	color-scheme: dark;
+
+	--window-bg-color: #000;
+	--sidebar-bg-color: #000;
+	--surface-color: #0a0a0c;
+	--body-color: #d4d5d8;
+	--body-color-muted: #7a7b83;
+	--link-color: #2781e7;
+	--dc-lift-panel: 0%;
+	--dc-lift-input: 6.4%;
+	--dc-lift-menu: 3%;
+	--dc-input-shade: 0%;
+	--dc-border-subtle: rgb(151 151 159 / 20%);
+	--dc-text-strong: #dcdcdf;
+	--dc-text-soft: #81828a;
+	--dc-text-danger: #eb5f5e;
+	--dc-mention-fg: #8ca0fd;
+	--dc-scroll-thumb: #595a63;
+	--dc-scroll-thumb-page: #595a63;
+	--code-color: #c9cace;
+	--code-block-color: #c9cace;
+	--dc-code-keyword: #f67774;
+	--dc-code-string: #57af74;
+	--dc-code-number: #e18752;
+	--dc-code-title: #8195fb;
+	--dc-code-attr: #5ea0f1;
+	--dc-code-type: #ff59d5;
+	--dc-code-builtin: #dc8d00;
+	--dc-code-comment: #888991;
+}

@@ -1,5 +1,7 @@
+Discord Sans (discord-sans-variable.woff2): gg sans, Discord's own font. It is not an open font, and the licence below does not cover it.
+
 Noto Sans: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
-(noto-sans-narrow-*: made from the variable Noto Sans at 88% width, 85% from weight 600)
+(noto-sans-narrow-*: made from the variable Noto Sans at 91 to 94% width; the italic at 100%)
 
 Source Code Pro: © 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
 
