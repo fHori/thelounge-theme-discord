@@ -56,6 +56,24 @@
       }
     ],
     "options": {
+      "look": {
+        "type": "select",
+        "label": "Look",
+        "description": "Discord's own four. Phones show Dark as Onyx, like Discord's app.",
+        "default": "dark",
+        "choices": {
+          "dark": "Dark",
+          "onyx": "Onyx",
+          "ash": "Ash",
+          "light": "Light"
+        },
+        "css": {
+          "onyx": "src/looks/onyx.css",
+          "ash": "src/looks/ash.css",
+          "light": "src/looks/light.css"
+        },
+        "group": "Colours"
+      },
       "messageDisplay": {
         "type": "select",
         "label": "Message display",
@@ -107,6 +125,10 @@
     "files": [
       "src/client.js",
       "src/cozy.css",
+      "src/looks/ash.css",
+      "src/looks/light.css",
+      "src/looks/onyx.css",
+      "fonts/discord-sans-variable.woff2",
       "fonts/noto-sans-narrow-400-italic.woff2",
       "fonts/noto-sans-narrow-400-normal.woff2",
       "fonts/noto-sans-narrow-500-normal.woff2",

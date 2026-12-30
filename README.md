@@ -10,6 +10,8 @@ Desktop uses Discord's **compact** display by default (time in the gutter, name 
 
 To use cozy on desktop too, open Settings → Appearance → Theme options and set **Message display** to **Cozy**. The choice is saved with your other settings and follows you to your other devices when settings sync is on.
 
+**Look**, in the same place, switches between Discord's Dark, Onyx, Ash and Light.
+
 ## Avatars
 
 Avatars people set on IRC show when **Profile metadata** is on under Settings → Experimental. Anyone without a picture gets a circle in their nick's colour with their initials.
@@ -36,4 +38,4 @@ The theme also turns on these optional core features by default (`"features"` in
 
 ## License
 
-MIT. The bundled fonts are under the SIL Open Font License, see [fonts/LICENSE.txt](fonts/LICENSE.txt).
+MIT. The fonts have their own licences, see [fonts/LICENSE.txt](fonts/LICENSE.txt).

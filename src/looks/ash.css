@@ -1,0 +1,49 @@
+/* Discord's Ash look. Its colours, in the theme's variables. */
+
+:root {
+	color-scheme: dark;
+
+	--window-bg-color: #323339;
+	--sidebar-bg-color: #2c2d32;
+	--surface-color: #393a41;
+	--body-color: #f3f3f4;
+	--body-color-muted: #999aa1;
+	--link-color: #76aff6;
+	--dc-lift-panel: 2%;
+	--dc-lift-input: 3.4%;
+	--dc-lift-menu: 1.5%;
+	--dc-input-shade: 8%;
+	--dc-border-subtle: rgb(151 151 159 / 12%);
+	--dc-text-strong: #fff;
+	--dc-text-soft: #abacb2;
+	--dc-text-danger: #ffa09b;
+	--dc-mention-fg: #cdd7ff;
+	--dc-scroll-thumb: #767780;
+	--dc-scroll-thumb-page: #7d7e87;
+	--code-color: #fff;
+	--code-block-color: #fff;
+	--dc-code-keyword: #ffbdb9;
+	--dc-code-string: #96dda9;
+	--dc-code-number: #fcc0a1;
+	--dc-code-title: #bccaff;
+	--dc-code-attr: #abcfff;
+	--dc-code-type: #ffb6ed;
+	--dc-code-builtin: #ffc252;
+	--dc-code-comment: #b3b3b9;
+}
+
+/* Phones: the same surfaces as the app's, in these colours */
+@media (width <= 768px) {
+	:root {
+		--dc-m-bg: #323339;
+		--dc-m-surface: #393a41;
+		--dc-m-input: #3c3d45;
+		--dc-m-selected: #46474f;
+		--dc-m-panel: #2c2d32;
+		--dc-m-sheet: #2c2d32;
+		--dc-m-card: #393a41;
+		--dc-m-hairline: #45464e;
+		--dc-m-muted: #abacb2;
+		--window-bg-color: var(--dc-m-bg);
+	}
+}
