@@ -113,6 +113,7 @@
 	--dc-icon-people: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM2 20.7c0-2.9 3.1-5 7-5s7 2.1 7 5c0 .8-.6 1.3-1.4 1.3H3.4c-.8 0-1.4-.5-1.4-1.3ZM15.5 2a3.7 3.7 0 0 0-3.3 2 6 6 0 0 1 2.7 5.3A3.7 3.7 0 1 0 15.5 2ZM15.3 11.2a5.6 5.6 0 0 1-1.3 2.7c2.4 1.1 4 3 4 5.6h2.7c.8 0 1.3-.5 1.3-1.3 0-3.5-2.6-6.6-6.7-7Z'/%3E%3C/svg%3E");
 	--dc-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E");
 	--dc-icon-more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='4' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='12' cy='20' r='2'/%3E%3C/svg%3E");
+	--dc-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 	--dc-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
 	/* The pill on the rail's left edge */
@@ -125,6 +126,11 @@
 	--dc-home-icon-rest: var(--dc-home-icon);
 
 	--dc-rail: 72px;
+	--dc-rail-pad: calc((var(--dc-rail) - 40px) / 2);
+	--dc-row: 32px;
+	--dc-row-gap: 8px;
+	--dc-row-person: 42px;
+	--dc-category-gap: 16px;
 	/* Dragging the channel list's edge sets --dc-sidebar-user (client.js) */
 	--dc-sidebar: var(--dc-sidebar-user, 303px);
 	--dc-members: 264px;
@@ -350,7 +356,7 @@ a:where(:not(.btn)),
 	width: var(--dc-rail);
 	height: 40px;
 	margin: 0;
-	padding: 0 16px;
+	padding: 0 var(--dc-rail-pad);
 	box-sizing: border-box;
 	background: none;
 	color: var(--dc-text-strong);
@@ -443,7 +449,7 @@ a:where(:not(.btn)),
 	display: block;
 	position: absolute;
 	top: 26px; /* bottom-right corner of the 40px icon, 2px past it */
-	left: 58px;
+	left: calc(var(--dc-rail-pad) + 42px);
 	transform: translateX(-100%);
 	z-index: 1;
 	width: auto; /* core's ::before is a fixed-width icon in the icon font */
@@ -609,16 +615,16 @@ a:where(:not(.btn)),
 }
 
 #sidebar .channels .channel-list-item {
-	height: 32px;
+	height: var(--dc-row);
 	margin: 0 0 2px;
-	padding: 4px 8px;
+	padding: 4px var(--dc-row-gap);
 	box-sizing: border-box;
 	border-radius: 8px;
 	align-items: center;
 	color: var(--dc-text-muted);
 	font-size: 16px;
 	font-weight: 500;
-	line-height: 24px;
+	line-height: calc(var(--dc-row) - 8px);
 }
 
 #sidebar .channels .channel-list-item:hover {
@@ -652,7 +658,7 @@ a:where(:not(.btn)),
 /* "#" and "@" glyphs in front of names */
 #sidebar .channels .channel-list-item::before {
 	width: 20px;
-	margin-right: 8px;
+	margin-right: var(--dc-row-gap);
 	font-size: 15px;
 	color: var(--dc-text-muted);
 	text-align: center;
@@ -677,7 +683,7 @@ a:where(:not(.btn)),
 /* Categories: the name, then a small arrow */
 #sidebar .channels .channel-category-header {
 	height: 24px;
-	margin: 16px 0 0;
+	margin: var(--dc-category-gap) 0 0;
 	padding: 0 8px;
 	font-size: 14px;
 	line-height: 18px;
@@ -836,7 +842,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 #sidebar .dm-section .dm-list .channel-list-item,
 #sidebar .home-dms .channel-list-item {
-	height: 42px;
+	height: var(--dc-row-person);
 	margin: 0 0 2px;
 	padding: 0 8px;
 	box-sizing: border-box;
@@ -872,7 +878,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 /* Online / away / offline dot (core's status icon) on the avatar's corner */
 #sidebar .channel-list-item[data-type="query"] > .status-icon {
 	left: 28px;
-	top: 24px;
+	top: calc(var(--dc-row-person) / 2 + 3px);
 	width: 16px;
 	height: 16px;
 }
@@ -941,7 +947,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	display: block;
 	width: 40px;
 	height: 40px;
-	margin: 0 16px;
+	margin: 0 var(--dc-rail-pad);
 	padding: 0;
 	border: 0;
 	border-radius: 12px;
@@ -1990,6 +1996,36 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	color: var(--dc-danger);
 }
 
+/* The server's own words (errors, notices, replies nothing else handles) are status
+   lines too, not somebody's messages. A server's name has a dot, a nick can't. */
+#chat .msg:is([data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) {
+	font-size: 14px;
+}
+
+#chat .msg:is([data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .content {
+	color: var(--dc-text-muted);
+	font-size: 14px;
+}
+
+#chat .msg:is([data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .from {
+	font-size: 0;
+	line-height: 0; /* or the empty text makes the row taller */
+}
+
+#chat .msg:is([data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .from > * {
+	display: none;
+}
+
+#chat .msg:is([data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .from::before {
+	content: "\f05a"; /* https://fontawesome.com/icons/circle-info?style=solid */
+	color: var(--dc-text-muted);
+	font: 900 14px/1 "Font Awesome 7 Pro";
+}
+
+#chat .msg:is([data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .msg-shown-in-active {
+	display: none;
+}
+
 /* Errors, warnings and notes from The Lounge itself */
 #chat .msg[data-type="error"],
 #chat .msg[data-type="error"] .from {
@@ -2821,7 +2857,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #chat .userlist .user {
 	display: flex;
 	align-items: center;
-	height: 42px;
+	height: var(--dc-row-person);
 	padding: 0 8px;
 	border-radius: 8px;
 	box-sizing: border-box;
@@ -2899,6 +2935,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	font-size: 14px;
 	font-weight: 500;
 	line-height: 18px;
+}
+
+#context-menu {
+	min-width: 188px;
+	box-sizing: border-box;
 }
 
 #context-menu .context-menu-item,
@@ -2995,6 +3036,33 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	from {
 		opacity: 0;
 		scale: 0.95;
+	}
+}
+
+/* ---------- UI density (a theme option) ---------- */
+
+@media (width > 768px) {
+	:root[data-theme-ui-density="compact"] {
+		--dc-rail: 64px;
+		--dc-row: 28px;
+		--dc-row-gap: 6px;
+		--dc-row-person: 38px;
+		--dc-category-gap: 8px;
+		--dc-members: 256px;
+	}
+
+	:root[data-theme-ui-density="spacious"] {
+		--dc-rail: 80px;
+		--dc-row: 36px;
+		--dc-row-gap: 10px;
+		--dc-row-person: 48px;
+		--dc-members: 268px;
+	}
+
+	:root[data-theme-ui-density="compact"] #context-menu .context-menu-item {
+		min-height: 32px;
+		padding-block: 4px;
+		box-sizing: border-box;
 	}
 }
 
@@ -5075,6 +5143,42 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	}
 }
 
+/* Lists of choices: a 20px circle, filled with a white dot when chosen */
+#settings .theme-option-list {
+	gap: 12px;
+}
+
+#settings .setting-radios {
+	gap: 16px;
+}
+
+#settings .setting-radios label {
+	gap: 12px;
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	line-height: 20px;
+}
+
+#settings .setting-radios input {
+	width: 20px;
+	height: 20px;
+	box-sizing: border-box;
+	appearance: none;
+	border: 1px solid var(--dc-text-muted);
+	border-radius: 50%;
+	cursor: pointer;
+	transition: background-color 0.1s ease-in-out;
+}
+
+#settings .setting-radios label:hover input:not(:checked) {
+	background: var(--dc-mod-hover);
+}
+
+#settings .setting-radios input:checked {
+	border-color: var(--dc-brand);
+	background: radial-gradient(circle, #fff 3.75px, transparent 4.25px) var(--dc-brand);
+}
+
 /* Dropdowns: Discord's chevron in place of the browser's arrow */
 select.input {
 	padding-right: 36px;
@@ -5083,6 +5187,90 @@ select.input {
 	background-repeat: no-repeat;
 	background-position: right 10px center;
 	background-size: 18px;
+}
+
+/* The open list too, where the browser lets a page draw it */
+@supports (appearance: base-select) {
+	select.input:not([multiple]),
+	#chat .channel-browser-sort select.input,
+	select.input:not([multiple])::picker(select) {
+		appearance: base-select;
+	}
+
+	select.input:not([multiple]) {
+		align-items: center;
+		padding-left: 12px;
+		cursor: pointer;
+	}
+
+	select.input::picker-icon {
+		display: none;
+	}
+
+	select.input:open {
+		box-shadow: inset 0 0 0 1px var(--dc-brand);
+	}
+
+	select.input::picker(select) {
+		max-height: 320px;
+		margin: 4px 0;
+		padding: 8px;
+		border: 1px solid var(--dc-border-subtle);
+		border-radius: 8px;
+		background: var(--dc-bg-menu);
+		box-shadow: var(--dc-shadow-popout);
+		color: var(--dc-text-normal);
+		font-family: var(--dc-font);
+		scrollbar-width: thin;
+		scrollbar-color: var(--dc-scroll-thumb) transparent;
+	}
+
+	select.input option {
+		gap: 8px;
+		justify-content: space-between;
+		min-height: 36px;
+		padding: 8px;
+		box-sizing: border-box;
+		border-radius: 4px;
+		font-size: 16px;
+		line-height: 20px;
+		cursor: pointer;
+	}
+
+	select.input option:is(:hover, :focus-visible) {
+		outline: 0;
+		background: var(--dc-mod-hover);
+		color: var(--dc-text-strong);
+	}
+
+	select.input option:checked {
+		background: var(--dc-mod-active);
+		color: var(--dc-text-strong);
+	}
+
+	select.input option:disabled {
+		opacity: 0.5;
+	}
+
+	/* A tick after the chosen one */
+	select.input option::checkmark {
+		content: "";
+		order: 1;
+		flex: none;
+		width: 20px;
+		height: 20px;
+		background: currentcolor;
+		mask: var(--dc-icon-check) center / contain no-repeat;
+	}
+}
+
+/* Discover's View panel: like the other menus */
+#chat .channel-browser-view-menu {
+	padding: 8px;
+	border-color: var(--dc-border-subtle);
+	border-radius: 8px;
+	background: var(--dc-bg-menu);
+	box-shadow: var(--dc-shadow-popout);
 }
 
 /* Recent mentions: Discord's inbox, a card for each message */
@@ -6315,17 +6503,21 @@ select.input {
 		padding-left: 64px;
 	}
 
+	#chat .msg:is([data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .from::before {
+		margin-right: 4px;
+	}
+
 	/* Status lines (join/part/...) stay compact single lines */
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) {
 		display: block;
 		margin-top: 4px;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .time {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .time {
 		display: none;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .content {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .content {
 		display: inline;
 	}
 

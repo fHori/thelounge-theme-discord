@@ -76,19 +76,33 @@
         },
         "group": "Theme"
       },
-      "messageDisplay": {
+      "uiDensity": {
         "type": "select",
-        "label": "Message display",
-        "description": "Compact puts the name and text on one line, which suits IRC. Cozy shows avatars and puts the text under the name. Phones always use cozy.",
-        "default": "compact",
+        "label": "UI Density",
+        "description": "Adjust the space between server, channel, and member lists.",
+        "default": "default",
         "choices": {
           "compact": "Compact",
-          "cozy": "Cozy"
+          "default": "Default",
+          "spacious": "Spacious"
         },
+        "display": "radios",
+        "group": "Visual Density"
+      },
+      "messageDisplay": {
+        "type": "select",
+        "label": "Chat Message Display",
+        "description": "Compact puts the name and text on one line. Phones always use Default.",
+        "default": "cozy",
+        "choices": {
+          "cozy": "Default",
+          "compact": "Compact"
+        },
+        "display": "radios",
         "css": {
           "cozy": "src/cozy.css"
         },
-        "group": "Messages"
+        "group": "Visual Density"
       },
       "unreadCounts": {
         "type": "select",

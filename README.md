@@ -4,13 +4,9 @@ A Discord-inspired theme for [The Lounge](https://thelounge.chat). It copies the
 
 Needs [Horizon Lounge](https://github.com/fHori/thelounge) 2027.1.0 or newer.
 
-## Message display
+## Look and density
 
-Desktop uses Discord's **compact** display by default (time in the gutter, name and text on one line), which suits IRC. Phones always use the **cozy** display, like Discord's app.
-
-To use cozy on desktop too, open the theme's settings and set **Message display** to **Cozy**. The choice is saved with your other settings and follows you to your other devices when settings sync is on.
-
-**Look**, in the same place, switches between Discord's Dark, Onyx, Ash and Light.
+The theme's settings have Discord's four looks (Dark, Onyx, Ash and Light) and its **Visual Density** choices: Compact, Default or Spacious lists, and Default or Compact messages. Phones always use the default message display, like Discord's app.
 
 ## Avatars
 
