@@ -939,7 +939,7 @@ function nickStyles({view, vue}) {
 			const named = `[data-name="${CSS.escape(name)}"]`;
 
 			if (icon) {
-				css += `#chat :is(.msg .from .user, .userlist .user, .profile-card)${named}{--dc-nick-icon:${icon} " "}`;
+				css += `#chat :is(.msg .from .user, .userlist .user, .profile-card)${named}{--dc-nick-icon:${icon}}`;
 				css += `:is(#chat, #footer, .quick-switcher) ${pictures}.user${named}::before{content:var(--tl-initials,"")!important}\n`;
 			}
 
