@@ -569,7 +569,7 @@ a:where(:not(.btn)),
 	display: block;
 	position: absolute;
 	left: var(--dc-rail);
-	top: calc(var(--dc-header) + 8px);
+	top: calc(var(--dc-header) + 6px);
 	bottom: 74px;
 	width: var(--dc-sidebar);
 	padding: 8px 8px 16px;
