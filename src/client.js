@@ -252,7 +252,7 @@ export default function setup(api) {
 		})
 	);
 
-	// User panel: avatar, nick and network, with a connection dot
+	// User panel: your picture, the Lounge account's name and the network, with a connection dot
 	api.slots.register(
 		"footer.start",
 		defineComponent({
@@ -266,6 +266,11 @@ export default function setup(api) {
 					}
 
 					const connected = network.connected;
+					// None in public mode, or from a Lounge that doesn't tell
+					const name = view.username || network.nick;
+					const where =
+						name === network.nick ? network.name : `${network.nick} · ${network.name}`;
+					const picture = api.avatars.style(network.uuid, network.nick);
 
 					return h(
 						"div",
@@ -278,15 +283,17 @@ export default function setup(api) {
 							h("span", {
 								class: "user footer-avatar",
 								"data-name": network.nick,
-								style: api.avatars.style(network.uuid, network.nick),
+								style: picture?.["--tl-avatar"]
+									? picture
+									: api.avatars.style(undefined, name),
 								"aria-hidden": "true",
 							}),
 							h("span", {class: "footer-names"}, [
-								h("span", {class: "footer-nick"}, network.nick),
+								h("span", {class: "footer-nick"}, name),
 								h(
 									"span",
 									{class: "footer-status"},
-									connected ? network.name : `${network.name} · disconnected`
+									connected ? where : `${network.name} · disconnected`
 								),
 							]),
 						]
