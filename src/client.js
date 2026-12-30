@@ -4,7 +4,7 @@
  * The bits of Discord's layout that aren't just styling, added to core's slots:
  * the + and compass buttons on the server rail, server messages and channel
  * browser buttons by the server name, who you are in the user panel, "N online"
- * under a channel's name, the close button of the settings modal, the bar with
+ * under a channel's name, the settings window's close button, the bar with
  * the server's name along the top, and the profile popout when a name is clicked.
  */
 
@@ -346,26 +346,39 @@ export default function setup(api) {
 						}
 					};
 
+					// A click beside the window closes it. The press counts too, so
+					// selecting text and letting go out there doesn't.
+					let pressedBeside = false;
+					const isBeside = (e) => Boolean(e.target?.matches?.("#settings, #help"));
+					const onPress = (e) => {
+						pressedBeside = e.button === 0 && isBeside(e);
+					};
+					const onClick = (e) => {
+						if (pressedBeside && isBeside(e)) {
+							actions.backToConversation();
+						}
+					};
+
 					onMounted(() => {
 						document.addEventListener("keydown", onKeyCapture, true);
 						document.addEventListener("keydown", onKey);
+						document.addEventListener("mousedown", onPress);
+						document.addEventListener("click", onClick);
 					});
 					onBeforeUnmount(() => {
 						document.removeEventListener("keydown", onKeyCapture, true);
 						document.removeEventListener("keydown", onKey);
+						document.removeEventListener("mousedown", onPress);
+						document.removeEventListener("click", onClick);
 					});
 
 					return () =>
-						h(
-							"button",
-							{
-								type: "button",
-								class: "window-close",
-								"aria-label": label,
-								onClick: actions.backToConversation,
-							},
-							[h("span", {class: "window-close-key", "aria-hidden": "true"}, "ESC")]
-						);
+						h("button", {
+							type: "button",
+							class: "window-close",
+							"aria-label": label,
+							onClick: actions.backToConversation,
+						});
 				},
 			})
 		);

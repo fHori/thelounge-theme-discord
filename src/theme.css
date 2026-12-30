@@ -2881,10 +2881,10 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 /* --- Settings (and Help, laid out the same): Discord's user settings ---
-   Desktop: a modal over the whole app. The menu column has core's "Find a setting" box on
-   top, like Discord's sidebar search; the page is centred on the right; × / Esc (the theme's
-   .window-close) goes back to the channel. Full screen on smaller windows, inset 40px with a
-   dimmed backdrop on larger ones. Phones keep core's one-page-at-a-time layout. */
+   Desktop: a window over the whole app. The menu column has core's "Find a setting" box on
+   top; the page has a bar with its name and ×, and scrolls under it. × / Esc / a click beside
+   the window (client.js) goes back to the channel. Full screen on smaller windows, over the
+   dimmed app on larger ones. Phones keep core's one-page-at-a-time layout. */
 
 /* Core's settings and network pages mix their lines and fills from these */
 #settings,
@@ -2892,8 +2892,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #connect {
 	--settings-line: var(--dc-border-subtle);
 	--settings-soft: var(--dc-mod-hover);
-	--settings-active: var(--dc-mod-selected);
+	--settings-active: rgb(151 151 159 / 16%);
 	--settings-active-text: var(--dc-text-strong);
+	--win-x: 0px;
+	--win-y: 0px;
+	--win-bar: 49px;
 }
 
 @media (width > 768px) {
@@ -2905,30 +2908,59 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		z-index: 100;
 		display: grid;
 		grid-template-columns: 254px minmax(0, 1fr);
-		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-rows: var(--win-bar) auto minmax(0, 1fr);
 		height: auto;
+		padding: var(--win-y) var(--win-x);
 		overflow: hidden;
-		background: var(--dc-bg-lower);
+		background: rgb(0 0 0 / 74%);
+	}
+
+	/* The bar over the page */
+	#settings::before,
+	#help::before {
+		content: "";
+		grid-column: 2;
+		grid-row: 1;
+		border-bottom: 1px solid rgb(151 151 159 / 4%);
+		background: var(--dc-bg-panel);
+	}
+
+	#viewport #settings .settings-page-title,
+	#viewport #help .settings-page-title {
+		position: fixed;
+		top: var(--win-y);
+		right: calc(var(--win-x) + 56px);
+		left: calc(var(--win-x) + 254px + 16px);
+		margin: 0;
+		overflow: hidden;
+		color: var(--dc-text-strong);
+		font-size: 16px;
+		font-weight: 500;
+		line-height: calc(var(--win-bar) - 1px);
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	/* The header keeps only the search box, at the top of the menu column */
 	#settings > .settings-header,
 	#help > .settings-header {
 		grid-column: 1;
-		grid-row: 1;
+		grid-row: 1 / 3;
 		height: auto;
-		padding: 20px 8px 8px 16px;
+		padding: 16px 16px 8px;
 		border: 0;
-		background: var(--dc-bg-panel);
+		background: var(--dc-bg-lower);
 		line-height: normal;
 	}
 
+	/* Help has no search: its menu starts at the top */
+	#help > .settings-header {
+		display: none;
+	}
+
 	#viewport #settings > .settings-header .lt,
-	#viewport #help > .settings-header .lt,
 	#settings > .settings-header .title,
-	#help > .settings-header .title,
-	#settings > .settings-header .settings-back,
-	#help > .settings-header .settings-back {
+	#settings > .settings-header .settings-back {
 		display: none;
 	}
 
@@ -2938,7 +2970,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		margin: 0;
 	}
 
-	/* Menu and page become the modal's two columns */
+	/* Menu and page become the window's two columns */
 	#settings > .settings-shell,
 	#help > .settings-shell,
 	#connect > .settings-shell {
@@ -2949,21 +2981,26 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#help .settings-shell > .settings-nav,
 	#connect .settings-shell > .settings-nav {
 		grid-column: 1;
-		grid-row: 2;
+		grid-row: 3;
 		width: auto;
-		padding: 8px 8px 20px 16px;
+		padding: 8px 16px 20px;
 		border: 0;
-		background: var(--dc-bg-panel);
+		background: var(--dc-bg-lower);
 		scrollbar-width: thin;
+	}
+
+	#help .settings-shell > .settings-nav {
+		grid-row: 1 / -1;
+		padding-top: 16px;
 	}
 
 	#settings .settings-shell > .settings-page,
 	#help .settings-shell > .settings-page,
 	#connect .settings-shell > .settings-page {
 		grid-column: 2;
-		grid-row: 1 / -1;
-		padding: 60px 72px 80px 40px;
-		background: var(--dc-bg-lower);
+		grid-row: 2 / -1;
+		padding: 64px 40px 80px;
+		background: var(--dc-bg-panel);
 	}
 
 	#settings .settings-page-inner,
@@ -2973,22 +3010,40 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		margin: 0 auto;
 	}
 
+	#help .settings-page-inner h2:first-of-type {
+		margin-top: 0;
+	}
+
+	/* Cards and fields, a step lighter and darker than the page */
+	#settings .settings-page-inner,
+	#help .settings-page-inner {
+		--dc-bg-panel: color-mix(in srgb, #fff 5.5%, var(--window-bg-color));
+		--dc-bg-lowest: color-mix(in srgb, #000 12%, color-mix(in srgb, #fff 2.6%, var(--window-bg-color)));
+	}
+
+	#settings .settings-page-inner :is(.input, select, textarea) {
+		box-shadow: inset 0 0 0 1px rgb(151 151 159 / 17%);
+	}
+
+	#settings .settings-page-inner :is(.input, select, textarea):focus {
+		box-shadow: inset 0 0 0 1px var(--dc-brand);
+	}
+
 	#settings .window-close,
 	#help .window-close,
 	#connect .window-close {
 		position: absolute;
-		top: 24px;
-		right: 32px;
-		z-index: 1;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 6px;
-		width: 36px;
+		top: calc(var(--win-y) + 8px);
+		right: calc(var(--win-x) + 8px);
+		z-index: 2;
+		display: block;
+		width: 32px;
+		height: 32px;
 		padding: 0;
 		border: 0;
+		border-radius: 8px;
 		background: none;
-		color: var(--dc-text-muted);
+		color: #abacb2;
 		cursor: pointer;
 	}
 
@@ -2996,66 +3051,59 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#help .window-close::before,
 	#connect .window-close::before {
 		content: "";
-		width: 36px;
-		height: 36px;
-		box-sizing: border-box;
-		border: 2px solid currentcolor;
-		border-radius: 50%;
-		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381828a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E")
-			center / 18px no-repeat;
+		display: block;
+		height: 100%;
+		background: currentcolor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")
+			center / 22px no-repeat;
 	}
 
 	#settings .window-close:hover,
 	#help .window-close:hover,
 	#connect .window-close:hover {
-		color: var(--dc-text-normal);
-	}
-
-	#settings .window-close:hover::before,
-	#help .window-close:hover::before,
-	#connect .window-close:hover::before {
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efeff1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
-	}
-
-	#settings .window-close-key,
-	#help .window-close-key,
-	#connect .window-close-key {
-		font-size: 13px;
-		font-weight: 600;
-		line-height: 1;
+		background: var(--dc-mod-hover);
+		color: var(--dc-text-strong);
 	}
 }
 
 @media (width > 1100px) {
 	#settings,
-	#help,
-	#connect {
-		padding: 40px;
-		background: rgb(0 0 0 / 70%);
+	#help {
+		--win-x: max(40px, calc((100vw - 1400px) / 2));
+		--win-y: clamp(24px, 6.8vh, 72px);
 	}
 
-	#settings > .settings-header,
-	#help > .settings-header {
-		border-top-left-radius: 8px;
+	#settings::before,
+	#help::before {
+		border-top-right-radius: 12px;
 	}
 
-	#settings .settings-shell > .settings-nav,
-	#help .settings-shell > .settings-nav,
-	#connect .settings-shell > .settings-nav {
-		border-bottom-left-radius: 8px;
+	/* The window's edge, over both columns */
+	#settings::after,
+	#help::after {
+		content: "";
+		z-index: 1;
+		grid-area: 1 / 1 / -1 / -1;
+		border: 1px solid var(--dc-border-subtle);
+		border-radius: 12px;
+		pointer-events: none;
+	}
+
+	#settings > .settings-header {
+		border-top-left-radius: 12px;
+	}
+
+	#settings .settings-shell > .settings-nav {
+		border-bottom-left-radius: 12px;
+	}
+
+	#help .settings-shell > .settings-nav {
+		border-radius: 12px 0 0 12px;
 	}
 
 	#settings .settings-shell > .settings-page,
-	#help .settings-shell > .settings-page,
-	#connect .settings-shell > .settings-page {
-		border-radius: 0 8px 8px 0;
-	}
-
-	#settings .window-close,
-	#help .window-close,
-	#connect .window-close {
-		top: 64px;
-		right: 72px;
+	#help .settings-shell > .settings-page {
+		border-bottom-right-radius: 12px;
 	}
 }
 
@@ -3103,14 +3151,16 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#connect .settings-shell > .settings-page {
+		grid-row: 1 / -1;
 		border-left: 1px solid var(--dc-border-subtle);
+		background: var(--dc-bg-lower);
 		border-radius: 0;
 		padding: 48px 80px 80px 40px;
 	}
 
 	#connect .window-close {
 		top: 24px;
-		right: 32px;
+		right: 24px;
 	}
 
 	#connect:not(:has(> .settings-shell > .settings-nav)) {
@@ -3125,14 +3175,14 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 /* Search box: Discord's sidebar search */
 #settings .settings-search input {
-	height: 32px;
-	padding: 0 34px 0 32px;
+	height: 40px;
+	padding: 0 34px 0 38px;
 	border: 0;
 	border-radius: 8px;
-	background: var(--dc-bg-lowest);
-	box-shadow: inset 0 0 0 1px var(--dc-border-subtle);
+	background: color-mix(in srgb, #000 12%, var(--dc-bg-lower));
+	box-shadow: inset 0 0 0 1px rgb(151 151 159 / 17%);
 	color: var(--dc-text-normal);
-	font-size: 14px;
+	font-size: 16px;
 }
 
 #settings .settings-search input:focus {
@@ -3141,7 +3191,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #settings .settings-search::before {
-	left: 12px;
+	left: 13px;
+	font-size: 14px;
 	color: var(--dc-text-muted);
 }
 
@@ -3172,12 +3223,19 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 .settings-nav li:not(.settings-nav-group) + li:not(.settings-nav-group) button {
-	margin-top: 2px;
+	margin-top: 4px;
+}
+
+@media (width > 768px) {
+	.settings-nav li + .settings-nav-group {
+		margin-top: 8px;
+		border-top: 1px solid var(--dc-border-subtle);
+	}
 }
 
 .settings-nav button {
-	gap: 10px;
-	padding: 6px 10px;
+	gap: 8px;
+	padding: 8px;
 	border-radius: 8px;
 	color: var(--dc-text-muted);
 	font-family: var(--dc-font);
@@ -3198,7 +3256,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 .settings-nav button.active {
-	background: var(--dc-mod-selected);
+	background: var(--settings-active);
 	color: var(--dc-text-strong);
 	font-weight: 500;
 }
@@ -3242,6 +3300,13 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 .setting-section {
 	margin-bottom: 40px;
+}
+
+@media (width > 768px) {
+	#settings .setting-section + .setting-section {
+		padding-top: 40px;
+		border-top: 1px solid rgb(151 151 159 / 12%);
+	}
 }
 
 /* Rows sit on the page with a hairline between them, like Discord's settings lists */
@@ -3315,6 +3380,33 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 .setting-toggle input:checked + .toggle-track {
 	background-color: var(--dc-brand);
+}
+
+/* …and 48×24 on desktop, outlined while off */
+@media (width > 768px) {
+	.setting-toggle {
+		width: 48px;
+	}
+
+	.setting-toggle .toggle-track {
+		background-color: var(--dc-bg-lowest);
+		box-shadow: inset 0 0 0 1px rgb(151 151 159 / 17%);
+	}
+
+	.setting-toggle input:checked + .toggle-track {
+		box-shadow: none;
+	}
+
+	.setting-toggle .toggle-thumb {
+		top: 4px;
+		left: 4px;
+		width: 16px;
+		height: 16px;
+	}
+
+	.setting-toggle input:checked + .toggle-track .toggle-thumb {
+		transform: translateX(24px);
+	}
 }
 
 .setting-toggle input:focus-visible + .toggle-track {
