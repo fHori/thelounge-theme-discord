@@ -1614,6 +1614,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 #chat-container.window {
 	border-top-left-radius: 0;
+	/* Not hidden: jumping to a message could scroll it, leaving the message box too high */
+	overflow: clip;
 }
 
 #chat .chat-view {
