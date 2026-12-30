@@ -188,6 +188,8 @@
 	--dc-code-type: #ff8be2;
 	--dc-code-builtin: #f49f00;
 	--dc-code-comment: #999aa1;
+	--dc-code-property: #63c1ca;
+	--dc-code-operator: #ffaba6;
 
 	--success-color: var(--dc-online);
 	--error-color: var(--dc-danger);
@@ -566,7 +568,6 @@ a:where(:not(.btn)),
 	padding: 8px 8px 16px;
 	box-sizing: border-box;
 	overflow: hidden auto;
-	scrollbar-width: thin;
 	background: var(--dc-bg-lowest);
 	z-index: 1;
 }
@@ -1010,7 +1011,6 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	padding: 8px 8px 16px;
 	box-sizing: border-box;
 	overflow: hidden auto;
-	scrollbar-width: thin;
 	background: var(--dc-bg-lowest);
 	z-index: 1;
 }
@@ -1541,6 +1541,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	flex-direction: column;
 	min-width: 0;
 	line-height: 18px;
+	gap: 2px;
+	margin-top: -1px;
 }
 
 #footer .footer-nick,
@@ -1559,7 +1561,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #footer .footer-status {
 	color: var(--dc-text-subtle);
 	font-size: 12px;
-	line-height: 14px;
+	line-height: 13px;
 	font-weight: 500;
 }
 
@@ -1676,6 +1678,35 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	opacity: 1;
 }
 
+/* Role groups (servers that send them): the same quiet headings as the others, with a count */
+#chat .userlist .custom-group-header {
+	position: static;
+	padding: 20px 4px 4px 8px;
+	background: transparent;
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 18px;
+}
+
+#chat .userlist .custom-group-header::before {
+	display: none;
+}
+
+#chat .userlist .custom-group-header::after {
+	all: unset;
+	content: " — " attr(data-count);
+	white-space: pre;
+}
+
+/* Desktop: 32px buttons, 40px apart */
+@media (width > 768px) {
+	#viewport #chat .header button:is(.rt, .mentions, .search, .menu, .close) {
+		width: 32px;
+		margin: 0 2px 0 6px;
+	}
+}
+
 /* ---------- Messages (Discord compact display) ---------- */
 
 /* Discord's chat scrollbar: only a rounded thumb, no track or arrows
@@ -1685,28 +1716,76 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	scrollbar-width: auto;
 }
 
-@supports selector(::-webkit-scrollbar) {
-	#chat .chat {
-		scrollbar-color: auto;
+@media (width > 768px) {
+	@supports selector(::-webkit-scrollbar) {
+		#chat .chat {
+			scrollbar-color: auto;
+		}
+
+		#chat .chat::-webkit-scrollbar {
+			width: 16px;
+			background: none;
+		}
+
+		#chat .chat::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+		#chat .chat:hover::-webkit-scrollbar-thumb {
+			min-height: 40px;
+			border: 4px solid transparent;
+			border-radius: 8px;
+			background: var(--dc-scroll-thumb) padding-box;
+		}
+
+		#chat .chat::-webkit-scrollbar-button {
+			display: none;
+		}
+
+		#chat .chat:not(:hover)::-webkit-scrollbar-thumb {
+			background: none;
+		}
+	}
+}
+
+/* The side lists' scrollbars: a 4px thumb in the gap beside the rows, on hover. They
+   take the place of the lists' padding, so nothing moves. */
+@media (width > 768px) {
+	:is(#sidebar .channels, #sidebar .home-dms, #chat .userlist .names) {
+		scrollbar-width: thin;
+		scrollbar-color: transparent transparent;
 	}
 
-	#chat .chat::-webkit-scrollbar {
-		width: 16px;
+	:is(#sidebar .channels, #sidebar .home-dms, #chat .userlist .names):hover {
+		scrollbar-color: var(--dc-scroll-thumb) transparent;
 	}
 
-	#chat .chat::-webkit-scrollbar-track {
-		background: transparent;
-	}
+	@supports selector(::-webkit-scrollbar) {
+		:is(#sidebar .channels, #sidebar .home.open .home-dms, #sidebar .network .channels, #chat .userlist .names):is(:hover, :not(:hover)) {
+			padding-right: 0;
+			overflow-y: scroll;
+			scrollbar-color: auto;
+			scrollbar-width: auto;
+		}
 
-	#chat .chat::-webkit-scrollbar-thumb {
-		min-height: 40px;
-		border: 4px solid transparent;
-		border-radius: 8px;
-		background: var(--dc-scroll-thumb) padding-box;
-	}
+		:is(#sidebar .channels, #sidebar .home-dms, #chat .userlist .names)::-webkit-scrollbar {
+			width: 8px;
+		}
 
-	#chat .chat::-webkit-scrollbar-button {
-		display: none;
+		:is(#sidebar .channels, #sidebar .home-dms, #chat .userlist .names)::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+		:is(#sidebar .channels, #sidebar .home-dms, #chat .userlist .names)::-webkit-scrollbar-button {
+			display: none;
+		}
+
+		:is(#sidebar .channels, #sidebar .home-dms, #chat .userlist .names):hover::-webkit-scrollbar-thumb {
+			min-height: 40px;
+			border: 2px solid transparent;
+			border-radius: 4px;
+			background: var(--dc-scroll-thumb) padding-box;
+		}
 	}
 }
 
@@ -1911,10 +1990,21 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	border-radius: 3px;
 }
 
+/* Links are underlined only under the pointer */
+#chat .msg .content a:not(.preview a) {
+	text-decoration: none;
+}
+
+#chat .msg .content a:not(.preview a):hover {
+	text-decoration: underline;
+}
+
 /* Inline code (IRC monospace and `backticks`) */
 #chat .msg .content .irc-monospace,
 #chat .msg .content code {
-	padding: 0 3px;
+	margin: -0.2em 0;
+	padding: 0 0.2em;
+	border: 1px solid var(--dc-border-field);
 	border-radius: 4px;
 	background: color-mix(in srgb, var(--dc-brand) 8%, transparent);
 	color: var(--code-color);
@@ -1935,7 +2025,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	box-sizing: border-box;
 	margin: 4px 0;
 	padding: 7px 8px;
-	border: 1px solid var(--dc-border-subtle);
+	border: 1px solid var(--dc-border-field);
 	border-radius: 4px;
 
 	/* 18px, unitless so the hidden ``` lines (font-size 0) add no height */
@@ -1945,7 +2035,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #chat .blend-code-first,
 #chat .blend-code-last,
 #chat .blend-code-only {
-	border-color: var(--dc-border-subtle);
+	border-color: var(--dc-border-field);
 }
 
 /* "Join pasted lines": the rows of one paste read as one message, with no name line
@@ -1973,6 +2063,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #chat .msg .content pre.irc-code-block .irc-monospace,
 #chat .msg .content .blend-code-line code,
 #chat .msg .content .blend-code-line .irc-monospace {
+	margin: 0;
 	padding: 0;
 	border: 0;
 	border-radius: 0;
@@ -1989,7 +2080,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	--code-number: var(--dc-code-number);
 	--code-title: var(--dc-code-title);
 	--code-attr: var(--dc-code-attr);
-	--code-meta: hsl(185 49% 59%);
+	--code-meta: var(--dc-code-builtin);
 }
 
 #chat .hljs .hljs-tag,
@@ -1998,7 +2089,23 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #chat .hljs .hljs-built_in {
+	color: var(--dc-code-type);
+}
+
+#chat .hljs .hljs-symbol {
 	color: var(--dc-code-builtin);
+}
+
+#chat .hljs .hljs-property {
+	color: var(--dc-code-property);
+}
+
+#chat .hljs .hljs-operator {
+	color: var(--dc-code-operator);
+}
+
+#chat .hljs :is(.hljs-literal, .hljs-params, .hljs-variable):not(.language_) {
+	color: inherit;
 }
 
 #chat .hljs .hljs-comment,
@@ -2044,6 +2151,10 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	border-radius: 6px;
 	color: var(--dc-text-subtle);
 	font-size: 16px;
+}
+
+#chat .msg .msg-actions button:hover::before {
+	transform: scale(1.1);
 }
 
 #chat .msg .msg-actions button:hover,
@@ -2330,20 +2441,18 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #chat .scroll-down-arrow {
-	width: 40px;
-	height: 40px;
-	border: 1px solid var(--dc-border-subtle);
+	width: 36px;
+	height: 36px;
+	border: 0;
 	background: var(--dc-bg-popout);
-	box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
-	color: var(--dc-text-strong);
+	box-shadow: none;
+	color: var(--dc-text-normal);
 	font-size: 18px;
-	line-height: 38px;
+	line-height: 36px;
 }
 
 #chat .scroll-down:hover .scroll-down-arrow {
-	border-color: var(--dc-brand);
-	background: var(--dc-brand);
-	color: #fff;
+	background: var(--dc-bg-lowest);
 }
 
 /* It lives in the same box as the member list; keep it over the chat */
@@ -2591,7 +2700,6 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 #chat .userlist .names {
 	padding: 0 8px 16px;
-	scrollbar-width: none;
 }
 
 #chat .user-mode {
@@ -3053,6 +3161,33 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		border: 0;
 		background: var(--dc-bg-lower);
 		line-height: normal;
+	}
+
+	/* You, over the search box */
+	#settings .settings-user {
+		grid-column: 1;
+		grid-row: 1 / 3;
+		gap: 12px;
+		width: auto;
+		height: 72px;
+		margin: 0;
+		padding: 16px 24px 8px;
+		border: 0;
+		border-radius: 12px 0 0;
+		background: var(--dc-bg-lower);
+	}
+
+	#settings:has(.settings-user) {
+		grid-template-rows: var(--win-bar) 23px auto minmax(0, 1fr);
+	}
+
+	#settings:has(.settings-user) > .settings-header {
+		grid-row: 3;
+		border-radius: 0;
+	}
+
+	#settings:has(.settings-user) .settings-shell > .settings-nav {
+		grid-row: 4;
 	}
 
 	/* Help has no search: its menu starts at the top */
@@ -3686,6 +3821,72 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	font-weight: 500;
 }
 
+#settings .settings-user-picture {
+	width: 48px;
+	height: 48px;
+	background: var(--dc-brand);
+	color: #fff;
+	font-size: 16px;
+}
+
+#settings .settings-user-name {
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 20px;
+}
+
+#settings .settings-user-about {
+	margin-top: 2px;
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	line-height: 18px;
+}
+
+#settings .settings-user:hover .settings-user-about {
+	color: var(--dc-text-strong);
+}
+
+/* A choice of colours: a row of squares under the label, a thick ring and a tick on the
+   chosen one */
+#settings .setting-row:has(> .theme-swatches) {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+#settings .theme-swatch {
+	width: 48px;
+	height: 48px;
+	border-radius: 8px;
+	box-shadow: inset 0 0 0 1px var(--dc-text-subtle);
+}
+
+#settings .theme-swatch:has(input:checked) {
+	outline: 4px solid var(--dc-brand);
+	outline-offset: -2px;
+	box-shadow: none;
+}
+
+#settings .theme-swatch:has(input:checked)::before {
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	z-index: 1;
+	display: block;
+	width: 24px;
+	height: 24px;
+	border: 0;
+	margin: 0;
+	padding: 0;
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	border-radius: 50%;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.500 3.300 3.300L17 9'/%3E%3C/svg%3E") var(--dc-brand);
+	content: "";
+}
+
 /* Theme tiles: Discord's theme swatches, a blurple ring on the chosen one */
 .theme-tile {
 	border: 0;
@@ -4100,8 +4301,12 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		margin-left: 8px;
 	}
 
-	#footer .settings::before {
+	#form #submit::before {
 		font-size: 18px;
+	}
+
+	#footer .settings::before {
+		font-size: 20px;
 	}
 }
 
@@ -4647,7 +4852,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 	body:has(> .dc-titlebar .dc-titlebar-inbox) .mentions-popup {
 		top: 4px;
-		right: 7px;
+		right: 48px;
 	}
 
 	.dc-titlebar-name {
@@ -4692,6 +4897,128 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 	.dc-titlebar.dc-home-open :is(.dc-titlebar-icon, .dc-titlebar-name) {
 		display: none;
+	}
+}
+
+/* Dropdowns: Discord's chevron in place of the browser's arrow */
+select.input {
+	padding-right: 36px;
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394949c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	background-size: 18px;
+}
+
+/* Recent mentions: Discord's inbox, a card for each message */
+.mentions-popup {
+	padding: 0 16px 16px;
+	background: var(--dc-bg-popout);
+	color: var(--dc-text-normal);
+	scrollbar-width: thin;
+}
+
+.mentions-popup > .mentions-popup-title {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	align-items: center;
+	min-height: 32px;
+	margin: 0 -16px;
+	padding: 16px;
+	background: inherit;
+	color: var(--dc-text-strong);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+.mentions-popup > p {
+	margin: 0;
+	padding: 24px 0;
+	color: var(--dc-text-subtle);
+	text-align: center;
+}
+
+.mentions-popup .dismiss-all-mentions {
+	padding: 6px 11px;
+	border-color: rgb(153 153 153 / 4%);
+	background: rgb(148 148 156 / 12%);
+	color: var(--dc-text-strong);
+	font-size: 14px;
+	line-height: 18px;
+}
+
+.mentions-popup .dismiss-all-mentions:hover {
+	background: rgb(148 148 156 / 20%);
+}
+
+.mentions-popup .msg {
+	margin: 0 0 8px;
+	padding: 12px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 12px;
+	background: var(--dc-bg-menu);
+}
+
+.mentions-popup .from {
+	color: var(--dc-text-subtle);
+	font-size: 14px;
+	line-height: 22px;
+}
+
+.mentions-popup .from .user {
+	font-size: 16px;
+	font-weight: 500;
+}
+
+.mentions-popup .time {
+	color: var(--dc-text-time);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.mentions-popup .msg .content,
+.mentions-popup .msg .content[data-jump-to]:hover {
+	margin-top: 2px;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--dc-text-normal);
+	font-size: 16px;
+	line-height: 22px;
+}
+
+.mentions-popup .msg:has(.content[data-jump-to]:hover) {
+	background: linear-gradient(var(--dc-mod-hover), var(--dc-mod-hover)) var(--dc-bg-menu);
+}
+
+.mentions-popup .msg-dismiss {
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	color: var(--dc-text-subtle);
+}
+
+.mentions-popup .msg-dismiss:hover {
+	background: var(--dc-mod-hover);
+	color: var(--dc-text-strong);
+}
+
+@media (width <= 768px) {
+	.mentions-popup {
+		background: var(--dc-bg-lower);
+	}
+}
+
+@media (width > 768px) {
+	.mentions-popup {
+		width: 560px;
+		max-height: min(716px, calc(100vh - 80px));
+		box-sizing: border-box;
+		border: 0;
+		border-radius: 8px;
+		box-shadow: 0 0 0 1px var(--dc-border-subtle), var(--dc-shadow-popout);
 	}
 }
 
