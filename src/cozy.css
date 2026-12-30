@@ -12,6 +12,38 @@
  */
 
 @media (width > 768px) {
+	.loading-message {
+		flex-wrap: wrap;
+		margin-top: 17px;
+		padding: 0 16px 0 72px;
+	}
+
+	.loading-message .loading-message-avatar {
+		display: block;
+		position: absolute;
+		left: 16px;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+	}
+
+	.loading-message-nick {
+		margin: 3px 4px 3px 0;
+	}
+
+	.loading-message .loading-message-time {
+		position: static;
+		order: 1;
+		margin-top: 3px;
+	}
+
+	.loading-message-text {
+		flex: 0 0 100%;
+		order: 2;
+		max-width: none;
+		padding: 3px 0;
+	}
+
 	#chat .msg {
 		display: grid;
 		grid-template-columns: auto 1fr;
