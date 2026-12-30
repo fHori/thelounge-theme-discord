@@ -2912,7 +2912,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		height: auto;
 		padding: var(--win-y) var(--win-x);
 		overflow: hidden;
-		background: rgb(0 0 0 / 74%);
+		background: rgb(0 0 0 / 72%);
 	}
 
 	/* The bar over the page */
@@ -3010,14 +3010,10 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		margin: 0 auto;
 	}
 
-	#help .settings-page-inner h2:first-of-type {
-		margin-top: 0;
-	}
-
 	/* Cards and fields, a step lighter and darker than the page */
 	#settings .settings-page-inner,
 	#help .settings-page-inner {
-		--dc-bg-panel: color-mix(in srgb, #fff 5.5%, var(--window-bg-color));
+		--dc-bg-panel: color-mix(in srgb, #97979f 7%, color-mix(in srgb, #fff 2.6%, var(--window-bg-color)));
 		--dc-bg-lowest: color-mix(in srgb, #000 12%, color-mix(in srgb, #fff 2.6%, var(--window-bg-color)));
 	}
 
@@ -3033,14 +3029,15 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#help .window-close,
 	#connect .window-close {
 		position: absolute;
-		top: calc(var(--win-y) + 8px);
-		right: calc(var(--win-x) + 8px);
+		top: calc(var(--win-y) + 9px);
+		right: calc(var(--win-x) + 9px);
 		z-index: 2;
 		display: block;
 		width: 32px;
 		height: 32px;
+		box-sizing: border-box;
 		padding: 0;
-		border: 0;
+		border: 1px solid transparent;
 		border-radius: 8px;
 		background: none;
 		color: #abacb2;
@@ -3054,14 +3051,15 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		display: block;
 		height: 100%;
 		background: currentcolor;
-		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")
-			center / 22px no-repeat;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M4.75 4.75l10.5 10.5M15.25 4.75l-10.5 10.5'/%3E%3C/svg%3E")
+			center / 20px no-repeat;
 	}
 
 	#settings .window-close:hover,
 	#help .window-close:hover,
 	#connect .window-close:hover {
-		background: var(--dc-mod-hover);
+		border-color: rgb(151 151 159 / 4%);
+		background: rgb(151 151 159 / 16.4%);
 		color: var(--dc-text-strong);
 	}
 }
@@ -3084,7 +3082,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		content: "";
 		z-index: 1;
 		grid-area: 1 / 1 / -1 / -1;
-		border: 1px solid var(--dc-border-subtle);
+		border: 1px solid color-mix(in srgb, #97979f 12%, var(--dc-bg-lower));
 		border-radius: 12px;
 		pointer-events: none;
 	}
@@ -5793,6 +5791,121 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		background: none;
 		border: 0;
 	}
+}
+
+/* --- Help: lists as cards, like Discord's keybinds --- */
+
+#help .settings-page-inner h2:first-of-type {
+	margin-top: 0;
+}
+
+#help .settings-page-inner h2 {
+	margin: 48px 0 16px;
+	padding: 0;
+	border: 0;
+	color: var(--dc-text-strong);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+/* A shortcut: what it does, then its keys. Rows that follow each other are one card. */
+#help .help-item {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 4px 24px;
+	padding: 16px;
+	border: 1px solid var(--dc-border-subtle);
+	border-width: 0 1px;
+	background: var(--dc-bg-panel);
+	font-size: 16px;
+	line-height: 24px;
+}
+
+#help .help-item + .help-item {
+	border-top-width: 1px;
+}
+
+#help :not(.help-item) + .help-item {
+	border-top-width: 1px;
+	border-radius: 12px 12px 0 0;
+}
+
+#help .help-item:not(:has(+ .help-item)) {
+	border-bottom-width: 1px;
+	border-radius: 0 0 12px 12px;
+}
+
+#help :not(.help-item) + .help-item:not(:has(+ .help-item)) {
+	border-radius: 12px;
+}
+
+#help .help-item .subject,
+#help .help-item .description {
+	display: block;
+	padding: 0;
+}
+
+#help .help-item .description {
+	min-width: 0;
+	color: var(--dc-text-normal);
+	overflow-wrap: anywhere;
+}
+
+#help .help-item .description p {
+	margin: 0;
+}
+
+#help .help-item .subject {
+	flex: none;
+}
+
+#help .help-item .subject > span {
+	display: flex;
+	gap: 4px;
+}
+
+#help kbd {
+	display: inline-block;
+	box-sizing: border-box;
+	min-width: 22px;
+	height: 24px;
+	margin: 0;
+	padding: 0 6px;
+	border: 1px solid rgb(151 151 159 / 18%);
+	border-radius: 4px;
+	background: rgb(151 151 159 / 15%);
+	color: var(--dc-text-strong);
+	font-family: var(--dc-font);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 22px;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+/* A command or gesture: its name, then what it does under it */
+#help .help-item:not(:has(> .subject kbd)) {
+	flex-direction: column;
+	justify-content: flex-start;
+}
+
+#help .help-item:not(:has(> .subject kbd)) .subject {
+	max-width: 100%;
+	white-space: normal;
+}
+
+#help .help-item:not(:has(> .subject kbd)) .description {
+	color: var(--dc-text-muted);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+#help .help-item .subject.gesture {
+	color: var(--dc-text-normal);
+	font-weight: 500;
 }
 
 /* --- Help > Plugins: cards, like Discord's list of apps --- */
