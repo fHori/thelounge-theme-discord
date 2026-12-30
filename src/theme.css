@@ -103,10 +103,17 @@
 	--dc-font-code: "gg mono", "Source Code Pro", Consolas, "Andale Mono WT", "Andale Mono", "Lucida Console", "DejaVu Sans Mono", "Liberation Mono", Monaco, "Courier New", monospace;
 
 	/* Channel hash, drawn as a mask so it takes the text colour */
-	--dc-hash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 3.5 8 20.5M16 3.5l-2 17M4.5 9h16M3.5 15h16'/%3E%3C/svg%3E");
+	--dc-hash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.9 3 8.1 21M15.9 3l-1.8 18M4 8.5h17M3 15.5h17'/%3E%3C/svg%3E");
 
 	/* The magnifier in search boxes */
-	--dc-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23abacb2' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E");
+	--dc-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23abacb2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='m15.5 15.5 6 6'/%3E%3C/svg%3E");
+
+	/* Small icons, as masks */
+	--dc-icon-gear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' stroke='black' stroke-width='1.2' stroke-linejoin='round' d='M9.9 4.3L10.3 1.7L13.7 1.7L14.1 4.3L16.0 5.1L18.0 3.5L20.5 6.0L18.9 8.0L19.7 9.9L22.3 10.3L22.3 13.7L19.7 14.1L18.9 16.0L20.5 18.0L18.0 20.5L16.0 18.9L14.1 19.7L13.7 22.3L10.3 22.3L9.9 19.7L8.0 18.9L6.0 20.5L3.5 18.0L5.1 16.0L4.3 14.1L1.7 13.7L1.7 10.3L4.3 9.9L5.1 8.0L3.5 6.0L6.0 3.5L8.0 5.1ZM12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Z'/%3E%3C/svg%3E");
+	--dc-icon-people: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM2 20.7c0-2.9 3.1-5 7-5s7 2.1 7 5c0 .8-.6 1.3-1.4 1.3H3.4c-.8 0-1.4-.5-1.4-1.3ZM15.5 2a3.7 3.7 0 0 0-3.3 2 6 6 0 0 1 2.7 5.3A3.7 3.7 0 1 0 15.5 2ZM15.3 11.2a5.6 5.6 0 0 1-1.3 2.7c2.4 1.1 4 3 4 5.6h2.7c.8 0 1.3-.5 1.3-1.3 0-3.5-2.6-6.6-6.7-7Z'/%3E%3C/svg%3E");
+	--dc-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E");
+	--dc-icon-more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='4' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='12' cy='20' r='2'/%3E%3C/svg%3E");
+	--dc-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
 	/* The pill on the rail's left edge */
 	--dc-pill-8: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='8'%3E%3Crect x='-4' width='8' height='8' rx='4' fill='%23fbfbfb'/%3E%3C/svg%3E");
@@ -652,11 +659,11 @@ a:where(:not(.btn)),
 }
 
 #sidebar .channels .channel-list-item[data-type="channel"]::before {
-	content: "#";
-	font-family: var(--dc-font);
-	font-size: 22px;
-	font-weight: 400;
-	line-height: 24px;
+	content: "";
+	flex: none;
+	height: 20px;
+	background: currentcolor;
+	mask: var(--dc-hash) center / 20px no-repeat;
 }
 
 #sidebar .channels .channel-list-item.active::before {
@@ -706,7 +713,7 @@ a:where(:not(.btn)),
 	height: 12px;
 	margin: 0 0 0 4px;
 	background: currentcolor;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")
+	mask: var(--dc-icon-chevron)
 		center / contain no-repeat;
 	opacity: 1;
 	transition: transform 0.1s;
@@ -940,7 +947,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	border-radius: 12px;
 	background:
 		var(--dc-home-icon-rest)
-			center / 22px no-repeat,
+			center / 28px no-repeat,
 		var(--dc-mod-hover);
 	cursor: pointer;
 	transition: background-color 0.15s ease-out;
@@ -1276,9 +1283,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 .quick-switcher-item.type-channel .quick-switcher-icon::before {
-	content: "#";
-	font-size: 22px;
-	font-weight: 400;
+	content: "";
+	width: 20px;
+	height: 20px;
+	background: currentcolor;
+	mask: var(--dc-hash) center / 20px no-repeat;
 }
 
 .quick-switcher-item.type-lobby .quick-switcher-icon {
@@ -1401,8 +1410,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 #sidebar .network-browse::before {
 	content: "";
 	display: block;
-	width: 18px;
-	height: 18px;
+	width: 20px;
+	height: 20px;
 	margin: auto;
 	background: currentcolor;
 	mask: var(--dc-icon) center / contain no-repeat;
@@ -1459,7 +1468,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	right: 8px;
 	bottom: 8px;
 	height: 58px;
-	padding: 0 8px;
+	padding: 0 12px 0 8px;
 	box-sizing: border-box;
 	border: 1px solid var(--dc-border-muted);
 	border-radius: 8px;
@@ -1565,7 +1574,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	font-weight: 500;
 }
 
-#footer .tooltipped {
+#footer .tooltipped,
+#footer .tooltipped > a {
 	display: inline-flex;
 }
 
@@ -1634,12 +1644,14 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #chat .chat-view[data-type="channel"] .header::before {
-	content: "#";
+	content: "";
 	order: 2;
-	margin: 0 8px 0 4px;
-	color: var(--dc-text-muted);
-	font-size: 24px;
-	font-weight: 400;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin: 0 9px 0 4px;
+	background: var(--dc-text-muted);
+	mask: var(--dc-hash) center / 20px no-repeat;
 }
 
 #chat .header .topic {
@@ -1699,11 +1711,51 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	white-space: pre;
 }
 
-/* Desktop: 32px buttons, 40px apart */
+/* Desktop: 32px buttons, 40px apart, with 20px icons. The first pixel is under the window's edge line. */
 @media (width > 768px) {
-	#viewport #chat .header button:is(.rt, .mentions, .search, .menu, .close) {
+	#chat .header {
+		height: calc(var(--dc-header) + 1px);
+		padding-top: 1px;
+	}
+
+	#viewport #chat .header button:is(.lt, .rt, .mentions, .search, .menu, .close) {
 		width: 32px;
+		height: 32px;
+	}
+
+	#viewport #chat .header button:is(.rt, .mentions, .search, .menu, .close) {
 		margin: 0 2px 0 6px;
+	}
+
+	#viewport #chat .header button:is(.lt, .rt, .menu)::before {
+		content: "";
+		display: block;
+		width: 20px;
+		height: 20px;
+		margin: auto;
+		background: currentcolor;
+		mask: var(--dc-icon-menu) center / contain no-repeat;
+	}
+
+	#viewport #chat .header button.rt::before {
+		mask-image: var(--dc-icon-people);
+	}
+
+	#viewport #chat .header button.menu::before {
+		mask-image: var(--dc-icon-more);
+	}
+
+	#chat .scroll-down-arrow {
+		display: grid;
+		place-items: center;
+	}
+
+	#chat .scroll-down-arrow::after {
+		content: "";
+		width: 24px;
+		height: 24px;
+		background: currentcolor;
+		mask: var(--dc-icon-chevron) center / contain no-repeat;
 	}
 }
 
@@ -2663,8 +2715,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 .typing-dots span {
-	width: 5px;
-	height: 5px;
+	width: 7px;
+	height: 7px;
 	background: var(--dc-text-normal);
 }
 
@@ -2678,7 +2730,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 #chat .userlist .count {
 	height: auto;
-	padding: 12px 8px 0;
+	padding: 12px 8px 0 7px;
 	border: 0;
 	background: transparent;
 	box-shadow: none;
@@ -2699,7 +2751,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #chat .userlist .names {
-	padding: 0 8px 16px;
+	padding: 0 8px 16px 7px;
 }
 
 #chat .user-mode {
@@ -2946,6 +2998,117 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 }
 
+/* ---------- Loading ---------- */
+
+/* Discord's placeholders: rounded blocks that breathe between two greys */
+:is(.window, #chat) .channel-browser-skeleton :is(.channel-browser-name, .channel-browser-meta) > span,
+.search-skeleton-row span,
+.profile-skeleton,
+.loading-block {
+	border-radius: 8px;
+	background: var(--dc-mod-hover);
+	animation: dc-loading 1.6s ease-in-out infinite;
+}
+
+@keyframes dc-loading {
+	0%,
+	100% {
+		background-color: rgb(148 148 156 / 12%);
+	}
+
+	50% {
+		background-color: rgb(153 153 153 / 8%);
+	}
+}
+
+/* A channel's first messages, laid out like the messages to come */
+.loading-messages {
+	padding: 0 0 16px;
+}
+
+.loading-message {
+	align-items: flex-start;
+	padding: 3px 16px 3px 80px;
+	position: relative;
+}
+
+.loading-message .loading-block {
+	height: 16px;
+}
+
+.loading-message .loading-message-time {
+	position: absolute;
+	left: 32px;
+	margin: 0;
+}
+
+.loading-message-nick {
+	width: auto;
+	margin-right: 8px;
+}
+
+.expression-picker .picker-loading .loading-block {
+	animation-delay: 0.15s;
+}
+
+/* Typing: three dots fading in turn, in 12 steps */
+.typing-dots span {
+	animation: dc-typing 1.2s steps(12) infinite;
+}
+
+.typing-dots span:nth-child(1) {
+	animation-delay: -1.2s;
+}
+
+.typing-dots span:nth-child(2) {
+	animation-delay: -1.05s;
+}
+
+.typing-dots span:nth-child(3) {
+	animation-delay: -0.9s;
+}
+
+@keyframes dc-typing {
+	0%,
+	50%,
+	100% {
+		opacity: 0.32;
+		scale: 0.8;
+	}
+
+	25% {
+		opacity: 1;
+		scale: 1;
+	}
+}
+
+/* The emoji and GIF picker opens faster than the other popups */
+@media (prefers-reduced-motion: no-preference) {
+	.expression-picker {
+		animation: dc-picker 0.1s ease-out backwards;
+	}
+}
+
+@keyframes dc-picker {
+	from {
+		opacity: 0;
+		scale: 0.98;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.window, #chat) .channel-browser-skeleton :is(.channel-browser-name, .channel-browser-meta) > span,
+	.search-skeleton-row span,
+	.profile-skeleton,
+	.loading-block {
+		animation: none;
+	}
+
+	.typing-dots span {
+		animation-duration: 2.4s;
+	}
+}
+
 /* ---------- Windows: settings, help, connect ---------- */
 
 .window h1,
@@ -3157,7 +3320,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		grid-column: 1;
 		grid-row: 1 / 3;
 		height: auto;
-		padding: 16px 16px 8px;
+		padding: 16px 16px 8px 17px;
 		border: 0;
 		background: var(--dc-bg-lower);
 		line-height: normal;
@@ -3169,20 +3332,21 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		grid-row: 1 / 3;
 		gap: 12px;
 		width: auto;
-		height: 72px;
+		height: 81px;
 		margin: 0;
-		padding: 16px 24px 8px;
+		padding: 25px 24px 8px 25px;
 		border: 0;
 		border-radius: 12px 0 0;
 		background: var(--dc-bg-lower);
 	}
 
 	#settings:has(.settings-user) {
-		grid-template-rows: var(--win-bar) 23px auto minmax(0, 1fr);
+		grid-template-rows: var(--win-bar) 32px auto minmax(0, 1fr);
 	}
 
 	#settings:has(.settings-user) > .settings-header {
 		grid-row: 3;
+		padding-top: 8px;
 		border-radius: 0;
 	}
 
@@ -3220,7 +3384,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		grid-column: 1;
 		grid-row: 3;
 		width: auto;
-		padding: 8px 16px 20px;
+		padding: 4px 16px 20px 17px;
 		border: 0;
 		background: var(--dc-bg-lower);
 		scrollbar-width: thin;
@@ -3353,7 +3517,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#settings,
 	#help {
 		--win-x: max(40px, calc((100vw - 1400px) / 2));
-		--win-y: clamp(24px, 7.04vh, 72px);
+		--win-y: max(24px, calc((100vh - max(820px, 86vh)) / 2));
 	}
 
 	#settings::before,
@@ -3474,9 +3638,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #settings .settings-search::before {
-	left: 13px;
-	font-size: 14px;
-	color: var(--dc-text-normal);
+	content: "";
+	left: 12px;
+	width: 16px;
+	height: 16px;
+	background: var(--dc-icon-search) center / contain no-repeat;
 }
 
 #settings .settings-search kbd {
@@ -3530,6 +3696,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 .settings-nav button::before {
 	width: 20px;
 	color: inherit;
+	font-size: 16.5px;
+}
+
+/* Wide glyphs, brought down to the others' size */
+.settings-nav button:is(.icon-messages, .icon-input, .icon-trackers, .icon-previews)::before {
 	font-size: 15px;
 }
 
@@ -3996,15 +4167,14 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		width: 214px;
 		min-width: 0;
 		height: 32px !important;
-		/* Ends 7px from the window's edge, in line with the profile card */
-		margin: 0 -1px 0 0;
+		margin: 0;
 		padding: 0 32px 0 8px;
 		border: 0;
 		border-radius: 8px;
 		box-shadow: none;
 		background:
 			var(--dc-icon-search)
-				right 9px center / 16px no-repeat,
+				right 5px center / 16px no-repeat,
 			var(--dc-bg-field);
 		color: var(--dc-text-normal);
 		font-size: 14px;
@@ -4064,11 +4234,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	/* With the member list open, the box spans its column, starting just past its
-	   edge, so the icons end at the line, as in Discord. 17px: the 7px beside the
-	   box, and 10px past the line. */
+	   edge, so the icons end at the line, as in Discord. 20px: 8px beside the box and
+	   12px past the line. */
 	#viewport.userlist-open #chat .chat-view[data-type="channel"] form.message-search .input-wrapper .search-box,
 	#chat .chat-view[data-type="channel"]:has(.userlist) form.message-search .input-wrapper .search-box:focus-within {
-		width: calc(var(--dc-members) - 17px);
+		width: calc(var(--dc-members) - 20px);
 	}
 
 	#chat .chat-view[data-type="query"] form.message-search .input-wrapper .search-box:not(:focus-within) {
@@ -4200,7 +4370,7 @@ form.message-search .search-suggestion-hint {
 	}
 
 	#viewport.userlist-open #chat-container:has(.chat-view[data-type="channel"]) #form {
-		margin-right: calc(var(--dc-members) + 8px);
+		margin-right: calc(var(--dc-members) + 9px);
 	}
 }
 
@@ -4236,11 +4406,11 @@ form.message-search .search-suggestion-hint {
 }
 
 #form #upload::before {
-	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 4a1 1 0 1 0-2 0v7H4a1 1 0 1 0 0 2h7v7a1 1 0 1 0 2 0v-7h7a1 1 0 1 0 0-2h-7V4Z'/%3E%3C/svg%3E");
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M3 12h18'/%3E%3C/svg%3E");
 }
 
 #form #gif::before {
-	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6Zm4.4 3.2c-1 .6-1.5 1.6-1.5 2.8s.5 2.2 1.5 2.8c.9.6 2.1.6 3 0l.4-.3V12h-2.1v1.1h.9v.7c-.6.3-1.2.3-1.7 0-.6-.4-.9-1-.9-1.8s.3-1.4.9-1.8c.5-.3 1.2-.3 1.8.1l.6-.9c-1-.7-2.1-.8-2.9-.2ZM12 9h-1.2v6H12V9Zm1.6 0H18v1.1h-3.2v1.4h2.8v1.1h-2.8V15h-1.2V9Z'/%3E%3C/svg%3E");
+	--dc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M10 9.5C9.4 9 8.7 8.8 8 8.8c-1.9 0-3.1 1.4-3.1 3.2s1.2 3.2 3.1 3.2c.8 0 1.5-.3 2.1-.8v-2H8.3M13.2 8.8v6.4M16.3 15.2V8.8h3.3M16.3 12.2h2.8'/%3E%3C/mask%3E%3Crect x='2' y='2' width='20' height='20' rx='4' mask='url(%23m)'/%3E%3C/svg%3E");
 }
 
 #form #emoji::before {
@@ -4269,7 +4439,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
    and 40px apart. Phones keep the larger ones. */
 @media (width > 768px) {
 	#form {
-		padding-right: 12px;
+		padding-right: 1px;
 	}
 
 	/* With the + there, text lines up with the messages above */
@@ -4281,11 +4451,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		color: var(--dc-placeholder);
 	}
 
-	#form #upload::before {
-		width: 22px;
-		height: 22px;
-	}
-
+	#form #upload::before,
 	#form #gif::before {
 		width: 20px;
 		height: 20px;
@@ -4302,11 +4468,17 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	}
 
 	#form #submit::before {
-		font-size: 18px;
+		font-size: 15px;
 	}
 
 	#footer .settings::before {
-		font-size: 20px;
+		content: "";
+		display: block;
+		width: 20px;
+		height: 20px;
+		margin: auto;
+		background: currentcolor;
+		mask: var(--dc-icon-gear) center / contain no-repeat;
 	}
 }
 
@@ -4543,17 +4715,18 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 #chat .profile-card[data-picture="loading"] .profile-banner,
 #chat .profile-card[data-picture="loading"] .profile-avatar::before {
 	content: "";
-	background: linear-gradient(90deg, transparent, var(--dc-mod-selected), transparent) 0 0 / 200% 100% no-repeat, color-mix(in srgb, #94949c 12%, var(--dc-bg-popout));
-	animation: dc-glimmer 1.4s ease-in-out infinite;
+	background: var(--dc-bg-popout);
+	animation: dc-loading-picture 1.6s ease-in-out infinite;
 }
 
-@keyframes dc-glimmer {
-	from {
-		background-position: 200% 0, 0 0;
+@keyframes dc-loading-picture {
+	0%,
+	100% {
+		background: color-mix(in srgb, #94949c 12%, var(--dc-bg-popout));
 	}
 
-	to {
-		background-position: -100% 0, 0 0;
+	50% {
+		background: color-mix(in srgb, #999 8%, var(--dc-bg-popout));
 	}
 }
 
@@ -4792,15 +4965,17 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	.dc-titlebar-buttons {
 		position: absolute;
 		top: 0;
-		right: 8px;
+		right: 12px;
 		display: flex;
-		gap: 4px;
+		gap: 12px;
 		pointer-events: auto;
 	}
 
 	.dc-titlebar-buttons button {
-		width: 32px;
-		height: 32px;
+		width: 24px;
+		height: 24px;
+		margin: 4px 0;
+		border-radius: 6px;
 		color: var(--dc-text-soft);
 	}
 
@@ -4933,7 +5108,8 @@ select.input {
 	line-height: 24px;
 }
 
-.mentions-popup > p {
+.mentions-popup > p,
+.mentions-popup > .mentions-loading {
 	margin: 0;
 	padding: 24px 0;
 	color: var(--dc-text-subtle);
@@ -6018,6 +6194,38 @@ select.input {
 	}
 
 	/* --- Cozy messages: avatar, "name  time" line, text below --- */
+
+	.loading-message {
+		flex-wrap: wrap;
+		margin-top: 17px;
+		padding: 0 12px 0 64px;
+	}
+
+	.loading-message .loading-message-avatar {
+		display: block;
+		position: absolute;
+		left: 12px;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+	}
+
+	.loading-message-nick {
+		margin: 3px 4px 3px 0;
+	}
+
+	.loading-message .loading-message-time {
+		position: static;
+		order: 1;
+		margin-top: 3px;
+	}
+
+	.loading-message-text {
+		flex: 0 0 100%;
+		order: 2;
+		max-width: none;
+		padding: 3px 0;
+	}
 
 	#chat .msg {
 		display: grid;
