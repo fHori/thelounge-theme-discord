@@ -9,11 +9,7 @@
 	--body-color: #2e2e34;
 	--body-color-muted: #666770;
 	--link-color: #006dd4;
-	--dc-lift-panel: 0%;
-	--dc-lift-input: 100%;
-	--dc-lift-menu: 0%;
-	--dc-input-shade: 2%;
-	--dc-border-subtle: rgb(151 151 159 / 28%);
+	--dc-border-subtle: rgb(151 151 158 / 28%);
 	--dc-text-strong: #28282d;
 	--dc-text-soft: #6c6d76;
 	--dc-text-danger: #b92733;
@@ -31,7 +27,7 @@
 	--dc-code-type: #9b277e;
 	--dc-code-builtin: #884800;
 	--dc-code-comment: #696a73;
-	--dc-mod-selected: rgb(151 151 159 / 24%);
+	--dc-mod-selected: rgb(150 150 159 / 24%);
 	--dc-online: #01783e;
 	--dc-idle: #faaa00;
 	--dc-offline: #5f606a;
@@ -43,6 +39,29 @@
 	--warning-color: #945300;
 	--success-color: #01713a;
 	--subtle-bg-color: rgb(151 151 159 / 8%);
+	--dc-bg-panel: #fbfbfb;
+	--dc-bg-input: #fff;
+	--dc-bg-menu: #fff;
+	--dc-bg-field: rgb(0 0 0 / 2%);
+	--dc-scrim: rgb(0 0 0 / 52%);
+	--dc-border-muted: rgb(150 150 160 / 20%);
+	--dc-border-field: rgb(150 150 160 / 40%);
+	--dc-border-check: #84858d;
+	--dc-text-subtle: #595a63;
+	--dc-text-time: #70717a;
+	--dc-text-positive: #01713a;
+	--dc-placeholder-field: #696a73;
+	--dc-weight-unread: 600;
+	--dc-danger: #d6363f;
+	--dc-mentioned-hover: 12%;
+	--dc-switch-border: rgb(0 0 0 / 16%);
+	--dc-switch-thumb: #62636d;
+	--dc-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23595a63' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E");
+}
+
+/* The dark looks lighten these grey icons */
+.emoji-picker-group-icon {
+	filter: grayscale(1);
 }
 
 /* Phones: the same surfaces as the app's, in these colours */
@@ -58,5 +77,6 @@
 		--dc-m-hairline: #e1e1e4;
 		--dc-m-muted: #6c6d76;
 		--window-bg-color: var(--dc-m-bg);
+		--dc-bg-panel: #fff;
 	}
 }
