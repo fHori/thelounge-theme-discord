@@ -1962,7 +1962,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	line-height: 22px;
 }
 
-html[data-theme-chat-roles="false"] #chat .msg .from .user::after {
+html[data-theme-irc-roles="false"] #chat :is(.msg .from, .userlist) .user::after {
 	content: var(--dc-nick-icon, "") attr(data-name);
 }
 
@@ -2902,7 +2902,7 @@ html[data-theme-chat-roles="false"] #chat .msg .from .user::after {
 }
 
 #chat .userlist .user::after {
-	content: var(--dc-nick-icon, "") attr(data-name); /* the icon is from client.js */
+	content: var(--dc-nick-icon, "") attr(data-mode) attr(data-name); /* as in messages */
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;

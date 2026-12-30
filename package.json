@@ -115,10 +115,10 @@
         },
         "group": "Messages"
       },
-      "chatRoles": {
+      "ircRoles": {
         "type": "boolean",
-        "label": "Roles in chat",
-        "description": "Shows people's IRC role before their name, like @ for operators and + for voiced.",
+        "label": "Show IRC roles",
+        "description": "Shows @ for operators, % for half-operators and + for voiced people before their names.",
         "default": true,
         "group": "Messages"
       },
