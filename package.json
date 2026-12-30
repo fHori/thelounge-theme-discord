@@ -58,17 +58,23 @@
         "description": "Discord's own four. Phones show Dark as Onyx, like Discord's app.",
         "default": "dark",
         "choices": {
-          "dark": "Dark",
-          "onyx": "Onyx",
+          "light": "Light",
           "ash": "Ash",
-          "light": "Light"
+          "dark": "Dark",
+          "onyx": "Onyx"
+        },
+        "swatches": {
+          "light": "#ffffff",
+          "ash": "#323339",
+          "dark": "#1d1d21",
+          "onyx": "#000000"
         },
         "css": {
           "onyx": "src/looks/onyx.css",
           "ash": "src/looks/ash.css",
           "light": "src/looks/light.css"
         },
-        "group": "Colours"
+        "group": "Theme"
       },
       "messageDisplay": {
         "type": "select",
@@ -108,7 +114,7 @@
         "description": "The bar and tint on messages that mention you.",
         "default": "#faa200",
         "cssVar": "--dc-mention",
-        "group": "Colours"
+        "group": "Theme"
       },
       "serverSiteIcons": {
         "type": "boolean",
