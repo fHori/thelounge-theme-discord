@@ -245,12 +245,17 @@ a:where(:not(.btn)),
 
 /* ---------- Sidebar: server rail + channel list ---------- */
 
+/* The rail's and sidebar's pinned pieces use position: fixed against #sidebar.
+   Core no longer gives it a transform when closed (that GPU layer blanked rows
+   on iOS); layout containment makes it their containing block without one,
+   so on phones they slide away with the closed drawer. */
 #sidebar {
 	flex-shrink: 0;
 	width: calc(var(--dc-rail) + var(--dc-sidebar));
 	background: var(--dc-bg-lowest);
 	color: var(--dc-text-muted);
 	position: relative;
+	contain: layout;
 }
 
 #sidebar .logo-container {
@@ -320,9 +325,11 @@ a:where(:not(.btn)),
 	position: static;
 	margin: 0 0 8px;
 	padding: 0;
+	margin-bottom: 8px;
 }
 
 /* Rail divider under the Home button, like Discord's */
+/* The line between Home and the servers */
 #sidebar .home::after {
 	content: "";
 	display: block;
@@ -330,7 +337,7 @@ a:where(:not(.btn)),
 	height: 2px;
 	margin: 8px auto 0;
 	border-radius: 1px;
-	background: var(--dc-border-subtle);
+	background: color-mix(in srgb, var(--dc-text-muted) 22%, transparent);
 }
 
 /* --- Network "server" icons ---
@@ -354,15 +361,12 @@ a:where(:not(.btn)),
 
 #sidebar .channel-list-item[data-type="lobby"]:hover {
 	background-color: transparent;
+	background-image: var(--dc-pill-20);
 }
 
 /* Unread pill on the rail's left edge: 8px when the network has unread, 20px on hover, 40px when active */
 #sidebar .network:has(.has-unread) .channel-list-item[data-type="lobby"] {
 	background-image: var(--dc-pill-8);
-}
-
-#sidebar .channel-list-item[data-type="lobby"]:hover {
-	background-image: var(--dc-pill-20);
 }
 
 #sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"],
@@ -376,10 +380,36 @@ a:where(:not(.btn)),
 	display: none;
 }
 
+/* Server-name header above the channel list (::after of the active network's icon).
+   position: fixed resolves against #sidebar (see its contain: layout). */
 #sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
 #sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
 #sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
 	display: block;
+	content: attr(data-name);
+	position: fixed;
+	left: var(--dc-rail);
+	top: 0;
+	width: var(--dc-sidebar);
+	height: var(--dc-header);
+	padding: 0 16px;
+	box-sizing: border-box;
+	overflow: hidden;
+	border-bottom: 1px solid var(--dc-border-subtle);
+	border-left: 1px solid var(--dc-border-subtle);
+	border-top-left-radius: 8px;
+	background: var(--dc-bg-lowest);
+	color: var(--dc-text-strong);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: var(--dc-header);
+	text-align: left;
+	text-overflow: ellipsis;
+	text-transform: none;
+	white-space: nowrap;
+	z-index: 2;
+	pointer-events: none;
+	padding-right: 84px;
 }
 
 /* The 40px icon itself */
@@ -528,48 +558,6 @@ a:where(:not(.btn)),
 #sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip::before,
 #sidebar .channel-list-item[data-type="lobby"] .not-connected-tooltip::after {
 	display: none;
-}
-
-/* The rail's and sidebar's pinned pieces use position: fixed against #sidebar.
-   Core no longer gives it a transform when closed (that GPU layer blanked rows
-   on iOS); layout containment makes it their containing block without one,
-   so on phones they slide away with the closed drawer. */
-#sidebar {
-	contain: layout;
-}
-
-#sidebar .network {
-	margin-bottom: 8px;
-}
-
-/* Server-name header above the channel list (::after of the active network's icon).
-   position: fixed resolves against #sidebar (see its contain: layout below). */
-#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
-#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
-#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
-	content: attr(data-name);
-	position: fixed;
-	left: var(--dc-rail);
-	top: 0;
-	width: var(--dc-sidebar);
-	height: var(--dc-header);
-	padding: 0 16px;
-	box-sizing: border-box;
-	overflow: hidden;
-	border-bottom: 1px solid var(--dc-border-subtle);
-	border-left: 1px solid var(--dc-border-subtle);
-	border-top-left-radius: 8px;
-	background: var(--dc-bg-lowest);
-	color: var(--dc-text-strong);
-	font-size: 16px;
-	font-weight: 600;
-	line-height: var(--dc-header);
-	text-align: left;
-	text-overflow: ellipsis;
-	text-transform: none;
-	white-space: nowrap;
-	z-index: 2;
-	pointer-events: none;
 }
 
 /* --- Channel list (only the active network's, in the second column) --- */
@@ -885,17 +873,6 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	margin: 0 0 8px;
 }
 
-/* The line between Home and the servers */
-#sidebar .home::after {
-	content: "";
-	display: block;
-	width: 32px;
-	height: 2px;
-	margin: 8px auto 0;
-	border-radius: 1px;
-	background: color-mix(in srgb, var(--dc-text-muted) 22%, transparent);
-}
-
 #sidebar .home-button {
 	position: relative;
 	display: block;
@@ -1011,6 +988,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	background: var(--dc-bg-input);
 	color: var(--dc-text-normal);
 	font-size: 14px;
+	display: none;
 }
 
 #sidebar .home-dms-empty {
@@ -1049,6 +1027,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	white-space: nowrap;
 	text-overflow: ellipsis;
 	pointer-events: none;
+	transform: none;
 }
 
 /* With Home open, no server is selected */
@@ -1070,11 +1049,6 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	color: var(--dc-text-strong);
 }
 
-/* The quick switcher does what Home's own filter box did */
-#sidebar .home-dms-filter {
-	display: none;
-}
-
 /* "Find or start a conversation": opens the quick switcher, at the top of Home */
 #sidebar .home.open .quick-switcher-open {
 	position: fixed;
@@ -1091,6 +1065,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	font-size: 14px;
 	font-weight: 500;
 	cursor: pointer;
+	margin: 0;
 }
 
 #sidebar .home.open .quick-switcher-open:hover {
@@ -1331,12 +1306,6 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	display: none;
 }
 
-#sidebar .network:has(.channel-list-item.active) .channel-list-item[data-type="lobby"]::after,
-#sidebar:not(:has(.channel-list-item.active)) .network.last-active .channel-list-item[data-type="lobby"]::after,
-#sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .channel-list-item[data-type="lobby"]::after {
-	padding-right: 84px;
-}
-
 #sidebar .network:has(.channel-list-item.active) .network-lobby-open,
 #sidebar:not(:has(.channel-list-item.active)) .network.last-active .network-lobby-open,
 #sidebar:not(:has(.channel-list-item.active, .network.last-active)) .network:first-child .network-lobby-open,
@@ -1411,17 +1380,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	display: block;
 }
 
-#sidebar .home-dm-row::after {
-	transform: none;
-}
-
-#sidebar .home.open .quick-switcher-open {
-	margin: 0;
-}
-
 #chat .details-member-avatar,
 #chat .details-link-avatar {
 	display: inline-flex;
+	flex: none;
+	font-size: 0;
 }
 
 /* "N online" is for phones; desktop has the member list button */
@@ -1596,6 +1559,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	font-size: 16px;
 	font-weight: 600;
 	padding-left: 0;
+	order: 3;
+	flex-shrink: 0;
 }
 
 #chat .header > * {
@@ -1604,11 +1569,6 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 #chat .header .lt {
 	order: 1;
-}
-
-#chat .header .title {
-	order: 3;
-	flex-shrink: 0;
 }
 
 #chat .chat-view[data-type="channel"] .header::before {
@@ -1820,32 +1780,12 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 /* Status lines (join, part, quit, mode, nick...) */
-#chat .msg[data-type="join"],
-#chat .msg[data-type="part"],
-#chat .msg[data-type="quit"],
-#chat .msg[data-type="mode"],
-#chat .msg[data-type="mode_channel"],
-#chat .msg[data-type="nick"],
-#chat .msg[data-type="kick"],
-#chat .msg[data-type="away"],
-#chat .msg[data-type="back"],
-#chat .msg[data-type="topic"],
-#chat .msg[data-type="topic_set_by"],
-#chat .msg[data-type="chghost"],
-#chat .msg[data-type="condensed"] {
+#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="away"], [data-type="back"], [data-type="topic"], [data-type="topic_set_by"], [data-type="chghost"], [data-type="condensed"]) {
 	color: var(--dc-text-muted);
 	font-size: 14px;
 }
 
-#chat .msg[data-type="join"] .content,
-#chat .msg[data-type="part"] .content,
-#chat .msg[data-type="quit"] .content,
-#chat .msg[data-type="mode"] .content,
-#chat .msg[data-type="mode_channel"] .content,
-#chat .msg[data-type="nick"] .content,
-#chat .msg[data-type="condensed"] .content,
-#chat .msg[data-type="topic"] .content,
-#chat .msg[data-type="topic_set_by"] .content {
+#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="condensed"], [data-type="topic"], [data-type="topic_set_by"]) .content {
 	color: var(--dc-text-muted);
 }
 
@@ -3707,15 +3647,10 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 
 @media (width > 768px) {
 	#chat form.message-search .input-wrapper {
-		position: static;
+		position: relative;
 		height: auto;
 		overflow: visible;
 		background: none;
-	}
-
-	/* The box: core's .search-box holds the filter chips and the text input */
-	#chat form.message-search .input-wrapper {
-		position: relative;
 		top: 0;
 	}
 
@@ -3726,6 +3661,11 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		overflow: visible;
 	}
 
+	/* The box: core's .search-box holds the filter chips and the text input */
+	/* Chips and text scroll as one line in the narrow box: the input grows with
+	   its text, and typing keeps the caret, at the end, in view.
+	   The magnifier's room is a border, outside the scrolling area, so text stops
+	   before it; the outline draws the box's edge instead. */
 	#chat form.message-search .input-wrapper .search-box {
 		width: 214px;
 		min-width: 0;
@@ -3733,7 +3673,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		/* Ends 7px from the window's edge, in line with the profile card */
 		margin: 0 -1px 0 0;
 		padding: 0 32px 0 8px;
-		border: 1px solid var(--dc-border-subtle);
+		border: 0;
 		border-radius: 8px;
 		box-shadow: none;
 		background:
@@ -3743,28 +3683,9 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 		color: var(--dc-text-normal);
 		font-size: 14px;
 		transition: width 0.15s ease;
-	}
-
-	#chat form.message-search .input-wrapper .search-box:focus-within {
-		width: 300px;
-		min-width: 0;
-		border-color: var(--dc-brand);
-	}
-
-	#chat form.message-search .input-wrapper .search-box input {
-		height: 30px;
-		line-height: 30px;
-	}
-
-	/* Chips and text scroll as one line in the narrow box: the input grows with
-	   its text, and typing keeps the caret, at the end, in view */
-	#chat form.message-search .input-wrapper .search-box {
 		overflow: auto hidden;
 		scrollbar-width: none;
-		/* The magnifier's room is a border, outside the scrolling area, so text
-		   stops before it; the outline draws the box's edge instead */
 		padding-right: 0;
-		border: 0;
 		border-right: 32px solid transparent;
 		outline: 1px solid var(--dc-border-subtle);
 		outline-offset: -1px;
@@ -3773,18 +3694,22 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	}
 
 	#chat form.message-search .input-wrapper .search-box:focus-within {
+		width: 300px;
+		min-width: 0;
 		border-color: transparent;
 		outline-color: var(--dc-brand);
 	}
 
-	#chat form.message-search .input-wrapper .search-box::-webkit-scrollbar {
-		display: none;
-	}
-
 	#chat form.message-search .input-wrapper .search-box input {
+		height: 30px;
+		line-height: 30px;
 		flex: 1 0 auto;
 		field-sizing: content;
 		min-width: 60px;
+	}
+
+	#chat form.message-search .input-wrapper .search-box::-webkit-scrollbar {
+		display: none;
 	}
 
 	#chat form.message-search .input-wrapper .search-chip {
@@ -4902,12 +4827,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	border-bottom: 0;
 }
 
-#chat .details-member-avatar,
-#chat .details-link-avatar {
-	flex: none;
-	font-size: 0;
-}
-
 #chat .details-member-avatar::before {
 	content: var(--tl-initials, "");
 	display: flex;
@@ -5346,6 +5265,19 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	:root {
 		/* Keep at least 56px of chat visible beside the open drawer (Discord leaves ~15px) */
 		--dc-sidebar: min(303px, calc(100vw - var(--dc-rail) - 56px));
+		--dc-m-bg: #010001; /* page, chat, header, drawer */
+		--dc-m-surface: #131214; /* search pill, cards on black */
+		--dc-m-input: #1a191d; /* message box */
+		--dc-m-selected: #252327; /* selected channel, chips */
+		--dc-m-panel: #0b090e; /* floating user panel */
+		--dc-m-sheet: #0a0a0d; /* bottom sheets, settings pages */
+		--dc-m-card: #1b1b1d; /* grouped rows in sheets */
+		--dc-m-hairline: #201e23;
+		--dc-m-badge: #c41b3c;
+		--dc-m-muted: #94949a;
+
+		--window-bg-color: var(--dc-m-bg);
+		--body-bg-color: var(--dc-m-bg);
 	}
 
 	.channel-list-item,
@@ -5378,11 +5310,25 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 	#chat .msg .time {
 		left: 8px;
-		width: 52px;
+		width: auto;
+		position: static;
+		grid-row: 1;
+		grid-column: 2;
+		padding: 0;
+		text-align: left;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 16px;
+		visibility: visible;
 	}
 
 	#form {
-		margin: 0 8px 8px;
+		margin: 0 12px 12px;
+		min-height: 52px;
+		padding: 0 8px 0 16px;
+		border-radius: 26px;
+		background: var(--dc-m-input);
+		box-shadow: none;
 	}
 }
 
@@ -5391,21 +5337,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
    panel, cozy messages (avatar, name + time, text below), bottom-sheet menus. */
 
 @media (width <= 768px) {
-	:root {
-		--dc-m-bg: #010001;          /* page, chat, header, drawer */
-		--dc-m-surface: #131214;     /* search pill, cards on black */
-		--dc-m-input: #1a191d;       /* message box */
-		--dc-m-selected: #252327;    /* selected channel, chips */
-		--dc-m-panel: #0b090e;       /* floating user panel */
-		--dc-m-sheet: #0a0a0d;       /* bottom sheets, settings pages */
-		--dc-m-card: #1b1b1d;        /* grouped rows in sheets */
-		--dc-m-hairline: #201e23;
-		--dc-m-badge: #c41b3c;
-		--dc-m-muted: #94949a;
-
-		--window-bg-color: var(--dc-m-bg);
-		--body-bg-color: var(--dc-m-bg);
-	}
 
 	body,
 	.window,
@@ -5461,6 +5392,11 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	#chat .chat-view[data-type="channel"] .header::before {
 		margin: 0 4px 0 6px;
 		font-size: 22px;
+		grid-column: 2;
+		grid-row: 1;
+		align-self: end;
+		height: 24px;
+		line-height: 24px;
 	}
 
 	#chat .header .title::after {
@@ -5496,14 +5432,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 	#chat .chat-view .header > .lt {
 		grid-column: 1;
-	}
-
-	#chat .chat-view[data-type="channel"] .header::before {
-		grid-column: 2;
-		grid-row: 1;
-		align-self: end;
-		height: 24px;
-		line-height: 24px;
 	}
 
 	#chat .chat-view .header > .title {
@@ -5624,19 +5552,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 		line-height: 22px;
 	}
 
-	#chat .msg .time {
-		position: static;
-		grid-row: 1;
-		grid-column: 2;
-		width: auto;
-		padding: 0;
-		text-align: left;
-		font-size: 12px;
-		font-weight: 500;
-		line-height: 16px;
-		visibility: visible;
-	}
-
 	#chat .msg .content {
 		display: block;
 		grid-row: 2;
@@ -5705,43 +5620,16 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	}
 
 	/* Status lines (join/part/...) stay compact single lines */
-	#chat .msg[data-type="join"],
-	#chat .msg[data-type="part"],
-	#chat .msg[data-type="quit"],
-	#chat .msg[data-type="mode"],
-	#chat .msg[data-type="mode_channel"],
-	#chat .msg[data-type="nick"],
-	#chat .msg[data-type="kick"],
-	#chat .msg[data-type="topic"],
-	#chat .msg[data-type="condensed"],
-	#chat .msg[data-type="action"] {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) {
 		display: block;
 		margin-top: 4px;
 	}
 
-	#chat .msg[data-type="join"] .time,
-	#chat .msg[data-type="part"] .time,
-	#chat .msg[data-type="quit"] .time,
-	#chat .msg[data-type="mode"] .time,
-	#chat .msg[data-type="mode_channel"] .time,
-	#chat .msg[data-type="nick"] .time,
-	#chat .msg[data-type="kick"] .time,
-	#chat .msg[data-type="topic"] .time,
-	#chat .msg[data-type="condensed"] .time,
-	#chat .msg[data-type="action"] .time {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .time {
 		display: none;
 	}
 
-	#chat .msg[data-type="join"] .content,
-	#chat .msg[data-type="part"] .content,
-	#chat .msg[data-type="quit"] .content,
-	#chat .msg[data-type="mode"] .content,
-	#chat .msg[data-type="mode_channel"] .content,
-	#chat .msg[data-type="nick"] .content,
-	#chat .msg[data-type="kick"] .content,
-	#chat .msg[data-type="topic"] .content,
-	#chat .msg[data-type="condensed"] .content,
-	#chat .msg[data-type="action"] .content {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"]) .content {
 		display: inline;
 	}
 
@@ -5765,17 +5653,6 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	#chat .messages,
 	#chat-container:has(> .typing-indicator) #chat .messages {
 		padding-bottom: 30px;
-	}
-
-	/* --- Message box: a pill --- */
-
-	#form {
-		min-height: 52px;
-		margin: 0 12px 12px;
-		padding: 0 8px 0 16px;
-		border-radius: 26px;
-		background: var(--dc-m-input);
-		box-shadow: none;
 	}
 
 	#form #input {
