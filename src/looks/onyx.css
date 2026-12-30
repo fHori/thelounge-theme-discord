@@ -9,11 +9,7 @@
 	--body-color: #d4d5d8;
 	--body-color-muted: #7a7b83;
 	--link-color: #2781e7;
-	--dc-lift-panel: 0%;
-	--dc-lift-input: 6.4%;
-	--dc-lift-menu: 3%;
-	--dc-input-shade: 0%;
-	--dc-border-subtle: rgb(151 151 159 / 20%);
+	--dc-border-subtle: rgb(150 150 160 / 20%);
 	--dc-text-strong: #dcdcdf;
 	--dc-text-soft: #81828a;
 	--dc-text-danger: #eb5f5e;
@@ -30,4 +26,15 @@
 	--dc-code-type: #ff59d5;
 	--dc-code-builtin: #dc8d00;
 	--dc-code-comment: #888991;
+	--dc-bg-panel: #000;
+	--dc-bg-input: #101013;
+	--dc-bg-menu: #121214;
+	--dc-mod-active: rgb(150 150 160 / 20%);
+	--dc-mod-selected: rgb(150 150 159 / 24%);
+	--dc-border-muted: rgb(149 149 162 / 16%);
+	--dc-border-field: rgb(150 150 159 / 24%);
+	--dc-text-subtle: #96979e;
+	--dc-text-time: #73747d;
+	--dc-text-positive: #41a063;
+	--dc-placeholder-field: #7d7e87;
 }

@@ -9,11 +9,7 @@
 	--body-color: #f3f3f4;
 	--body-color-muted: #999aa1;
 	--link-color: #76aff6;
-	--dc-lift-panel: 2%;
-	--dc-lift-input: 3.4%;
-	--dc-lift-menu: 1.5%;
-	--dc-input-shade: 8%;
-	--dc-border-subtle: rgb(151 151 159 / 12%);
+	--dc-border-subtle: rgb(148 148 156 / 12%);
 	--dc-text-strong: #fff;
 	--dc-text-soft: #abacb2;
 	--dc-text-danger: #ffa09b;
@@ -30,6 +26,14 @@
 	--dc-code-type: #ffb6ed;
 	--dc-code-builtin: #ffc252;
 	--dc-code-comment: #b3b3b9;
+	--dc-bg-panel: #36373e;
+	--dc-bg-input: #393a41;
+	--dc-bg-menu: #3c3d45;
+	--dc-bg-field: rgb(0 0 0 / 8%);
+	--dc-text-subtle: #c5c6ca;
+	--dc-text-time: #9d9ea5;
+	--dc-text-positive: #7ecb94;
+	--dc-placeholder-field: #a4a5ab;
 }
 
 /* Phones: the same surfaces as the app's, in these colours */
