@@ -3259,7 +3259,66 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	font-weight: 500;
 }
 
+/* The open page's sections: a line under its icon, white beside the one in view */
+.settings-nav .settings-nav-sections {
+	position: relative;
+	margin: 0;
+	border: 0;
+}
+
+.settings-nav .settings-nav-sections::before {
+	content: "";
+	position: absolute;
+	top: 8px;
+	bottom: 8px;
+	left: 16px;
+	width: 2px;
+	background: var(--dc-border-subtle);
+}
+
+.settings-nav .settings-nav-sections li button,
+.settings-nav .settings-nav-sections li:not(.settings-nav-group) + li:not(.settings-nav-group) button {
+	position: relative;
+	margin: 0;
+	padding: 8px 8px 8px 36px;
+	border: 0;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+.settings-nav .settings-nav-sections button.active::before {
+	content: "";
+	position: absolute;
+	top: 8px;
+	left: 16px;
+	width: 2px;
+	height: 20px;
+	border-radius: 1px;
+	background: var(--dc-text-strong);
+}
+
+.settings-nav .settings-nav-divider {
+	margin: 8px 0;
+	border-top: 1px solid var(--dc-border-subtle);
+}
+
+.settings-nav button.icon-log-out,
+.settings-nav button.icon-log-out:hover {
+	color: #f87e7a;
+}
+
+.settings-nav .settings-nav-foot {
+	padding: 24px 8px 0;
+	color: var(--dc-text-muted);
+}
+
 @media (width <= 768px) {
+	.settings-nav .settings-nav-divider {
+		margin: 20px 0 0;
+		border: 0;
+	}
+
 	.settings-nav button,
 	.settings-nav button.active {
 		padding: 12px 6px;
@@ -3304,6 +3363,15 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	#settings .setting-section + .setting-section {
 		padding-top: 40px;
 		border-top: 1px solid rgb(151 151 159 / 12%);
+	}
+}
+
+@media (width > 768px) {
+	#settings .setting-section-title {
+		margin-bottom: 12px;
+		font-size: 24px;
+		font-weight: 500;
+		line-height: 30px;
 	}
 }
 
@@ -5804,9 +5872,9 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	padding: 0;
 	border: 0;
 	color: var(--dc-text-strong);
-	font-size: 20px;
-	font-weight: 600;
-	line-height: 24px;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 30px;
 }
 
 /* A shortcut: what it does, then its keys. Rows that follow each other are one card. */
@@ -5825,6 +5893,7 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 }
 
 #help .help-item + .help-item {
+	padding-top: 15px;
 	border-top-width: 1px;
 }
 
@@ -5856,6 +5925,8 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 #help .help-item .description p {
 	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
 }
 
 #help .help-item .subject {
