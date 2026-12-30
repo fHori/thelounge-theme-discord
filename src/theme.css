@@ -861,7 +861,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	-webkit-text-fill-color: var(--dc-text-strong);
+	-webkit-text-fill-color: #fff;
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 1;
@@ -872,7 +872,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	height: 32px;
 	margin-right: 12px;
 	border-radius: 50%;
-	background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-bg-input);
+	background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--dc-nick-color, var(--dc-bg-input)); /* the colour is from client.js */
 }
 
 /* Online / away / offline dot (core's status icon) on the avatar's corner */
@@ -1953,7 +1953,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #chat .msg .from .user::after {
-	content: attr(data-name);
+	content: var(--dc-nick-icon, "") attr(data-name); /* the icon is from client.js */
 	font-size: 16px;
 	font-weight: 500;
 	line-height: 22px;
@@ -2895,7 +2895,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #chat .userlist .user::after {
-	content: attr(data-name);
+	content: var(--dc-nick-icon, "") attr(data-name); /* the icon is from client.js */
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -4809,6 +4809,10 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	margin-bottom: 12px;
 }
 
+#chat .profile-nick::before {
+	content: var(--dc-nick-icon, "");
+}
+
 #chat .profile-nick {
 	color: var(--dc-text-strong);
 	font-size: 20px;
@@ -5405,8 +5409,8 @@ select.input {
 		height: 20px;
 		margin-right: 8px;
 		border-radius: 50%;
-		background: var(--tl-avatar, none) center / cover no-repeat, var(--dc-bg-input);
-		color: var(--dc-text-strong);
+		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--dc-nick-color, var(--dc-bg-input));
+		color: #fff;
 		font-size: 10px;
 		font-weight: 600;
 		line-height: 1;
@@ -6356,7 +6360,7 @@ select.input {
 		width: 28px;
 		height: 28px;
 		border-radius: 50%;
-		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, currentcolor;
+		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--dc-nick-color, currentcolor);
 		grid-column: 2;
 		grid-row: 1 / 3;
 		align-self: center;

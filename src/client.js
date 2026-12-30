@@ -30,6 +30,8 @@ export default function setup(api) {
 	// The network being looked at, or the one looked at last
 	const currentNetwork = () => view.last?.network ?? view.networks[0];
 
+	nickStyles(api);
+
 	// The channel list's width, dragged from its right edge (desktop); kept in
 	// this browser. Double-click puts it back.
 	const widthKey = "thelounge.discord.sidebarWidth";
@@ -856,4 +858,167 @@ export default function setup(api) {
 			})
 		);
 	}
+}
+
+// Custom stylesheets can give people an icon: .user[data-name="…"]::before {content: "…"},
+// often with !important. That's where this theme draws the picture, so the icon goes before
+// the name instead. Read from a hidden .user, as an imported stylesheet's rules can't be.
+//
+// The same for a name's colour, which direct messages (not .user) need for the circle.
+function nickStyles({view, vue}) {
+	const customCss = "#user-specified-css, style[data-network-css]";
+	// Elements that are a picture, not a name
+	const pictures =
+		":is(.msg .from .user, .userlist .user, .profile-avatar, .details-member-avatar, .details-link-avatar, .quick-switcher-icon, .footer-avatar)";
+	const known = new Map();
+
+	// Core's class for a name's colour
+	const colorClass = (name) => {
+		let sum = 0;
+
+		for (let i = 0; i < name.length; i++) {
+			sum += name.charCodeAt(i);
+		}
+
+		return `color-${1 + (sum % 32)}`;
+	};
+
+	const directMessages = () =>
+		view.networks.flatMap(({channels}) =>
+			channels.filter(({type}) => type === "query").map(({name}) => name)
+		);
+
+	const style = document.createElement("style");
+	style.id = "dc-nick-styles";
+	document.head.append(style);
+
+	// Outside <body>, which is watched below
+	const probes = document.createElement("div");
+	probes.setAttribute("aria-hidden", "true");
+	probes.style.cssText = "position:fixed;width:0;height:0;overflow:hidden;visibility:hidden";
+	document.documentElement.append(probes);
+
+	const lookUp = (names) => {
+		const list = names.map((name) => {
+			const probe = document.createElement("span");
+			probe.className = `user ${colorClass(name)}`;
+			probe.dataset.name = name;
+			return probe;
+		});
+		probes.replaceChildren(...list);
+
+		for (const probe of list) {
+			const {content} = getComputedStyle(probe, "::before");
+			known.set(probe.dataset.name, {
+				// Text only: not none, normal or an image
+				icon: /^"(?:[^"\\]|\\.)+"$/.test(content) ? content : null,
+				color: getComputedStyle(probe).color,
+			});
+		}
+
+		probes.replaceChildren();
+
+		const direct = new Set(directMessages());
+		let css = "";
+
+		for (const [name, {icon, color}] of known) {
+			const named = `[data-name="${CSS.escape(name)}"]`;
+
+			if (icon) {
+				css += `#chat :is(.msg .from .user, .userlist .user, .profile-card)${named}{--dc-nick-icon:${icon} " "}`;
+				css += `:is(#chat, #footer, .quick-switcher) ${pictures}.user${named}::before{content:var(--tl-initials,"")!important}\n`;
+			}
+
+			if (direct.has(name)) {
+				css += `:is(.channel-list-item, .chat-view .header)${named}{--dc-nick-color:${color}}\n`;
+			}
+		}
+
+		if (style.textContent !== css) {
+			style.textContent = css;
+		}
+	};
+
+	const addNew = (elements) => {
+		const names = new Set();
+
+		for (const {dataset} of elements) {
+			if (dataset.name && !known.has(dataset.name)) {
+				names.add(dataset.name);
+			}
+		}
+
+		if (names.size) {
+			lookUp([...names]);
+		}
+	};
+
+	const selector = ".user[data-name]";
+	const people = new MutationObserver((changes) => {
+		const found = [];
+
+		for (const {type, target, addedNodes} of changes) {
+			if (type === "attributes") {
+				found.push(target);
+				continue;
+			}
+
+			for (const node of addedNodes) {
+				if (node instanceof Element) {
+					if (node.matches(selector)) {
+						found.push(node);
+					}
+
+					found.push(...node.querySelectorAll(selector));
+				}
+			}
+		}
+
+		addNew(found);
+	});
+
+	// Without custom CSS there are only the direct messages to do
+	const restart = () => {
+		people.disconnect();
+		known.clear();
+		const names = new Set(directMessages());
+
+		if ([...document.querySelectorAll(customCss)].some((el) => el.textContent.trim())) {
+			people.observe(document.body, {
+				subtree: true,
+				childList: true,
+				attributeFilter: ["data-name"],
+			});
+
+			for (const {dataset} of document.querySelectorAll(selector)) {
+				if (dataset.name) {
+					names.add(dataset.name);
+				}
+			}
+		}
+
+		lookUp([...names]);
+	};
+
+	// Custom CSS edited, switched with the network or done loading its @imports, or another look
+	new MutationObserver((changes) => {
+		if (changes.some(({target}) => target !== style && !style.contains(target))) {
+			restart();
+		}
+	}).observe(document.head, {
+		subtree: true,
+		childList: true,
+		characterData: true,
+		attributeFilter: ["media"],
+	});
+	document.addEventListener(
+		"load",
+		({target}) => {
+			if (target.matches?.("head style, head link") && target !== style) {
+				restart();
+			}
+		},
+		true
+	);
+	vue.watch(() => directMessages().join(" "), restart, {immediate: true});
 }

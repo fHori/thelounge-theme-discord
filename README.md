@@ -14,6 +14,10 @@ Avatars people set on IRC show when **Profile metadata** is on under Settings â†
 
 The theme recommends (but doesn't require) the [thelounge-tracker-avatars](https://github.com/fHori/thelounge-tracker-avatars) package: `thelounge install` mentions it, and Settings shows a note while it isn't installed. With it installed (and allowed to run server code), tracker profile pictures (Seedpool out of the box) show too, and are used first when someone has both. The package serves its own userscript, made for your Lounge; see its README.
 
+## Icons by nick
+
+Custom CSS that gives people an icon with `.user[data-name="â€¦"]::before` (such as Seedpool's `user-combined.css`) works with this theme: the icon goes before the name, next to the picture.
+
 ## Install
 
 ```bash
