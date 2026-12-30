@@ -1955,10 +1955,15 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 }
 
 #chat .msg .from .user::after {
-	content: var(--dc-nick-icon, "") attr(data-name); /* the icon is from client.js */
+	/* the icon is from client.js; the role (@, +) from The Lounge 2027.1.0-rc.3 and newer */
+	content: var(--dc-nick-icon, "") attr(data-mode) attr(data-name);
 	font-size: 16px;
 	font-weight: 500;
 	line-height: 22px;
+}
+
+html[data-theme-chat-roles="false"] #chat .msg .from .user::after {
+	content: var(--dc-nick-icon, "") attr(data-name);
 }
 
 #chat .msg .content {

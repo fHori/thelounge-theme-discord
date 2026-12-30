@@ -115,6 +115,13 @@
         },
         "group": "Messages"
       },
+      "chatRoles": {
+        "type": "boolean",
+        "label": "Roles in chat",
+        "description": "Shows people's IRC role before their name, like @ for operators and + for voiced.",
+        "default": true,
+        "group": "Messages"
+      },
       "composerUpload": {
         "type": "boolean",
         "label": "Upload button in the message box",
