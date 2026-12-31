@@ -4546,6 +4546,13 @@ form.message-search .search-suggestion-hint {
 	margin: 0 8px 0 -4px;
 }
 
+/* Above the button: beside it, the tooltip would be under the sidebar */
+#form #upload-tooltip::after {
+	inset: auto auto 100% 0;
+	margin: 0 0 8px;
+	transform: none;
+}
+
 #form #upload,
 #form #gif,
 #form #emoji {
