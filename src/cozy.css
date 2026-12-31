@@ -154,17 +154,17 @@
 
 	/* Status lines and /me are plain lines of text, like Discord's system messages. The icon sits in
 	   the avatar column; on hover the time takes its place, as on follow-on lines */
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) {
 		display: block;
 		position: relative;
 		margin-top: 4px;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .content {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .content {
 		display: inline;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .from::before {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .from::before {
 		position: absolute;
 		left: 16px;
 		top: 4px;
@@ -173,7 +173,7 @@
 		text-align: center;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .time {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .time {
 		position: absolute;
 		left: 0;
 		top: 2px;
@@ -185,12 +185,31 @@
 		visibility: hidden;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]):hover .time {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]):hover .time {
 		visibility: visible;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]):hover .from::before {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]):hover .from::before {
 		visibility: hidden;
+	}
+
+	/* Folded status lines: hovering the group isn't hovering each row in it */
+	#chat .msg[data-type="condensed"] {
+		--dc-gutter: 72px;
+	}
+
+	#chat .msg[data-type="condensed"]:hover > .msg:not(:hover) .time {
+		visibility: hidden;
+	}
+
+	#chat .msg[data-type="condensed"]:hover > .msg:not(:hover) .from::before {
+		visibility: visible;
+	}
+
+	/* These start with a space, which shows after the hidden "***" for copying */
+	#chat .msg:is([data-type="topic_set_by"], [data-type="mode_channel"], [data-type="mode_user"]) .from {
+		position: absolute;
+		inset: 0 auto auto 0;
 	}
 
 	#chat .msg[data-type="action"] .from .user::before {

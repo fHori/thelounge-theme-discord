@@ -369,8 +369,9 @@ a:where(:not(.btn)),
 	background-image: var(--dc-pill-20);
 }
 
-/* Unread pill on the rail's left edge: 8px when the network has unread, 20px on hover, 40px when active */
-#sidebar .network:has(.has-unread) .channel-list-item[data-type="lobby"] {
+/* Unread pill on the rail's left edge: 8px when the network has unread, 20px on hover, 40px when active.
+   Not for muted channels, nor for server messages: those mark their own button */
+#sidebar .network:has(.channels .has-unread:not(.is-muted)) .channel-list-item[data-type="lobby"] {
 	background-image: var(--dc-pill-8);
 }
 
@@ -819,25 +820,75 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	opacity: 1;
 }
 
-/* --- Direct messages: only in Home (core's .home, every network's DMs), never in a server --- */
+/* --- Direct messages: in Home (core's .home, every network's DMs), and a server's own as
+   the last category of its channels --- */
 
-#sidebar .network .dm-section {
+#sidebar .network > .dm-section {
 	display: none !important;
 }
 
-#sidebar .dm-section .dm-section-header {
-	height: auto;
-	padding: 8px 8px 4px;
+#sidebar .channels .dm-section {
+	margin: 0;
+}
+
+#sidebar .channels .dm-section .dm-section-header {
+	height: 24px;
+	margin: var(--dc-category-gap) 0 0;
+	padding: 0 8px;
 	background: none;
 	color: var(--dc-text-muted);
 	font-size: 14px;
-	font-weight: 500;
 	line-height: 18px;
 	cursor: pointer;
 }
 
-#sidebar .dm-section .dm-section-header::before {
+#sidebar .channels .dm-section .dm-section-header:hover {
+	color: var(--dc-text-strong);
+}
+
+#sidebar .channels .dm-section .dm-section-header::before,
+#sidebar .channels .dm-section .dm-section-header::after,
+#sidebar .channels .dm-section:not(.collapsed) .dm-unread-badge {
 	display: none;
+}
+
+#sidebar .dm-section .dm-section-title {
+	flex: 0 1 auto;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	mask-image: none;
+	text-overflow: ellipsis;
+	text-transform: none;
+}
+
+#sidebar .dm-section .dm-collapse-icon {
+	order: 1;
+	flex: none;
+	width: 12px;
+	height: 12px;
+	margin: 0 0 0 4px;
+	background: currentcolor;
+	mask: var(--dc-icon-chevron) center / contain no-repeat;
+	opacity: 1;
+	transition: transform 0.1s;
+}
+
+#sidebar .dm-section .dm-collapse-icon::before {
+	display: none;
+}
+
+#sidebar .dm-section .dm-collapse-icon.is-collapsed {
+	transform: rotate(-90deg);
+}
+
+#sidebar .channels .dm-section .dm-unread-badge {
+	order: 2;
+	margin-left: auto;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 16px;
 }
 
 #sidebar .dm-section .dm-list .channel-list-item,
@@ -872,7 +923,7 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	height: 32px;
 	margin-right: 12px;
 	border-radius: 50%;
-	background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--dc-nick-color, var(--dc-bg-input)); /* the colour is from client.js */
+	background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--nick-color, var(--dc-nick-color, var(--dc-bg-input))); /* the colour is from client.js */
 }
 
 /* Online / away / offline dot (core's status icon) on the avatar's corner */
@@ -1440,6 +1491,19 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	color: var(--dc-text-strong);
 }
 
+/* Unread server messages: a dot on the button's corner */
+#sidebar .network:has(.channel-list-item[data-type="lobby"].has-unread:not(.is-muted)) .network-lobby-open::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--dc-text-strong);
+	box-shadow: 0 0 0 2px var(--dc-bg-lowest);
+}
+
 #sidebar:has(.home.open) .network-lobby-open,
 #sidebar:has(.home.open) .network-browse {
 	display: none !important;
@@ -1991,6 +2055,21 @@ html[data-theme-irc-roles="false"] #chat :is(.msg .from, .userlist) .user::after
 
 #chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="condensed"], [data-type="topic"], [data-type="topic_set_by"]) .content {
 	color: var(--dc-text-muted);
+}
+
+/* Joins, parts... folded into one line: open, its rows line up with the other status
+   lines, as if they weren't inside it */
+#chat .msg[data-type="condensed"] {
+	--dc-gutter: 80px;
+}
+
+#chat .msg[data-type="condensed"] > .msg {
+	margin-right: -24px;
+	margin-left: calc(-1 * var(--dc-gutter));
+}
+
+#chat .msg[data-type="condensed"]:not(.closed):hover {
+	background: none;
 }
 
 #chat .msg[data-type="join"] .from::before {
@@ -2561,6 +2640,11 @@ html[data-theme-irc-roles="false"] #chat :is(.msg .from, .userlist) .user::after
 	}
 }
 
+
+/* The colour someone set on IRC (core makes it readable) */
+#chat .user.color-own {
+	color: var(--nick-color);
+}
 
 /* Nick colours, brightened for the dark background */
 .user.color-1,
@@ -4444,6 +4528,11 @@ form.message-search .search-suggestion-hint {
 		padding-right: var(--dc-members);
 	}
 
+	/* The member list covers the end of these bars: keep their text in the part that shows */
+	#viewport.userlist-open #chat-container:has(.chat-view[data-type="channel"]) > :is(#user-visible-error, .storage-warning) {
+		margin-right: var(--dc-members);
+	}
+
 	#viewport.userlist-open #chat-container:has(.chat-view[data-type="channel"]) #form {
 		margin-right: calc(var(--dc-members) + 9px);
 	}
@@ -4722,6 +4811,8 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 
 #chat .profile-card {
 	--dc-text-muted: var(--dc-text-soft);
+	--dc-status-top: 98px;
+	--dc-status-bg: var(--dc-bg-panel);
 	position: relative;
 	padding: 0 16px 16px;
 	color: var(--dc-text-normal);
@@ -4834,6 +4925,70 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 	font-size: 14px;
 	line-height: 18px;
 	word-break: break-all;
+}
+
+/* Their own name for themselves and their pronouns, on the line under the nick */
+#chat .profile-names {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 6px;
+}
+
+#chat .profile-names .profile-nick {
+	flex: 0 0 100%;
+}
+
+#chat .profile-names .profile-mask {
+	margin-top: 0;
+}
+
+#chat .profile-display-name,
+#chat .profile-pronouns {
+	color: var(--dc-text-strong);
+	font-size: 14px;
+	line-height: 18px;
+}
+
+#chat .profile-pronouns {
+	color: var(--dc-text-muted);
+}
+
+/* Their status: a speech bubble beside the picture, over the banner's edge */
+#chat .profile-custom-status {
+	position: absolute;
+	top: var(--dc-status-top);
+	left: 106px;
+	max-width: calc(100% - 122px);
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px solid var(--dc-border-subtle);
+	border-radius: 16px;
+	background: var(--dc-status-bg);
+	box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
+	color: var(--dc-text-normal);
+	font-size: 14px;
+	line-height: 18px;
+	box-sizing: border-box;
+}
+
+#chat .profile-custom-status > span {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+#chat .profile-custom-status::before {
+	content: "";
+	position: absolute;
+	top: -5px;
+	left: 14px;
+	width: 10px;
+	height: 10px;
+	border: inherit;
+	border-radius: 50%;
+	background: inherit;
 }
 
 #chat .profile-badges {
@@ -4973,6 +5128,35 @@ html[data-theme-composer-upload="false"] #form #upload-tooltip {
 #chat .profile-refresh[data-refresh="failed"]::before {
 	content: "\f00d";
 	color: var(--dc-text-danger);
+}
+
+/* "Fetch again" for a server icon: the same turn, tick and cross */
+.dc-fetch-icon[data-fetch]::before {
+	content: "\f2f9";
+	display: inline-block;
+	margin-right: 6px;
+	font: normal normal 900 12px/1 "Font Awesome 7 Pro";
+}
+
+.dc-fetch-icon[data-fetch="busy"]::before {
+	animation: dc-turn 0.8s linear infinite;
+}
+
+.dc-fetch-icon[data-fetch="done"]::before {
+	content: "\f00c";
+	color: var(--dc-online);
+}
+
+.dc-fetch-icon[data-fetch="none"]::before {
+	content: "\f00d";
+	color: var(--dc-text-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dc-fetch-icon[data-fetch="busy"]::before {
+		opacity: 0.5;
+		animation: none;
+	}
 }
 
 @keyframes dc-turn {
@@ -5416,7 +5600,7 @@ select.input {
 		height: 20px;
 		margin-right: 8px;
 		border-radius: 50%;
-		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--dc-nick-color, var(--dc-bg-input));
+		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--nick-color, var(--dc-nick-color, var(--dc-bg-input)));
 		color: #fff;
 		font-size: 10px;
 		font-weight: 600;
@@ -5496,6 +5680,10 @@ select.input {
 
 	#chat .chat-view[data-type="query"] .chat-content:has(.profile-panel) {
 		padding-right: 340px;
+	}
+
+	#chat-container:has(.chat-view[data-type="query"] .profile-panel) > :is(#user-visible-error, .storage-warning) {
+		margin-right: 340px;
 	}
 
 	#chat-container:has(.chat-view[data-type="query"] .profile-panel) #form {
@@ -6367,7 +6555,7 @@ select.input {
 		width: 28px;
 		height: 28px;
 		border-radius: 50%;
-		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--dc-nick-color, currentcolor);
+		background: var(--tl-avatar, linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%))) center / cover no-repeat, var(--nick-color, var(--dc-nick-color, currentcolor));
 		grid-column: 2;
 		grid-row: 1 / 3;
 		align-self: center;
@@ -6381,6 +6569,11 @@ select.input {
 		grid-row: 1 / 3;
 		align-self: center;
 		text-indent: 0;
+	}
+
+	#chat .conversation-details .profile-card {
+		--dc-status-top: 20px;
+		--dc-status-bg: var(--dc-bg-popout);
 	}
 
 	#chat .conversation-details .profile-banner {
@@ -6519,17 +6712,26 @@ select.input {
 	}
 
 	/* Status lines (join/part/...) stay compact single lines */
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) {
 		display: block;
 		margin-top: 4px;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .time {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .time {
 		display: none;
 	}
 
-	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .content {
+	#chat .msg:is([data-type="join"], [data-type="part"], [data-type="quit"], [data-type="mode"], [data-type="mode_channel"], [data-type="nick"], [data-type="kick"], [data-type="topic"], [data-type="topic_set_by"], [data-type="rename"], [data-type="away"], [data-type="back"], [data-type="chghost"], [data-type="invite"], [data-type="mode_user"], [data-type="ctcp"], [data-type="ctcp_request"], [data-type="condensed"], [data-type="action"], [data-type="error"], [data-type="unhandled"], [data-type="notice"][data-from="*"], [data-type="notice"][data-from*="."]) .content {
 		display: inline;
+	}
+
+	#chat .msg[data-type="condensed"] {
+		--dc-gutter: 64px;
+	}
+
+	#chat .msg[data-type="condensed"] > .msg {
+		margin-right: -12px;
+		padding: 2px 12px 2px 64px;
 	}
 
 	#chat .msg[data-type="action"] .from .user::before {
@@ -6952,6 +7154,8 @@ select.input {
 }
 
 #chat .profile-popout .profile-card {
+	--dc-status-top: 97px;
+	--dc-status-bg: var(--dc-bg-popout);
 	min-height: 100%;
 	padding: 0 16px 12px;
 }
