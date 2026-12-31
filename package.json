@@ -41,7 +41,8 @@
       "discover": true,
       "conversationDetails": true,
       "profilePanel": true,
-      "homeDms": true
+      "homeDms": true,
+      "networkDms": true
     },
     "recommends": [
       {

@@ -466,7 +466,8 @@ export default function setup(api) {
 					});
 
 					const observer = new ResizeObserver(([entry]) => {
-						const {width, height} = entry.target.getBoundingClientRect();
+						// Not getBoundingClientRect(): it's smaller while the popout scales in
+						const {offsetWidth: width, offsetHeight: height} = entry.target;
 						size.value = {width, height};
 					});
 
@@ -798,13 +799,44 @@ export default function setup(api) {
 
 					const remove = () => save(`icon:${props.network.uuid}`, null);
 
+					// "" | "busy" | "done" | "none", shown on the button for a moment
+					const fetching = ref("");
+					const fetchLabels = {busy: "Fetching…", done: "Updated", none: "No icon found"};
+					let fetchCount = 0;
+					let fetchTimer;
+
+					const resetFetch = () => {
+						clearTimeout(fetchTimer);
+						fetchCount++;
+						fetching.value = "";
+					};
+
 					const refetch = async () => {
 						const id = props.network.uuid;
-						if (await save(`siteicon:${id}`, null)) {
-							asked.delete(id);
-							fetchSiteIcons();
+						resetFetch();
+						const count = fetchCount;
+						fetching.value = "busy";
+						error.value = "";
+						// Seen to be busy, even when the answer comes at once
+						const [square] = await Promise.all([
+							api.networks
+								.favicon(id, {refresh: true})
+								.then((dataUrl) => (dataUrl ? squareImage(dataUrl, "contain") : null))
+								.catch(() => null),
+							new Promise((resolve) => setTimeout(resolve, 600)),
+						]);
+
+						// The icon it had stays until there is a new one
+						const saved = !square || (await save(`siteicon:${id}`, square));
+
+						if (count === fetchCount) {
+							fetching.value = !saved ? "" : square ? "done" : "none";
+							fetchTimer = setTimeout(resetFetch, 2500);
 						}
 					};
+
+					watch(() => props.network?.uuid, resetFetch);
+					onBeforeUnmount(resetFetch);
 
 					return () =>
 						props.network
@@ -858,10 +890,13 @@ export default function setup(api) {
 															"button",
 															{
 																type: "button",
-																class: "btn btn-small",
+																class: "btn btn-small dc-fetch-icon",
+																disabled: fetching.value === "busy" || undefined,
+																"data-fetch": fetching.value || undefined,
+																"aria-live": "polite",
 																onClick: refetch,
 															},
-															"Fetch again"
+															fetchLabels[fetching.value] || "Fetch again"
 														)
 													: null,
 										]),
