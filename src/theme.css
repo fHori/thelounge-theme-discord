@@ -955,7 +955,8 @@ html[data-theme-unread-counts="all"] #sidebar .channels .channel-list-item .badg
 	box-shadow: inset 0 0 0 3px var(--dc-offline), 0 0 0 3px var(--body-bg-color);
 }
 
-#sidebar .channel-list-item[data-type="query"] > .status-icon.status-style-away {
+/* Status style "zzz when away": the zzz floats at the top right, the offline ring keeps its corner */
+#sidebar .channel-list-item[data-type="query"] > .status-icon:has(.status-zzz) {
 	left: 30px;
 	top: 0;
 }
