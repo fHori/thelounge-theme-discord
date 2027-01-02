@@ -3426,6 +3426,11 @@ html[data-theme-irc-roles="false"] #chat :is(.msg .from, .userlist) .user::after
 	color: var(--dc-text-strong);
 }
 
+/* Core writes white on the sidebar's colour, which the Light look can't show */
+#confirm-dialog {
+	color: var(--dc-text-strong);
+}
+
 .btn-small {
 	padding: 6px 11px;
 	font-size: 14px;
